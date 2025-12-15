@@ -457,26 +457,34 @@ const Navbar = () => {
 
             {/* Other Links */}
 
-            <Link className="mobile-menu-item" to="#" onClick={closeMobileMenu}>
+            <Link className="mobile-menu-item" to="/parents" onClick={closeMobileMenu}>
               <div className="mobile-menu-link">
                 <i className="bi bi-chat-heart me-3"></i>
                 <span>Parents Testimonials</span>
               </div>
             </Link>
 
-            <Link className="mobile-menu-item" to="#" onClick={closeMobileMenu}>
+            <Link className="mobile-menu-item" to="/faq" onClick={closeMobileMenu}>
               <div className="mobile-menu-link">
                 <i className="bi bi-question-circle me-3"></i>
                 <span>FAQ</span>
               </div>
             </Link>
 
-            <Link className="mobile-menu-item" to="#" onClick={closeMobileMenu}>
+            <Link className="mobile-menu-item" to="/calendar" onClick={closeMobileMenu}>
               <div className="mobile-menu-link">
-                <i className="bi bi-envelope me-3"></i>
-                <span>Enquiry</span>
+                <i className="bi bi-calendar-event me-3"></i>
+                <span>School Calendar</span>
               </div>
             </Link>
+
+              <Link
+                className="btn btn-primary w-100"
+                to="/contact"
+                onClick={closeMobileMenu}
+              >
+                <i className="bi bi-telephone me-2"></i>Contact Us
+              </Link>
 
             {/* Admission Button Mobile */}
             <div className="mobile-menu-item mt-4">
@@ -523,24 +531,24 @@ const Navbar = () => {
         <div className="sidebar-body">
           <ul className="nav flex-column">
             <li className="nav-item">
-              <Link className="nav-link" to="#" onClick={closeSidebar}>
+              <Link className="nav-link" to="/parents" onClick={closeSidebar}>
                 <i className="bi bi-chat-heart me-3"></i>Parents Testimonials
               </Link>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" to="#" onClick={closeSidebar}>
+              <Link className="nav-link" to="/faq" onClick={closeSidebar}>
                 <i className="bi bi-question-circle me-3"></i>FAQ
               </Link>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" to="#" onClick={closeSidebar}>
-                <i className="bi bi-envelope me-3"></i>Enquiry
+              <Link className="nav-link" to="/calendar" onClick={closeSidebar}>
+                <i className="bi bi-calendar-event me-3"></i>School Calendar
               </Link>
             </li>
             <li className="nav-item mt-4">
               <Link
                 className="btn btn-primary w-100"
-                to="#"
+                to="/contact"
                 onClick={closeSidebar}
               >
                 <i className="bi bi-telephone me-2"></i>Contact Us

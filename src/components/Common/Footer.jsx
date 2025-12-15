@@ -68,12 +68,12 @@ const Footer = () => {
                     </Link>
                   </li>
                   <li>
-                    <Link to="/admissions">
+                    <Link to="/admission">
                       <i className="bi bi-chevron-right me-2"></i>Admissions
                     </Link>
                   </li>
                   <li>
-                    <Link to="/testimonials">
+                    <Link to="/parents">
                       <i className="bi bi-chevron-right me-2"></i>Testimonials
                     </Link>
                   </li>

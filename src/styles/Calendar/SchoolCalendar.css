@@ -1,0 +1,417 @@
+/* School Calendar Styles - Bikram Sambat Version */
+.school-calendar {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Custom background gradient */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.bg-white-10 {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Calendar Grid Layout */
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 2px solid #dee2e6;
+  background-color: #f8f9fa;
+  border-radius: 8px 8px 0 0;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: white;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.calendar-day {
+  min-height: 120px;
+  padding: 12px 8px;
+  border: 1px solid #e9ecef;
+  position: relative;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+
+.calendar-day:hover {
+  background-color: #f8f9ff !important;
+  transform: scale(1.02);
+  z-index: 2;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-day.today {
+  background-color: #e3f2fd !important;
+  font-weight: bold;
+}
+
+.calendar-day.today .day-number {
+  color: #0d6efd !important;
+}
+
+.calendar-day.has-events {
+  border-left-width: 4px !important;
+  cursor: pointer;
+}
+
+.calendar-day.other-month {
+  background-color: #f8f9fa;
+  color: #adb5bd;
+}
+
+.calendar-day.other-month:hover {
+  background-color: #e9ecef !important;
+}
+
+.day-number {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  align-self: flex-end;
+  text-align: right;
+  width: 100%;
+}
+
+.nepali-digit {
+  font-family: 'Noto Sans Devanagari', 'Mangal', 'Arial', sans-serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.day-events {
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 70px;
+  padding-right: 4px;
+}
+
+/* Event dot styling */
+.event-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+/* Scrollbar Styling */
+.day-events::-webkit-scrollbar {
+  width: 4px;
+}
+
+.day-events::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.day-events::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.day-events::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Custom Modal Styling */
+.modal.fade.show {
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-dialog {
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Custom card hover effects */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* List group item hover */
+.list-group-item-action:hover {
+  background-color: #f8f9ff;
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+}
+
+/* Nepali font support */
+.nepali-text {
+  font-family: 'Noto Sans Devanagari', 'Mangal', 'Arial', sans-serif;
+}
+
+/* Weekday headers in Nepali */
+.nepali-weekday {
+  font-family: 'Noto Sans Devanagari', 'Mangal', 'Arial', sans-serif;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .calendar-day {
+    min-height: 80px;
+    padding: 8px 4px;
+  }
+  
+  .day-number {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+  
+  .nepali-digit {
+    font-size: 1rem;
+  }
+  
+  .event-dot {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .calendar-controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .month-navigation h4 {
+    font-size: 1.1rem;
+  }
+  
+  .btn-group {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .btn-group .btn {
+    flex: 1;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  
+  .calendar-view-toggle .btn {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .calendar-day {
+    min-height: 70px;
+    padding: 6px 2px;
+  }
+  
+  .day-number {
+    font-size: 0.8rem;
+  }
+  
+  .nepali-digit {
+    font-size: 0.9rem;
+  }
+  
+  .day-events {
+    max-height: 50px;
+  }
+  
+  .filter-tags {
+    justify-content: center;
+  }
+  
+  .filter-tag {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+  }
+  
+  .stat-card {
+    padding: 15px;
+  }
+  
+  .stat-icon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  
+  .calendar-view-toggle .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .calendar-header,
+  .btn,
+  .modal,
+  .card-footer,
+  .badge {
+    display: none !important;
+  }
+  
+  .card {
+    border: 1px solid #dee2e6 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  
+  .calendar-day {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    min-height: 100px;
+  }
+  
+  .calendar-grid {
+    page-break-inside: avoid;
+  }
+}
+
+/* Custom animation for event modal */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-content {
+  animation: modalSlideIn 0.3s ease;
+}
+
+/* Custom button colors for filters */
+.btn[style*="background-color"]:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Custom border radius for calendar */
+.calendar-grid {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+}
+
+/* Today highlight */
+.calendar-day.today {
+  position: relative;
+}
+
+.calendar-day.today::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  background-color: #0d6efd;
+  border-radius: 50%;
+}
+
+/* Event count badge */
+.more-events {
+  font-size: 0.7rem;
+  color: #6c757d;
+  background-color: #e9ecef;
+  padding: 1px 6px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+/* Bikram Sambat specific styles */
+.bs-year {
+  font-family: 'Noto Sans Devanagari', 'Mangal', 'Arial', sans-serif;
+  font-weight: bold;
+}
+
+.bs-month {
+  font-family: 'Noto Sans Devanagari', 'Mangal', 'Arial', sans-serif;
+  font-weight: 600;
+}
+
+/* Mobile optimizations for Nepali text */
+@media (max-width: 400px) {
+  .calendar-day {
+    min-height: 60px;
+  }
+  
+  .day-events {
+    display: none;
+  }
+  
+  .calendar-day.has-events::after {
+    content: '•';
+    color: #667eea;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 1.2rem;
+  }
+  
+  .nepali-weekday {
+    font-size: 0.7rem;
+  }
+}
+
+/* Smooth transitions */
+.calendar-day,
+.btn,
+.card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Nepali date display */
+.nepali-date {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Enhanced hover effects */
+.calendar-day:hover .day-number {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+/* Loading animation */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
