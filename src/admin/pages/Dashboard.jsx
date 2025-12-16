@@ -40,9 +40,13 @@ export default function Dashboard() {
             <h3>Recent Contacts</h3>
             <p>Latest parent inquiries</p>
           </div>
-          <button type="button" className="btn btn-primary btn-sm">
+          <button 
+            type="button" 
+            className="btn btn-primary btn-sm"
+            onClick={() => window.location.href = '/admin/contacts'}
+          >
             <Plus size={14} className="me-1" />
-            Add Note
+            View All
           </button>
         </div>
         <div className="table">
@@ -90,7 +94,12 @@ export default function Dashboard() {
               )}
             </p>
           </div>
-          <button type="button" className="btn btn-outline-primary btn-sm">
+          <button 
+            type="button" 
+            className="btn btn-outline-primary btn-sm"
+            onClick={handleBulkApprove}
+            disabled={pendingCount === 0}
+          >
             <CheckCircle size={14} className="me-1" />
             Bulk Approve Pending
           </button>
@@ -144,9 +153,13 @@ export default function Dashboard() {
             <h3>Upcoming Events</h3>
             <p>Keep the calendar updated</p>
           </div>
-          <button type="button" className="btn btn-primary btn-sm">
+          <button 
+            type="button" 
+            className="btn btn-primary btn-sm"
+            onClick={() => window.location.href = '/admin/events'}
+          >
             <CalendarDays size={14} className="me-1" />
-            New Event
+            Manage Events
           </button>
         </div>
         <div className="event-list">
@@ -179,11 +192,19 @@ export default function Dashboard() {
             placeholder="Write a quick update or announcement..."
           />
           <div className="feedback-actions">
-            <button type="button" className="btn btn-outline-secondary btn-sm">
+            <button 
+              type="button" 
+              className="btn btn-outline-secondary btn-sm"
+              onClick={() => alert('Draft saved (mock)')}
+            >
               <MessageCircle size={14} className="me-1" />
               Save Draft
             </button>
-            <button type="button" className="btn btn-primary btn-sm">
+            <button 
+              type="button" 
+              className="btn btn-primary btn-sm"
+              onClick={() => alert('Message sent (mock)')}
+            >
               Send
             </button>
           </div>

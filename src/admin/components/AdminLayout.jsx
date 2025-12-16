@@ -67,7 +67,11 @@ export default function AdminLayout() {
               <div className="chip-role">Administrator</div>
             </div>
           </div>
-          <button className="btn btn-light w-100 mt-2" onClick={logout}>
+          <button 
+            className="btn btn-outline-secondary w-100 mt-2" 
+            onClick={logout}
+            type="button"
+          >
             <LogOut size={16} className="me-2" />
             Logout
           </button>
