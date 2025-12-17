@@ -1,3 +1,4 @@
+// src/routes/AdminRoutes.jsx - UPDATED
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "../auth/AuthContext";
 import ProtectedRoute from "../auth/ProtectedRoute";
@@ -15,16 +16,27 @@ import Programs from "../pages/Programs";
 import FAQs from "../pages/FAQs";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import { NotificationProvider } from "../contexts/NotificationContext";
+import NotificationsPage from "../pages/NotificationsPage";
 
 export default function AdminRoutes() {
   return (
     <AuthProvider>
       <Routes>
+        {/* PUBLIC ROUTES - No NotificationProvider */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
+        {/* PROTECTED ROUTES - WITH NotificationProvider */}
         <Route element={<ProtectedRoute />}>
-          <Route element={<AdminLayout />}>
+          {/* Wrap protected routes with NotificationProvider */}
+          <Route
+            element={
+              <NotificationProvider>
+                <AdminLayout />
+              </NotificationProvider>
+            }
+          >
             <Route index element={<Dashboard />} />
             <Route path="contacts" element={<Contacts />} />
             <Route path="testimonials" element={<Testimonials />} />
@@ -36,6 +48,7 @@ export default function AdminRoutes() {
             <Route path="facilities" element={<Facilities />} />
             <Route path="programs" element={<Programs />} />
             <Route path="faqs" element={<FAQs />} />
+            <Route path="notifications" element={<NotificationsPage />} />
           </Route>
         </Route>
 
@@ -44,4 +57,3 @@ export default function AdminRoutes() {
     </AuthProvider>
   );
 }
-

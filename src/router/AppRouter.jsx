@@ -1,9 +1,12 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+
+/* Common Layout Components */
+import Navbar from "../components/Common/Navbar";
+import Footer from "../components/Common/Footer";
+
+/* Public Pages */
 import Home from "../pages/Home";
 import About from "../pages/About";
-import Navbar from "../components/Common/Navbar";
-import NotFound from "../pages/NotFound";
-import Footer from "../components/Common/Footer";
 import Principal from "../pages/Principal";
 import Team from "../pages/Team";
 import Facilities from "../pages/Facilities";
@@ -19,36 +22,62 @@ import ParentsTestimonials from "../pages/ParentsTestimonials";
 import FAQ from "../pages/FAQ";
 import ContactUs from "../pages/ContactUs";
 import Calendar from "../pages/Calendar";
+import NotFound from "../pages/NotFound";
+
+/* Admin */
 import AdminRoutes from "../admin/routes/AdminRoutes";
+
+/* ---------- Layouts ---------- */
+
+function PublicLayout() {
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+      <Footer />
+    </>
+  );
+}
+
+function AdminLayout() {
+  return <Outlet />;
+}
+
+/* ---------- Router ---------- */
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
-      <Navbar />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/principal" element={<Principal />} />
-        <Route path="/team" element={<Team />} />
-        <Route path="/facilities" element={<Facilities />} />
-        <Route path="/curriculum" element={<Curriculum />} />
-        <Route path="/admission" element={<Admission />} />
-        <Route path="/gallery" element={<Gallery />} />
-        <Route path="/legacy" element={<Legacy />} />
-        <Route path="/playgroup" element={<Playgroup />} />
-        <Route path="/nursery" element={<Nursery />} />
-        <Route path="/lkg" element={<LKG />} />
-        <Route path="/ukg" element={<UKG />} />
-        <Route path="/parents" element={<ParentsTestimonials />} />
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/contact" element={<ContactUs />} />
-        <Route path="/calendar" element={<Calendar />} />
-        {/* Admin routes are fully self-contained under /admin */}
-        <Route path="/admin/*" element={<AdminRoutes />} />
-        {/* 404 fallback */}
-        <Route path="*" element={<NotFound />} />
+        {/* Public Website Routes */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/principal" element={<Principal />} />
+          <Route path="/team" element={<Team />} />
+          <Route path="/facilities" element={<Facilities />} />
+          <Route path="/curriculum" element={<Curriculum />} />
+          <Route path="/admission" element={<Admission />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/legacy" element={<Legacy />} />
+          <Route path="/playgroup" element={<Playgroup />} />
+          <Route path="/nursery" element={<Nursery />} />
+          <Route path="/lkg" element={<LKG />} />
+          <Route path="/ukg" element={<UKG />} />
+          <Route path="/parents" element={<ParentsTestimonials />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="/calendar" element={<Calendar />} />
+
+          {/* Public 404 */}
+          <Route path="*" element={<NotFound />} />
+        </Route>
+
+        {/* Admin Routes (NO Navbar & Footer) */}
+        <Route element={<AdminLayout />}>
+          <Route path="/admin/*" element={<AdminRoutes />} />
+        </Route>
       </Routes>
-      <Footer />
     </BrowserRouter>
   );
 }

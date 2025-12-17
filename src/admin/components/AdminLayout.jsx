@@ -3,6 +3,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import "../../styles/Admin/admin.css";
+import NotificationBell from "./NotificationBell";
 
 const navItems = [
   { to: "/admin", label: "Dashboard", icon: "bi-speedometer" },
@@ -89,9 +90,7 @@ export default function AdminLayout() {
               <Search size={16} />
               <input type="search" placeholder="Search anything..." />
             </div>
-            <button className="icon-btn">
-              <Bell size={18} />
-            </button>
+            <NotificationBell />
             <div className="topbar-user">
               <div className="avatar">{user?.name?.[0] || "A"}</div>
               <div>
