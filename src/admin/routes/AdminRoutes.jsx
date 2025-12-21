@@ -11,6 +11,8 @@ import Admissions from "../pages/Admissions";
 import Team from "../pages/Team";
 import Gallery from "../pages/Gallery";
 import News from "../pages/News";
+import NewsAdd from "../pages/NewsAdd";
+import NewsEdit from "../pages/NewsEdit";
 import Facilities from "../pages/Facilities";
 import Programs from "../pages/Programs";
 import FAQs from "../pages/FAQs";
@@ -45,6 +47,8 @@ export default function AdminRoutes() {
             <Route path="team" element={<Team />} />
             <Route path="gallery" element={<Gallery />} />
             <Route path="news" element={<News />} />
+            <Route path="news/add" element={<NewsAdd />} />
+            <Route path="news/edit/:id" element={<NewsEdit />} />
             <Route path="facilities" element={<Facilities />} />
             <Route path="programs" element={<Programs />} />
             <Route path="faqs" element={<FAQs />} />

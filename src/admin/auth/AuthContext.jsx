@@ -77,16 +77,28 @@ export function AuthProvider({ children }) {
     setError(null);
     
     try {
-      console.log("🔐 Attempting login...");
+      console.log("🔐 Attempting login...", { email: payload.email });
       const response = await axios.post("http://localhost:5000/api/auth/login", {
         email: payload.email,
         password: payload.password,
       });
 
+      // Check if response indicates failure
+      if (response.data.success === false) {
+        const errorMsg = response.data.error || "Login failed";
+        console.error("❌ Login failed - backend returned error:", errorMsg);
+        setError(errorMsg);
+        throw new Error(errorMsg);
+      }
+
       const { user: userData, token: authToken } = response.data;
       
       if (!authToken) {
         throw new Error("No authentication token received");
+      }
+
+      if (!userData) {
+        throw new Error("No user data received");
       }
 
       console.log("✅ Login successful:", { 
@@ -102,10 +114,19 @@ export function AuthProvider({ children }) {
       
       if (axios.isAxiosError(err)) {
         if (err.response) {
-          errorMessage = err.response.data?.message || "Invalid credentials";
+          // Backend returns error in 'error' field, not 'message'
+          errorMessage = err.response.data?.error || err.response.data?.message || "Invalid credentials";
+          console.error("❌ Backend error response:", {
+            status: err.response.status,
+            data: err.response.data
+          });
         } else if (err.request) {
           errorMessage = "Network error. Please check your connection.";
+          console.error("❌ Network error - no response received:", err.request);
         }
+      } else if (err.message) {
+        // Use the error message if it's already set
+        errorMessage = err.message;
       }
       
       setError(errorMessage);
@@ -113,9 +134,25 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const logout = () => {
+  const logout = async () => {
     console.log("🚪 Logging out...");
-    clearAuth();
+    
+    try {
+      // Call backend logout endpoint
+      if (token) {
+        await axios.post("http://localhost:5000/api/auth/logout", {}, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+      }
+    } catch (error) {
+      console.error("Logout API error:", error);
+      // Continue with logout even if API call fails
+    } finally {
+      // Clear auth data regardless of API call result
+      clearAuth();
+    }
   };
 
   const value = useMemo(

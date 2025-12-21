@@ -256,7 +256,12 @@ const Navbar = () => {
                 </Link>
               </li>
 
-
+              {/* News Link */}
+              <li className="nav-item">
+                <Link className="nav-link" to="/news">
+                  News
+                </Link>
+              </li>
 
               {/* Admission Button - Desktop */}
               <li className="nav-item ms-lg-2">
@@ -452,6 +457,14 @@ const Navbar = () => {
               <div className="mobile-menu-link">
                 <i className="bi bi-award me-3"></i>
                 <span>Legacy</span>
+              </div>
+            </Link>
+
+            {/* News Link Mobile */}
+            <Link className="mobile-menu-item" to="/news" onClick={closeMobileMenu}>
+              <div className="mobile-menu-link">
+                <i className="bi bi-newspaper me-3"></i>
+                <span>News</span>
               </div>
             </Link>
 

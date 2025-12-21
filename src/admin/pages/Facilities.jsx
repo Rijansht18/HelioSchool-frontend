@@ -1,33 +1,391 @@
-import { facilities } from "../data/mockData";
+import { useState, useEffect } from "react";
+import Dialog from "../../components/Common/Dialog";
+import useFacilityStore from "../stores/facilityStore";
+import { useAuth } from "../auth/AuthContext";
+
+const facilityIcons = {
+  Library: "bi-book",
+  "Science Lab": "bi-flask",
+  "Sports Complex": "bi-dumbbell",
+  "Art Studio": "bi-brush",
+  "Computer Lab": "bi-display",
+  Cafeteria: "bi-utensils",
+  Playground: "bi-people",
+};
 
 export default function Facilities() {
-  return (
-    <div className="card">
-      <div className="card-header">
-        <div>
-          <h3>Facilities</h3>
-          <p>Manage school facilities (mock)</p>
-        </div>
-        <button className="btn btn-primary btn-sm">Add Facility</button>
-      </div>
+  const { user } = useAuth();
+  const { facilities, loading, error, fetchFacilities, createFacility, updateFacility, deleteFacility } = useFacilityStore();
+  const [showModal, setShowModal] = useState(false);
+  const [selectedFacility, setSelectedFacility] = useState(null);
+  const [formData, setFormData] = useState({
+    name: "",
+    description: "",
+    icon: "bi-book",
+    category: "Academic",
+    image: null,
+    imagePreview: null,
+  });
+  const [imageError, setImageError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-      <div className="card-grid">
-        {facilities.map((f) => (
-          <div key={f.id} className="card mini">
-            <div className="stack-title">
-              <i className={`bi ${f.icon} me-2`}></i>
-              {f.name}
-            </div>
-            <p className="stack-sub mt-2">{f.description}</p>
-            <div className="btn-group mt-2">
-              <button className="btn btn-outline-primary btn-sm">Edit</button>
-              <button className="btn btn-light btn-sm">Delete</button>
+  useEffect(() => {
+    fetchFacilities({ page: 1, limit: 100 });
+  }, [fetchFacilities]);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (!file.type.startsWith("image/")) {
+        setImageError("Please select a valid image file");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        setImageError("Image size must be less than 5MB");
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setFormData({
+          ...formData,
+          image: file,
+          imagePreview: reader.result,
+        });
+        setImageError("");
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleAdd = () => {
+    setFormData({
+      name: "",
+      description: "",
+      icon: "bi-book",
+      category: "Academic",
+      image: null,
+      imagePreview: null,
+    });
+    setImageError("");
+    setSelectedFacility(null);
+    setShowModal(true);
+  };
+
+  const handleEdit = (facility) => {
+    setSelectedFacility(facility);
+    setFormData({
+      name: facility.name || "",
+      description: facility.description || "",
+      icon: facility.icon || facilityIcons[facility.name] || "bi-book",
+      category: facility.category || "Academic",
+      image: null,
+      imagePreview: facility.image
+        ? `http://localhost:5000${facility.image}`
+        : null,
+    });
+    setImageError("");
+    setShowModal(true);
+  };
+
+  const handleDelete = async (id) => {
+    if (window.confirm("Are you sure you want to delete this facility?")) {
+      try {
+        await deleteFacility(id);
+      } catch (error) {
+        alert(error.response?.data?.error || "Failed to delete facility");
+      }
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const facilityData = {
+        name: formData.name,
+        description: formData.description,
+        icon: formData.icon,
+        category: formData.category,
+      };
+
+      if (selectedFacility) {
+        await updateFacility(selectedFacility._id, facilityData, formData.image);
+      } else {
+        await createFacility(facilityData, formData.image);
+      }
+
+      setShowModal(false);
+      setSelectedFacility(null);
+      setFormData({
+        name: "",
+        description: "",
+        icon: "bi-book",
+        category: "Academic",
+        image: null,
+        imagePreview: null,
+      });
+      setImageError("");
+    } catch (error) {
+      console.error("Error saving facility:", error);
+      alert(error.response?.data?.error || "Failed to save facility");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const resetForm = () => {
+    setFormData({
+      name: "",
+      description: "",
+      icon: "bi-book",
+      category: "Academic",
+      image: null,
+      imagePreview: null,
+    });
+    setImageError("");
+    setSelectedFacility(null);
+  };
+
+  return (
+    <>
+      <style>{`
+        .facility-card {
+          transition: border-color 0.2s ease;
+        }
+        .facility-card:hover {
+          border-color: var(--bs-primary) !important;
+        }
+      `}</style>
+      <div className="p-4">
+        {/* Page Header */}
+        <div className="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h1 className="fs-2 fw-bold mb-1">Facilities</h1>
+            <p className="text-muted mb-0">Manage school facilities</p>
+          </div>
+          {(user?.role === "admin" || user?.role === "superuser") && (
+            <button className="btn btn-primary" onClick={handleAdd}>
+              <i className="bi bi-plus-circle me-2"></i>
+              Add Facility
+            </button>
+          )}
+        </div>
+
+        {/* Error State */}
+        {error && (
+          <div className="alert alert-danger" role="alert">
+            <i className="bi bi-exclamation-triangle me-2"></i>
+            {error}
+          </div>
+        )}
+
+        {/* Loading State */}
+        {loading && facilities.length === 0 && (
+          <div className="text-center py-5">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
             </div>
           </div>
-        ))}
+        )}
+
+        {/* Empty State */}
+        {!loading && facilities.length === 0 && (
+          <div className="text-center py-5">
+            <i className="bi bi-building fs-1 text-muted mb-3"></i>
+            <h5>No facilities found</h5>
+            <p className="text-muted">Get started by adding your first facility</p>
+            {(user?.role === "admin" || user?.role === "superuser") && (
+              <button className="btn btn-primary" onClick={handleAdd}>
+                <i className="bi bi-plus-circle me-2"></i>
+                Add Facility
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Facilities Grid */}
+        {!loading && facilities.length > 0 && (
+          <div className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            {facilities.map((facility) => (
+              <div key={facility._id} className="col">
+                <div className="card border facility-card text-center">
+                  {facility.image && (
+                    <img
+                      src={`http://localhost:5000${facility.image}`}
+                      alt={facility.name}
+                      className="card-img-top"
+                      style={{ height: "150px", objectFit: "cover" }}
+                    />
+                  )}
+                  <div className="card-body p-4">
+                    <div
+                      className="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center mx-auto mb-3"
+                      style={{ height: "64px", width: "64px" }}
+                    >
+                      <i
+                        className={`bi ${facility.icon || facilityIcons[facility.name] || "bi-book"} text-primary`}
+                        style={{ fontSize: "32px" }}
+                      ></i>
+                    </div>
+                    <h5 className="card-title mb-2">{facility.name}</h5>
+                    {facility.description && (
+                      <p className="text-muted mb-3">{facility.description}</p>
+                    )}
+                    {(user?.role === "admin" || user?.role === "superuser") && (
+                      <div className="d-flex gap-2 justify-content-center">
+                        <button
+                          className="btn btn-outline-secondary btn-sm"
+                          onClick={() => handleEdit(facility)}
+                        >
+                          Edit
+                        </button>
+                        <button
+                          className="btn btn-danger btn-sm"
+                          onClick={() => handleDelete(facility._id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Add/Edit Facility Dialog */}
+        <Dialog
+          isOpen={showModal}
+          onClose={() => {
+            setShowModal(false);
+            resetForm();
+          }}
+          title={selectedFacility ? "Edit Facility" : "Add Facility"}
+          footer={
+            <>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => {
+                  setShowModal(false);
+                  resetForm();
+                }}
+                disabled={isSubmitting}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                form="facility-form"
+                className="btn btn-primary"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                    {selectedFacility ? "Saving..." : "Creating..."}
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-check-circle me-2"></i>
+                    {selectedFacility ? "Save Changes" : "Add Facility"}
+                  </>
+                )}
+              </button>
+            </>
+          }
+        >
+          <form id="facility-form" onSubmit={handleSubmit}>
+            <div className="mb-3">
+              <label className="form-label">Name *</label>
+              <input
+                type="text"
+                className="form-control"
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+                required
+                placeholder="Enter facility name"
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Description</label>
+              <textarea
+                className="form-control"
+                rows="3"
+                value={formData.description}
+                onChange={(e) =>
+                  setFormData({ ...formData, description: e.target.value })
+                }
+                placeholder="Enter facility description"
+              ></textarea>
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Category</label>
+              <select
+                className="form-select"
+                value={formData.category}
+                onChange={(e) =>
+                  setFormData({ ...formData, category: e.target.value })
+                }
+              >
+                <option value="Academic">Academic</option>
+                <option value="Sports">Sports</option>
+                <option value="Recreation">Recreation</option>
+                <option value="Technology">Technology</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Icon</label>
+              <select
+                className="form-select"
+                value={formData.icon}
+                onChange={(e) =>
+                  setFormData({ ...formData, icon: e.target.value })
+                }
+              >
+                <option value="bi-book">Book (Library)</option>
+                <option value="bi-flask">Flask (Science Lab)</option>
+                <option value="bi-dumbbell">Dumbbell (Sports)</option>
+                <option value="bi-brush">Brush (Art)</option>
+                <option value="bi-display">Display (Computer Lab)</option>
+                <option value="bi-utensils">Utensils (Cafeteria)</option>
+                <option value="bi-people">People (Playground)</option>
+              </select>
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Facility Image</label>
+              <input
+                type="file"
+                className={`form-control ${imageError ? "is-invalid" : ""}`}
+                accept="image/*"
+                onChange={handleImageChange}
+              />
+              {imageError && (
+                <div className="invalid-feedback">{imageError}</div>
+              )}
+              <small className="text-muted">
+                Supported formats: JPG, PNG, GIF, WebP. Max size: 5MB
+              </small>
+              {formData.imagePreview && (
+                <div className="mt-3">
+                  <img
+                    src={formData.imagePreview}
+                    alt="Preview"
+                    className="img-fluid rounded"
+                    style={{ maxHeight: "200px", maxWidth: "100%" }}
+                  />
+                </div>
+              )}
+            </div>
+          </form>
+        </Dialog>
       </div>
-    </div>
+    </>
   );
 }
-
-

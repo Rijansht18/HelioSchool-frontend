@@ -22,6 +22,7 @@ import ParentsTestimonials from "../pages/ParentsTestimonials";
 import FAQ from "../pages/FAQ";
 import ContactUs from "../pages/ContactUs";
 import Calendar from "../pages/Calendar";
+import News from "../pages/News";
 import NotFound from "../pages/NotFound";
 
 /* Admin */
@@ -68,6 +69,7 @@ export default function AppRouter() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/calendar" element={<Calendar />} />
+          <Route path="/news" element={<News />} />
 
           {/* Public 404 */}
           <Route path="*" element={<NotFound />} />

@@ -1,6 +1,5 @@
 // src/components/NotificationBell.jsx - UPDATED
 import React, { useState, useEffect, useRef } from "react";
-import { Bell } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useNotifications } from "../contexts/NotificationContext";
 
@@ -82,10 +81,9 @@ const NotificationBell = () => {
       markAsRead(notification._id);
     }
     setShowDropdown(false);
-
-    if (notification.actionUrl) {
-      window.location.href = notification.actionUrl;
-    }
+    
+    // Navigate to notifications view
+    window.location.href = "/admin/notifications";
   };
 
   const getIcon = (type) => {
@@ -143,11 +141,12 @@ const NotificationBell = () => {
       {/* Bell Button with Badge */}
       <button
         ref={bellRef}
-        className="icon-btn position-relative"
+        className="btn btn-link text-muted position-relative p-2"
         onClick={() => setShowDropdown(!showDropdown)}
         aria-label="Notifications"
+        type="button"
       >
-        <Bell size={18} />
+        <i className="bi bi-bell" style={{ fontSize: "18px" }}></i>
         {displayUnreadCount > 0 && (
           <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
             {displayUnreadCount > 9 ? "9+" : displayUnreadCount}
@@ -199,7 +198,7 @@ const NotificationBell = () => {
             {todaysNotifications.length === 0 ? (
               <div className="text-center py-4 text-muted">
                 <div className="mb-2">
-                  <Bell size={32} className="text-muted" />
+                  <i className="bi bi-bell text-muted" style={{ fontSize: "32px" }}></i>
                 </div>
                 <p className="mb-1">No notifications today</p>
                 <small className="text-muted">
