@@ -130,7 +130,7 @@ const Footer = () => {
                     <i className="bi bi-geo-alt"></i>
                     <div>
                       <h5>Main Campus</h5>
-                      <p>123 Education Street,<br />Knowledge City, ABC 12345</p>
+                      <p>Madhyapur Thimi-3 Gatthaghar,<br />Bhaktapur, Nepal</p>
                     </div>
                   </div>
                   <div className="contact-item">

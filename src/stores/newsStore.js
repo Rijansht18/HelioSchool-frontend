@@ -32,3 +32,10 @@ const useNewsStore = create((set) => ({
 export default useNewsStore;
 
 
+
+
+
+
+
+
+

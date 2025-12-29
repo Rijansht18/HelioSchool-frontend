@@ -89,7 +89,6 @@ const NotificationBell = () => {
   const getIcon = (type) => {
     switch (type) {
       case "contact": return "📧";
-      case "testimonial": return "⭐";
       case "admission": return "🎓";
       default: return "🔔";
     }
@@ -266,8 +265,6 @@ const NotificationBell = () => {
                               className={`badge ${
                                 notification.type === "contact"
                                   ? "bg-info"
-                                  : notification.type === "testimonial"
-                                  ? "bg-warning"
                                   : "bg-success"
                               }`}
                               style={{ fontSize: '0.7rem', padding: '0.2rem 0.4rem' }}

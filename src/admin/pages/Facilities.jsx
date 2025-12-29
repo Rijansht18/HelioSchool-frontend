@@ -11,6 +11,14 @@ const facilityIcons = {
   "Computer Lab": "bi-display",
   Cafeteria: "bi-utensils",
   Playground: "bi-people",
+  "Music Room": "bi-music-note-beamed",
+  "Swimming Pool": "bi-water",
+  "Medical Room": "bi-heart-pulse",
+  "Dance Studio": "bi-person-arms-up",
+  "Basketball Court": "bi-circle",
+  "Football Field": "bi-trophy",
+  "Auditorium": "bi-mic",
+  "Garden": "bi-flower1",
 };
 
 export default function Facilities() {
@@ -152,10 +160,52 @@ export default function Facilities() {
     <>
       <style>{`
         .facility-card {
-          transition: border-color 0.2s ease;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          border: 2px solid #e2e8f0;
         }
         .facility-card:hover {
-          border-color: var(--bs-primary) !important;
+          border-color: #3b82f6 !important;
+          transform: translateY(-4px);
+          box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+        }
+        .btn-primary {
+          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+          border: none;
+          transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+          background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .btn-outline-secondary {
+          border-color: #10b981;
+          color: #10b981;
+          transition: all 0.3s ease;
+        }
+        .btn-outline-secondary:hover {
+          background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+          border-color: #10b981;
+          color: white;
+          transform: translateY(-1px);
+        }
+        .btn-danger {
+          background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+          border: none;
+          transition: all 0.3s ease;
+        }
+        .btn-danger:hover {
+          background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        .facility-icon-container {
+          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+          transition: all 0.3s ease;
+        }
+        .facility-card:hover .facility-icon-container {
+          background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+          transform: scale(1.1);
         }
       `}</style>
       <div className="p-4">
@@ -221,11 +271,11 @@ export default function Facilities() {
                   )}
                   <div className="card-body p-4">
                     <div
-                      className="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center mx-auto mb-3"
+                      className="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center mx-auto mb-3 facility-icon-container"
                       style={{ height: "64px", width: "64px" }}
                     >
                       <i
-                        className={`bi ${facility.icon || facilityIcons[facility.name] || "bi-book"} text-primary`}
+                        className={`bi ${facility.icon || facilityIcons[facility.name] || "bi-book"} text-white`}
                         style={{ fontSize: "32px" }}
                       ></i>
                     </div>
@@ -349,13 +399,31 @@ export default function Facilities() {
                   setFormData({ ...formData, icon: e.target.value })
                 }
               >
-                <option value="bi-book">Book (Library)</option>
-                <option value="bi-flask">Flask (Science Lab)</option>
-                <option value="bi-dumbbell">Dumbbell (Sports)</option>
-                <option value="bi-brush">Brush (Art)</option>
-                <option value="bi-display">Display (Computer Lab)</option>
-                <option value="bi-utensils">Utensils (Cafeteria)</option>
-                <option value="bi-people">People (Playground)</option>
+                <option value="bi-book">📚 Book (Library)</option>
+                <option value="bi-flask">🧪 Flask (Science Lab)</option>
+                <option value="bi-dumbbell">🏋️ Dumbbell (Sports/Gym)</option>
+                <option value="bi-brush">🎨 Brush (Art Studio)</option>
+                <option value="bi-display">💻 Display (Computer Lab)</option>
+                <option value="bi-utensils">🍽️ Utensils (Cafeteria)</option>
+                <option value="bi-people">👥 People (Playground)</option>
+                <option value="bi-music-note-beamed">🎵 Music Note (Music Room)</option>
+                <option value="bi-water">🏊 Water (Swimming Pool)</option>
+                <option value="bi-heart-pulse">❤️ Heart Pulse (Medical Room)</option>
+                <option value="bi-person-arms-up">💃 Person Arms Up (Dance Studio)</option>
+                <option value="bi-circle">🏀 Circle (Basketball Court)</option>
+                <option value="bi-trophy">🏆 Trophy (Football Field)</option>
+                <option value="bi-mic">🎤 Microphone (Auditorium)</option>
+                <option value="bi-flower1">🌸 Flower (Garden)</option>
+                <option value="bi-building">🏢 Building (General Facility)</option>
+                <option value="bi-house">🏠 House (Dormitory)</option>
+                <option value="bi-camera">📷 Camera (Photography Lab)</option>
+                <option value="bi-tools">🔧 Tools (Workshop)</option>
+                <option value="bi-shield-check">🛡️ Shield (Security)</option>
+                <option value="bi-bus-front">🚌 Bus (Transportation)</option>
+                <option value="bi-wifi">📶 WiFi (IT Center)</option>
+                <option value="bi-lightbulb">💡 Lightbulb (Innovation Lab)</option>
+                <option value="bi-tree">🌳 Tree (Outdoor Area)</option>
+                <option value="bi-droplet">💧 Droplet (Water Facility)</option>
               </select>
             </div>
             <div className="mb-3">

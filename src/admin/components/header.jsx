@@ -1,5 +1,5 @@
 import { useAuth } from "../auth/AuthContext";
-import NotificationBell from "./NotificationBell";
+import NotificationDropdown from "./NotificationDropdown";
 
 export default function Header({ pageTitle = "Dashboard" }) {
   const { user, logout } = useAuth();
@@ -17,7 +17,7 @@ export default function Header({ pageTitle = "Dashboard" }) {
       {/* Actions */}
       <div className="d-flex align-items-center gap-3">
         {/* Notifications */}
-        <NotificationBell />
+        <NotificationDropdown />
 
         {/* User Badge */}
         <div className="d-flex align-items-center gap-2 bg-light rounded-pill px-3 py-2">

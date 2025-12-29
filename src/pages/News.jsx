@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { getPublishedNews, getNewsById } from "../services/newsApi";
@@ -15,11 +15,19 @@ const News = () => {
     isLoading,
     isError,
     error,
+    refetch,
   } = useQuery({
     queryKey: ["news", filters],
     queryFn: () => getPublishedNews(filters),
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    staleTime: 1 * 60 * 1000, // 1 minute - shorter stale time to get updates faster
+    refetchOnWindowFocus: true, // Refetch when user returns to the tab
+    refetchInterval: 2 * 60 * 1000, // Refetch every 2 minutes to get latest updates
   });
+
+  // Refetch news when component mounts or filters change
+  useEffect(() => {
+    refetch();
+  }, [filters, refetch]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -337,5 +345,7 @@ const News = () => {
 };
 
 export default News;
+
+
 
 

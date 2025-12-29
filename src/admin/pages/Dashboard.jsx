@@ -33,7 +33,6 @@ export default function Dashboard() {
       admission: { icon: 'bi-person-check', color: 'success' },
       team: { icon: 'bi-people', color: 'info' },
       event: { icon: 'bi-calendar-event', color: 'warning' },
-      testimonial: { icon: 'bi-star', color: 'primary' },
     };
     return configs[type] || { icon: 'bi-circle', color: 'secondary' };
   };
@@ -48,6 +47,9 @@ export default function Dashboard() {
     { label: "Programs", value: stats.counts.programs || 0, icon: "bi-book", color: "primary", path: "/admin/programs" },
     { label: "Facilities", value: stats.counts.facilities || 0, icon: "bi-building", color: "secondary", path: "/admin/facilities" },
     { label: "FAQs", value: stats.counts.faqs || 0, icon: "bi-question-circle", color: "info", path: "/admin/faqs" },
+    { label: "Careers", value: stats.counts.careers || 0, icon: "bi-briefcase", color: "success", path: "/admin/careers" },
+    { label: "Job Applications", value: stats.counts.careerApplications || 0, icon: "bi-file-person", color: "warning", path: "/admin/careers?tab=applications" },
+    { label: "General CVs", value: stats.counts.generalApplications || 0, icon: "bi-envelope", color: "info", path: "/admin/careers?tab=general" },
   ] : [];
 
   // Quick actions
@@ -224,7 +226,6 @@ export default function Dashboard() {
                         <div className="d-flex align-items-start gap-2">
                           <span className="fs-6">
                             {notification.type === "contact" && "📧"}
-                            {notification.type === "testimonial" && "⭐"}
                             {notification.type === "admission" && "🎓"}
                           </span>
                           <div className="flex-grow-1">

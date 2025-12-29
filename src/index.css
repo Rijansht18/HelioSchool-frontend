@@ -1,3 +1,6 @@
+/* Import Global Button Styles */
+@import './styles/Common/GlobalButtons.css';
+
 /* Custom CSS Variables */
 
 :root {

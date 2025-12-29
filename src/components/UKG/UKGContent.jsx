@@ -1,15 +1,17 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../../styles/UKG/UKGContent.css";
+import { useClassData } from "../../hooks/useClassData";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
 const UKGContent = () => {
   const [showEnroll, setShowEnroll] = useState(false);
   const [form, setForm] = useState({ name: "", childName: "", age: "", phone: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
-
-  const teachers = [
-    { name: "Ms. Karuna", role: "UKG Lead Teacher", bio: "7+ years of experience in early childhood and foundational academics.", img: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=800&auto=format&fit=crop" },
-    { name: "Mr. Rahul", role: "Assistant Teacher", bio: "Specializes in phonics, reading fluency, and numeracy development.", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" }
-  ];
+  const navigate = useNavigate();
+  
+  const { teachers, gallery, programs, events, loading } = useClassData("UKG");
 
   const curriculum = [
     { title: "Advanced Phonics & Reading", desc: "Sound blending, sentence reading, comprehension practice.", icon: "bi-book-half" },
@@ -53,7 +55,7 @@ const UKGContent = () => {
             <p>The UKG curriculum is designed to enhance reading fluency, numeracy, writing skills, and general knowledge.</p>
             
             <div className="hero-buttons">
-              <button onClick={() => setShowEnroll(true)} className="btn btn-primary">Book a Tour</button>
+              <button onClick={() => setShowEnroll(true)} className="btn btn-primary">Request Info</button>
               <a href="#gallery" className="btn btn-outline">See Gallery</a>
             </div>
 
@@ -103,26 +105,84 @@ const UKGContent = () => {
             {/* Teachers Section */}
             <section id="teachers" className="teachers-section">
               <h2>Meet Our Teachers</h2>
-              <div className="teachers-grid">
-                {teachers.map((t, i) => (
-                  <div key={i} className="teacher-card" style={{ animationDelay: `${i * 0.1}s` }}>
-                    <img src={t.img} alt={t.name} />
-                    <h4>{t.name}</h4>
-                    <span className="role">{t.role}</span>
-                    <p>{t.bio}</p>
+              {loading ? (
+                <div className="loading-state">
+                  <div className="spinner-border text-primary" role="status">
+                    <span className="visually-hidden">Loading...</span>
                   </div>
-                ))}
-              </div>
+                  <p>Loading teachers...</p>
+                </div>
+              ) : teachers.length > 0 ? (
+                <div className="teachers-grid">
+                  {teachers.map((t, i) => (
+                    <div key={t._id || i} className="teacher-card" style={{ animationDelay: `${i * 0.1}s` }}>
+                      <img 
+                        src={t.profileImage ? `${API_BASE_URL}${t.profileImage}` : '/placeholder-teacher.jpg'} 
+                        alt={t.name}
+                        onError={(e) => {
+                          e.target.src = '/placeholder-teacher.jpg';
+                        }}
+                      />
+                      <h4>{t.name}</h4>
+                      <span className="role">{t.designation || t.position}</span>
+                      <p>{t.bio || t.description}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <i className="bi bi-people"></i>
+                  <p>Teacher information will be available soon.</p>
+                </div>
+              )}
             </section>
 
             {/* Gallery Section */}
             <section id="gallery" className="gallery-section">
-              <h2>Gallery</h2>
-              <div className="gallery-grid">
-                <img src="https://images.unsplash.com/photo-1549057446-9f5c6ac91a02?q=80&w=800&auto=format&fit=crop" alt="gallery1" />
-                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop" alt="gallery2" />
-                <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?q=80&w=800&auto=format&fit=crop" alt="gallery3" />
+              <div className="gallery-header">
+                <h2>Gallery</h2>
+                {gallery.length > 6 && (
+                  <button 
+                    className="btn btn-outline-primary"
+                    onClick={() => navigate('/gallery')}
+                  >
+                    View More
+                  </button>
+                )}
               </div>
+              
+              {loading ? (
+                <div className="loading-state">
+                  <div className="spinner-border text-primary" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                  </div>
+                  <p>Loading gallery...</p>
+                </div>
+              ) : gallery.slice(0, 6).length > 0 ? (
+                <div className="gallery-grid">
+                  {gallery.slice(0, 6).map((item, i) => (
+                    <div key={item._id || i} className="gallery-item">
+                      <img 
+                        src={item.image ? `${API_BASE_URL}${item.image}` : '/placeholder-gallery.jpg'} 
+                        alt={item.title || `Gallery ${i + 1}`}
+                        onError={(e) => {
+                          e.target.src = '/placeholder-gallery.jpg';
+                        }}
+                      />
+                      {item.title && (
+                        <div className="gallery-overlay">
+                          <h5>{item.title}</h5>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <i className="bi bi-images"></i>
+                  <p>Gallery photos will be available soon.</p>
+                </div>
+              )}
             </section>
           </div>
 

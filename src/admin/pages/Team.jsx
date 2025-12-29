@@ -15,6 +15,7 @@ export default function Team() {
     email: "",
     phone: "",
     bio: "",
+    assignedClass: "",
     image: null,
     imagePreview: null,
   });
@@ -57,6 +58,7 @@ export default function Team() {
       email: "",
       phone: "",
       bio: "",
+      assignedClass: "",
       image: null,
       imagePreview: null,
     });
@@ -72,6 +74,7 @@ export default function Team() {
       email: member.email || "",
       phone: member.phone || "",
       bio: member.bio || "",
+      assignedClass: member.assignedClass || "",
       image: null,
       imagePreview: member.profileImage
         ? `http://localhost:5000${member.profileImage}`
@@ -102,6 +105,7 @@ export default function Team() {
         email: formData.email,
         phone: formData.phone,
         bio: formData.bio,
+        assignedClass: formData.assignedClass || null,
       };
 
       if (showAddModal) {
@@ -119,6 +123,7 @@ export default function Team() {
         email: "",
         phone: "",
         bio: "",
+        assignedClass: "",
         image: null,
         imagePreview: null,
       });
@@ -138,6 +143,7 @@ export default function Team() {
       email: "",
       phone: "",
       bio: "",
+      assignedClass: "",
       image: null,
       imagePreview: null,
     });
@@ -237,6 +243,9 @@ export default function Team() {
                     <div className="card-body p-3 mb-2">
                       <h4 className="fs-4 fw-semibold mb-1">{member.name}</h4>
                       <div className="fs-6 text-primary fw-medium mb-2">{member.role}</div>
+                      {member.assignedClass && (
+                        <div className="badge bg-info-subtle text-info mb-2">{member.assignedClass}</div>
+                      )}
                       {member.bio && (
                         <p className="fs-6 text-muted mb-3">{member.bio}</p>
                       )}
@@ -373,6 +382,27 @@ export default function Team() {
               />
             </div>
             <div className="mb-3">
+              <label className="form-label">Assigned Class</label>
+              <select
+                className="form-select"
+                value={formData.assignedClass}
+                onChange={(e) =>
+                  setFormData({ ...formData, assignedClass: e.target.value })
+                }
+              >
+                <option value="">Select Class (Optional)</option>
+                <option value="Playgroup">Playgroup</option>
+                <option value="Nursery">Nursery</option>
+                <option value="LKG">LKG</option>
+                <option value="UKG">UKG</option>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+              </select>
+            </div>
+            <div className="mb-3">
               <label className="form-label">Bio</label>
               <textarea
                 className="form-control"
@@ -506,6 +536,27 @@ export default function Team() {
                 }
                 placeholder="Enter phone number"
               />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Assigned Class</label>
+              <select
+                className="form-select"
+                value={formData.assignedClass}
+                onChange={(e) =>
+                  setFormData({ ...formData, assignedClass: e.target.value })
+                }
+              >
+                <option value="">Select Class (Optional)</option>
+                <option value="Playgroup">Playgroup</option>
+                <option value="Nursery">Nursery</option>
+                <option value="LKG">LKG</option>
+                <option value="UKG">UKG</option>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+              </select>
             </div>
             <div className="mb-3">
               <label className="form-label">Bio</label>

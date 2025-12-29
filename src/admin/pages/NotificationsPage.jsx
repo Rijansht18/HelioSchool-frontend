@@ -32,8 +32,6 @@ const NotificationsPage = () => {
     switch (type) {
       case "contact":
         return <i className="bi bi-envelope-fill text-info"></i>;
-      case "testimonial":
-        return <i className="bi bi-star-fill text-warning"></i>;
       case "admission":
         return <i className="bi bi-mortarboard-fill text-success"></i>;
       default:
@@ -45,8 +43,6 @@ const NotificationsPage = () => {
     switch (type) {
       case "contact":
         return "bg-info";
-      case "testimonial":
-        return "bg-warning";
       case "admission":
         return "bg-success";
       default:
@@ -222,7 +218,6 @@ const NotificationsPage = () => {
                   <option value="unread">Unread Only</option>
                   <option value="today">Today's Notifications</option>
                   <option value="contact">Contact Forms</option>
-                  <option value="testimonial">Testimonials</option>
                   <option value="admission">Admissions</option>
                 </select>
               </div>

@@ -7,11 +7,12 @@ const navItems = [
   { to: "/admin/admissions", label: "Admissions", icon: "bi-person-check" },
   { to: "/admin/team", label: "Team", icon: "bi-people" },
   { to: "/admin/events", label: "Events", icon: "bi-calendar-event" },
+  { to: "/admin/calendar", label: "Calendar", icon: "bi-calendar3" },
+  { to: "/admin/careers", label: "Careers", icon: "bi-briefcase" },
   { to: "/admin/gallery", label: "Gallery", icon: "bi-images" },
   { to: "/admin/news", label: "News", icon: "bi-newspaper" },
   { to: "/admin/facilities", label: "Facilities", icon: "bi-building" },
   { to: "/admin/programs", label: "Programs", icon: "bi-journal-text" },
-  { to: "/admin/testimonials", label: "Testimonials", icon: "bi-chat-quote" },
   { to: "/admin/faqs", label: "FAQs", icon: "bi-question-circle" },
   { to: "/admin/notifications", label: "Notifications", icon: "bi-bell" },
 ];

@@ -15,7 +15,6 @@ const pageTitles = {
   "/admin/news/edit/:id": "Edit News",
   "/admin/facilities": "Facilities",
   "/admin/programs": "Programs",
-  "/admin/testimonials": "Testimonials",
   "/admin/faqs": "FAQs",
   "/admin/notifications": "Notifications",
 };

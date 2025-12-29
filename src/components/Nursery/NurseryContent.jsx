@@ -1,15 +1,51 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../../styles/Nursery/NurseryContent.css";
+import { getTeamByClass } from "../../services/teamApi";
+import { getGalleryByClass } from "../../services/galleryApi";
+import { getProgramsByClass } from "../../services/programApi";
+import { getEventsByClass } from "../../services/eventApi";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
 const NurseryContent = () => {
   const [showEnroll, setShowEnroll] = useState(false);
   const [form, setForm] = useState({ name: "", childName: "", age: "", phone: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [teachers, setTeachers] = useState([]);
+  const [gallery, setGallery] = useState([]);
+  const [programs, setPrograms] = useState([]);
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
-  const teachers = [
-    { name: "Ms. Priya", role: "Nursery Teacher", bio: "Certified early childhood specialist with 5+ years of experience.", img: "https://images.unsplash.com/photo-1598214886806-c87b84b7078a?q=80&w=800&auto=format&fit=crop" },
-    { name: "Ms. Sana", role: "Assistant Teacher", bio: "Loves music, art, and helping children learn through play.", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop" }
-  ];
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const className = "Nursery";
+        
+        // Fetch teachers, gallery, programs, and events for this class
+        const [teachersRes, galleryRes, programsRes, eventsRes] = await Promise.all([
+          getTeamByClass(className),
+          getGalleryByClass(className),
+          getProgramsByClass(className),
+          getEventsByClass(className)
+        ]);
+
+        setTeachers(teachersRes.data || []);
+        setGallery(galleryRes.data || []);
+        setPrograms(programsRes.data || []);
+        setEvents(eventsRes.data || []);
+      } catch (error) {
+        console.error("Error fetching class data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   const curriculum = [
     { title: "Pre-Writing Skills", desc: "Tracing, patterns, grip exercises, and fine motor development.", icon: "bi-pencil" },
@@ -60,7 +96,7 @@ const NurseryContent = () => {
             <p>Our nursery program helps children develop essential early learning skills through structured activities, guided play, and a warm classroom environment.</p>
             
             <div className="hero-buttons">
-              <button onClick={() => setShowEnroll(true)} className="btn btn-primary">Book a Tour</button>
+              <button onClick={() => setShowEnroll(true)} className="btn btn-primary">Request Info</button>
               <a href="#gallery" className="btn btn-outline">See Gallery</a>
             </div>
 
@@ -110,26 +146,118 @@ const NurseryContent = () => {
             {/* Teachers Section */}
             <section id="teachers" className="teachers-section">
               <h2>Meet Our Teachers</h2>
-              <div className="teachers-grid">
-                {teachers.map((t, i) => (
-                  <div key={i} className="teacher-card" style={{ animationDelay: `${i * 0.2}s` }}>
-                    <img src={t.img} alt={t.name} />
-                    <h4>{t.name}</h4>
-                    <span className="role">{t.role}</span>
-                    <p>{t.bio}</p>
-                  </div>
-                ))}
-              </div>
+              {loading ? (
+                <p>Loading teachers...</p>
+              ) : teachers.length > 0 ? (
+                <div className="teachers-grid">
+                  {teachers.map((t, i) => (
+                    <div key={t._id || i} className="teacher-card" style={{ animationDelay: `${i * 0.2}s` }}>
+                      <img 
+                        src={t.profileImage ? `${API_BASE_URL}${t.profileImage}` : "https://via.placeholder.com/200"} 
+                        alt={t.name} 
+                      />
+                      <h4>{t.name}</h4>
+                      <span className="role">{t.designation || t.role}</span>
+                      <p>{t.bio || "Dedicated educator committed to student success."}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p>No teachers assigned yet.</p>
+              )}
             </section>
+
+            {/* Programs Section */}
+            {programs.length > 0 && (
+              <section id="programs" className="programs-section">
+                <h2>Our Programs</h2>
+                <div className="programs-grid">
+                  {programs.map((program, i) => (
+                    <div key={program._id || i} className="program-card">
+                      {program.image && (
+                        <img 
+                          src={`${API_BASE_URL}${program.image}`} 
+                          alt={program.name}
+                        />
+                      )}
+                      <h4>{program.name}</h4>
+                      <p>{program.description || "Comprehensive program designed for student success."}</p>
+                      {program.duration && <span className="duration">{program.duration}</span>}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Events Section */}
+            {events.length > 0 && (
+              <section id="events" className="events-section">
+                <h2>Upcoming Events</h2>
+                <div className="events-list">
+                  {events.slice(0, 5).map((event, i) => (
+                    <div key={event._id || i} className="event-item">
+                      <div className="event-date">
+                        <span className="day">{new Date(event.date).getDate()}</span>
+                        <span className="month">{new Date(event.date).toLocaleString('default', { month: 'short' })}</span>
+                      </div>
+                      <div className="event-details">
+                        <h4>{event.title}</h4>
+                        <p>{event.description || "Join us for this exciting event!"}</p>
+                        {event.time && <span className="event-time"><i className="bi bi-clock"></i> {event.time}</span>}
+                        {event.location && <span className="event-location"><i className="bi bi-geo-alt"></i> {event.location}</span>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Gallery Section */}
             <section id="gallery" className="gallery-section">
-              <h2>Gallery</h2>
-              <div className="gallery-grid">
-                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=800&auto=format&fit=crop" alt="gallery1" />
-                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop" alt="gallery2" />
-                <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=800&auto=format&fit=crop" alt="gallery3" />
+              <div className="gallery-header">
+                <h2>Gallery</h2>
+                {gallery.length > 6 && (
+                  <button 
+                    className="btn btn-outline-primary"
+                    onClick={() => navigate('/gallery')}
+                  >
+                    View More
+                  </button>
+                )}
               </div>
+              
+              {loading ? (
+                <div className="loading-state">
+                  <div className="spinner-border text-primary" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                  </div>
+                  <p>Loading gallery...</p>
+                </div>
+              ) : gallery.slice(0, 6).length > 0 ? (
+                <div className="gallery-grid">
+                  {gallery.slice(0, 6).map((item, i) => (
+                    <div key={item._id || i} className="gallery-item">
+                      <img 
+                        src={item.image ? `${API_BASE_URL}${item.image}` : '/placeholder-gallery.jpg'} 
+                        alt={item.title || `Gallery ${i + 1}`}
+                        onError={(e) => {
+                          e.target.src = '/placeholder-gallery.jpg';
+                        }}
+                      />
+                      {item.title && (
+                        <div className="gallery-overlay">
+                          <h5>{item.title}</h5>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <i className="bi bi-images"></i>
+                  <p>Gallery photos will be available soon.</p>
+                </div>
+              )}
             </section>
           </div>
 
