@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { toast } from 'react-toastify';
 import Dialog from "../../components/Common/Dialog";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
@@ -86,40 +87,70 @@ export default function Calendar() {
       const data = await response.json();
       if (data.success) {
         setShowModal(false);
+        toast.success(editingEvent ? 'Event updated successfully!' : 'Event added successfully!');
         await loadEvents();
       } else {
-        alert(data.error || 'Failed to save event');
+        toast.error(data.error || 'Failed to save event');
       }
     } catch (error) {
       console.error('Failed to save event:', error);
-      alert('Failed to save event');
+      toast.error('Failed to save event');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleDelete = async (id) => {
-    if (window.confirm('Are you sure you want to delete this event?')) {
-      try {
-        const token = localStorage.getItem('helioschool_token');
-        const response = await fetch(`${API_BASE_URL}/api/admin/calendar/${id}`, {
-          method: 'DELETE',
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        });
+  const handleDelete = async (id, title) => {
+    toast(
+      ({ closeToast }) => (
+        <div>
+          <p>Are you sure you want to delete <strong>{title}</strong>?</p>
+          <div className="d-flex gap-2 mt-2">
+            <button 
+              className="btn btn-danger btn-sm"
+              onClick={async () => {
+                try {
+                  const token = localStorage.getItem('helioschool_token');
+                  const response = await fetch(`${API_BASE_URL}/api/admin/calendar/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                      'Authorization': `Bearer ${token}`
+                    }
+                  });
 
-        const data = await response.json();
-        if (data.success) {
-          await loadEvents();
-        } else {
-          alert(data.error || 'Failed to delete event');
-        }
-      } catch (error) {
-        console.error('Failed to delete event:', error);
-        alert('Failed to delete event');
+                  const data = await response.json();
+                  if (data.success) {
+                    toast.success(`${title} deleted successfully`);
+                    await loadEvents();
+                  } else {
+                    toast.error(data.error || 'Failed to delete event');
+                  }
+                } catch (error) {
+                  console.error('Failed to delete event:', error);
+                  toast.error('Failed to delete event');
+                }
+                closeToast();
+              }}
+            >
+              Delete
+            </button>
+            <button 
+              className="btn btn-secondary btn-sm"
+              onClick={closeToast}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ),
+      {
+        position: "top-center",
+        autoClose: false,
+        closeOnClick: false,
+        draggable: false,
+        closeButton: false
       }
-    }
+    );
   };
 
   const getEventTypeColor = (type) => {
@@ -209,7 +240,7 @@ export default function Calendar() {
                               </button>
                               <button
                                 className="btn btn-outline-danger"
-                                onClick={() => handleDelete(event._id)}
+                                onClick={() => handleDelete(event._id, event.title)}
                               >
                                 <i className="bi bi-trash"></i>
                               </button>

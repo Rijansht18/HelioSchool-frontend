@@ -218,29 +218,57 @@ export default function Careers() {
       toast.error('Failed to update status');
     }
   };
-  const handleDelete = async (id) => {
-    if (window.confirm('Are you sure you want to delete this career post?')) {
-      try {
-        const token = localStorage.getItem('helioschool_token');
-        const response = await fetch(`${API_BASE_URL}/api/admin/careers/${id}`, {
-          method: 'DELETE',
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        });
+  const handleDelete = async (id, title) => {
+    toast(
+      ({ closeToast }) => (
+        <div>
+          <p>Are you sure you want to delete <strong>{title}</strong>?</p>
+          <div className="d-flex gap-2 mt-2">
+            <button 
+              className="btn btn-danger btn-sm"
+              onClick={async () => {
+                try {
+                  const token = localStorage.getItem('helioschool_token');
+                  const response = await fetch(`${API_BASE_URL}/api/admin/careers/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                      'Authorization': `Bearer ${token}`
+                    }
+                  });
 
-        const data = await response.json();
-        if (data.success) {
-          toast.success('Career deleted successfully!');
-          await loadCareers();
-        } else {
-          toast.error(data.error || 'Failed to delete career');
-        }
-      } catch (error) {
-        console.error('Failed to delete career:', error);
-        toast.error('Failed to delete career');
+                  const data = await response.json();
+                  if (data.success) {
+                    toast.success('Career deleted successfully!');
+                    await loadCareers();
+                  } else {
+                    toast.error(data.error || 'Failed to delete career');
+                  }
+                } catch (error) {
+                  console.error('Failed to delete career:', error);
+                  toast.error('Failed to delete career');
+                }
+                closeToast();
+              }}
+            >
+              Delete
+            </button>
+            <button 
+              className="btn btn-secondary btn-sm"
+              onClick={closeToast}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ),
+      {
+        position: "top-center",
+        autoClose: false,
+        closeOnClick: false,
+        draggable: false,
+        closeButton: false
       }
-    }
+    );
   };
 
   const getStatusColor = (status) => {
@@ -374,7 +402,7 @@ export default function Careers() {
                                 </button>
                                 <button
                                   className="btn btn-outline-danger"
-                                  onClick={() => handleDelete(career._id)}
+                                  onClick={() => handleDelete(career._id, career.title)}
                                   title="Delete Career"
                                 >
                                   <i className="bi bi-trash"></i>

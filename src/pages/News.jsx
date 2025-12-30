@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
 import { getPublishedNews, getNewsById } from "../services/newsApi";
 import useNewsStore from "../stores/newsStore";
-import "../styles/News.css";
+import "../styles/News/EditorialNews.css";
 
 const News = () => {
   const { filters, setFilters, selectedNews, setSelectedNews, clearSelectedNews } = useNewsStore();
   const [searchTerm, setSearchTerm] = useState(filters.search || "");
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const categories = ["All", "Achievement", "Events", "Announcements"];
 
   // Fetch news with TanStack Query
   const {
@@ -19,24 +21,26 @@ const News = () => {
   } = useQuery({
     queryKey: ["news", filters],
     queryFn: () => getPublishedNews(filters),
-    staleTime: 1 * 60 * 1000, // 1 minute - shorter stale time to get updates faster
-    refetchOnWindowFocus: true, // Refetch when user returns to the tab
-    refetchInterval: 2 * 60 * 1000, // Refetch every 2 minutes to get latest updates
+    staleTime: 1 * 60 * 1000,
+    refetchOnWindowFocus: true,
+    refetchInterval: 2 * 60 * 1000,
   });
 
-  // Refetch news when component mounts or filters change
   useEffect(() => {
     refetch();
   }, [filters, refetch]);
 
+  const handleCategoryFilter = (category) => {
+    setActiveCategory(category);
+    setFilters({ 
+      category: category === "All" ? "" : category, 
+      page: 1 
+    });
+  };
+
   const handleSearch = (e) => {
     e.preventDefault();
     setFilters({ search: searchTerm, page: 1 });
-  };
-
-  const handlePageChange = (newPage) => {
-    setFilters({ page: newPage });
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const formatDate = (dateString) => {
@@ -44,7 +48,7 @@ const News = () => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
       year: "numeric",
-      month: "long",
+      month: "short",
       day: "numeric",
     });
   };
@@ -55,291 +59,257 @@ const News = () => {
     return text.substring(0, maxLength) + "...";
   };
 
+  const featuredArticle = newsData?.data?.[0];
+  const regularArticles = newsData?.data?.slice(1) || [];
+  const trendingNews = newsData?.data?.slice(0, 5) || [];
+
   if (selectedNews) {
     return (
-      <div className="news-detail-page">
-        <div className="container py-5">
-          <button
-            className="btn btn-outline-primary mb-4"
-            onClick={clearSelectedNews}
-          >
-            <i className="bi bi-arrow-left me-2"></i>Back to News
-          </button>
-
-          <article className="news-article">
-            {selectedNews.featuredImage && (
-              <div className="news-featured-image mb-4">
-                <img
-                  src={`http://localhost:5000${selectedNews.featuredImage}`}
-                  alt={selectedNews.title}
-                  className="img-fluid rounded"
-                />
-              </div>
-            )}
-
-            <header className="news-header mb-4">
-              <h1 className="news-title">{selectedNews.title}</h1>
-              <div className="news-meta d-flex flex-wrap gap-3 text-muted">
-                {selectedNews.author && (
-                  <span>
-                    <i className="bi bi-person me-1"></i>
-                    {selectedNews.author}
-                  </span>
-                )}
-                {selectedNews.publishedAt && (
-                  <span>
-                    <i className="bi bi-calendar me-1"></i>
-                    {formatDate(selectedNews.publishedAt)}
-                  </span>
-                )}
-              </div>
-            </header>
-
-            {selectedNews.excerpt && (
-              <div className="news-excerpt lead mb-4 text-muted">
-                {selectedNews.excerpt}
-              </div>
-            )}
-
-            <div
-              className="news-content"
-              dangerouslySetInnerHTML={{ __html: selectedNews.content }}
-            />
-          </article>
+      <div className="editorial-news-page">
+        <div className="news-detail-page">
+          <div className="container" style={{ paddingTop: '120px' }}>
+            <button
+              className="btn btn-outline-primary mb-4"
+              onClick={clearSelectedNews}
+            >
+              <i className="bi bi-arrow-left me-2"></i>Back to News
+            </button>
+            <article className="news-article">
+              {selectedNews.featuredImage && (
+                <div className="news-featured-image mb-4">
+                  <img
+                    src={`http://localhost:5000${selectedNews.featuredImage}`}
+                    alt={selectedNews.title}
+                    className="img-fluid rounded"
+                  />
+                </div>
+              )}
+              <header className="news-header mb-4">
+                <h1 className="news-title">{selectedNews.title}</h1>
+                <div className="news-meta d-flex flex-wrap gap-3 text-muted">
+                  {selectedNews.author && (
+                    <span>
+                      <i className="bi bi-person me-1"></i>
+                      {selectedNews.author}
+                    </span>
+                  )}
+                  {selectedNews.publishedAt && (
+                    <span>
+                      <i className="bi bi-calendar me-1"></i>
+                      {formatDate(selectedNews.publishedAt)}
+                    </span>
+                  )}
+                </div>
+              </header>
+              {selectedNews.excerpt && (
+                <div className="news-excerpt lead mb-4 text-muted">
+                  {selectedNews.excerpt}
+                </div>
+              )}
+              <div
+                className="news-content"
+                dangerouslySetInnerHTML={{ __html: selectedNews.content }}
+              />
+            </article>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="news-page">
-      {/* Hero Section */}
-      <section className="news-hero bg-primary text-white py-5">
-        <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-8 mx-auto text-center">
-              <h1 className="display-4 fw-bold mb-3">School News & Updates</h1>
-              <p className="lead mb-4">
-                Stay informed with the latest news, announcements, and events
-                from Helio School
-              </p>
+    <div className="editorial-news-page">
+      {/* Featured Article Hero Section */}
+      {featuredArticle && (
+        <section className="featured-hero">
+          <div className="featured-hero-image">
+            <img 
+              src={featuredArticle.featuredImage ? `http://localhost:5000${featuredArticle.featuredImage}` : '/placeholder-news.jpg'} 
+              alt={featuredArticle.title}
+            />
+            <div className="featured-hero-overlay"></div>
+          </div>
+          <div className="featured-hero-content">
+            <div className="container">
+              <div className="featured-content-wrapper">
+                <span className="featured-category">{featuredArticle.category || 'Featured'}</span>
+                <h1 className="featured-title">{featuredArticle.title}</h1>
+                <p className="featured-excerpt">{featuredArticle.excerpt}</p>
+                <div className="featured-meta">
+                  <span className="featured-date">{formatDate(featuredArticle.publishedAt || featuredArticle.createdAt)}</span>
+                  {featuredArticle.author && <span className="featured-author">By {featuredArticle.author}</span>}
+                </div>
+                <button 
+                  className="featured-read-btn"
+                  onClick={() => {
+                    getNewsById(featuredArticle._id)
+                      .then((response) => {
+                        if (response.success && response.data) {
+                          setSelectedNews(response.data);
+                        }
+                      })
+                      .catch((err) => console.error("Error fetching article:", err));
+                  }}
+                >
+                  Read Full Story
+                  <i className="bi bi-arrow-right"></i>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Search Section */}
-      <section className="news-search py-4 bg-light">
+      {/* Main Content Area */}
+      <div className="news-main-content">
         <div className="container">
-          <form onSubmit={handleSearch} className="row g-3">
-            <div className="col-md-8">
-              <div className="input-group">
-                <span className="input-group-text bg-white">
-                  <i className="bi bi-search"></i>
-                </span>
-                <input
-                  type="text"
-                  className="form-control form-control-lg"
-                  placeholder="Search news articles..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
+          <div className="row">
+            {/* Articles Section */}
+            <div className="col-lg-8">
+              {/* Category Filter */}
+              <div className="category-filter">
+                <h2 className="section-title">Latest News & Updates</h2>
+                <div className="category-tabs">
+                  {categories.map((category) => (
+                    <button
+                      key={category}
+                      className={`category-tab ${activeCategory === category ? 'active' : ''}`}
+                      onClick={() => handleCategoryFilter(category)}
+                    >
+                      {category}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-            <div className="col-md-4">
-              <button
-                type="submit"
-                className="btn btn-primary btn-lg w-100"
-              >
-                <i className="bi bi-search me-2"></i>Search
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
 
-      {/* News Grid */}
-      <section className="news-content py-5">
-        <div className="container">
-          {isLoading && (
-            <div className="text-center py-5">
-              <div className="spinner-border text-primary" role="status">
-                <span className="visually-hidden">Loading...</span>
+              {/* Search Bar */}
+              <div className="search-section">
+                <form onSubmit={handleSearch} className="search-form">
+                  <div className="search-input-group">
+                    <i className="bi bi-search search-icon"></i>
+                    <input
+                      type="text"
+                      className="search-input"
+                      placeholder="Search articles..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                    <button type="submit" className="search-btn">Search</button>
+                  </div>
+                </form>
               </div>
-              <p className="mt-3 text-muted">Loading news articles...</p>
-            </div>
-          )}
 
-          {isError && (
-            <div className="alert alert-danger" role="alert">
-              <i className="bi bi-exclamation-triangle me-2"></i>
-              {error?.message || "Failed to load news articles. Please try again later."}
-            </div>
-          )}
+              {/* Articles Grid */}
+              {isLoading && (
+                <div className="loading-state">
+                  <div className="spinner-border" role="status"></div>
+                  <p>Loading articles...</p>
+                </div>
+              )}
 
-          {newsData?.data && newsData.data.length === 0 && !isLoading && (
-            <div className="text-center py-5">
-              <i className="bi bi-inbox display-1 text-muted"></i>
-              <h3 className="mt-3 text-muted">No news articles found</h3>
-              <p className="text-muted">
-                {filters.search
-                  ? "Try adjusting your search terms"
-                  : "Check back later for updates"}
-              </p>
-            </div>
-          )}
+              {isError && (
+                <div className="error-state">
+                  <i className="bi bi-exclamation-triangle"></i>
+                  <p>{error?.message || "Failed to load articles"}</p>
+                </div>
+              )}
 
-          {newsData?.data && newsData.data.length > 0 && (
-            <>
-              <div className="row g-4 mb-5">
-                {newsData.data.map((article) => (
-                  <div key={article._id} className="col-md-6 col-lg-4">
-                    <div className="news-card card h-100 shadow-sm border-0">
+              {regularArticles.length > 0 && (
+                <div className="articles-grid">
+                  {regularArticles.map((article) => (
+                    <article key={article._id} className="article-card">
                       {article.featuredImage && (
-                        <div className="news-card-image">
+                        <div className="article-image">
                           <img
                             src={`http://localhost:5000${article.featuredImage}`}
                             alt={article.title}
-                            className="card-img-top"
-                            style={{
-                              height: "200px",
-                              objectFit: "cover",
-                            }}
                           />
+                          <div className="article-date-badge">
+                            <span className="date-day">{new Date(article.publishedAt || article.createdAt).getDate()}</span>
+                            <span className="date-month">{new Date(article.publishedAt || article.createdAt).toLocaleDateString('en-US', { month: 'short' })}</span>
+                          </div>
                         </div>
                       )}
-                      <div className="card-body d-flex flex-column">
-                        <div className="news-card-meta mb-2">
-                          <small className="text-muted">
-                            <i className="bi bi-calendar me-1"></i>
-                            {formatDate(article.publishedAt || article.createdAt)}
-                          </small>
+                      <div className="article-content">
+                        <div className="article-meta">
+                          <span className="article-category">{article.category || 'News'}</span>
+                          <span className="article-date">{formatDate(article.publishedAt || article.createdAt)}</span>
                         </div>
-                        <h5 className="card-title news-card-title">
-                          {article.title}
-                        </h5>
-                        {article.excerpt && (
-                          <p className="card-text text-muted flex-grow-1">
-                            {truncateText(article.excerpt, 120)}
-                          </p>
-                        )}
+                        <h3 className="article-title">{article.title}</h3>
+                        <p className="article-excerpt">{truncateText(article.excerpt, 120)}</p>
                         <button
-                          className="btn btn-primary mt-auto align-self-start"
+                          className="read-more-btn"
                           onClick={() => {
-                            // Fetch full article details
                             getNewsById(article._id)
                               .then((response) => {
                                 if (response.success && response.data) {
                                   setSelectedNews(response.data);
                                 }
                               })
-                              .catch((err) => {
-                                console.error("Error fetching article:", err);
-                              });
+                              .catch((err) => console.error("Error fetching article:", err));
                           }}
                         >
                           Read More
-                          <i className="bi bi-arrow-right ms-2"></i>
+                          <i className="bi bi-arrow-right"></i>
                         </button>
                       </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Pagination */}
-              {newsData.pagination && newsData.pagination.totalPages > 1 && (
-                <nav aria-label="News pagination">
-                  <ul className="pagination justify-content-center">
-                    <li
-                      className={`page-item ${
-                        filters.page === 1 ? "disabled" : ""
-                      }`}
-                    >
-                      <button
-                        className="page-link"
-                        onClick={() => handlePageChange(filters.page - 1)}
-                        disabled={filters.page === 1}
-                      >
-                        <i className="bi bi-chevron-left"></i>
-                      </button>
-                    </li>
-
-                    {Array.from(
-                      { length: newsData.pagination.totalPages },
-                      (_, i) => i + 1
-                    )
-                      .filter((page) => {
-                        const current = filters.page;
-                        return (
-                          page === 1 ||
-                          page === newsData.pagination.totalPages ||
-                          (page >= current - 1 && page <= current + 1)
-                        );
-                      })
-                      .map((page, index, array) => {
-                        if (index > 0 && array[index - 1] !== page - 1) {
-                          return (
-                            <React.Fragment key={`ellipsis-${page}`}>
-                              <li className="page-item disabled">
-                                <span className="page-link">...</span>
-                              </li>
-                              <li
-                                className={`page-item ${
-                                  filters.page === page ? "active" : ""
-                                }`}
-                              >
-                                <button
-                                  className="page-link"
-                                  onClick={() => handlePageChange(page)}
-                                >
-                                  {page}
-                                </button>
-                              </li>
-                            </React.Fragment>
-                          );
-                        }
-                        return (
-                          <li
-                            key={page}
-                            className={`page-item ${
-                              filters.page === page ? "active" : ""
-                            }`}
-                          >
-                            <button
-                              className="page-link"
-                              onClick={() => handlePageChange(page)}
-                            >
-                              {page}
-                            </button>
-                          </li>
-                        );
-                      })}
-
-                    <li
-                      className={`page-item ${
-                        filters.page === newsData.pagination.totalPages
-                          ? "disabled"
-                          : ""
-                      }`}
-                    >
-                      <button
-                        className="page-link"
-                        onClick={() => handlePageChange(filters.page + 1)}
-                        disabled={
-                          filters.page === newsData.pagination.totalPages
-                        }
-                      >
-                        <i className="bi bi-chevron-right"></i>
-                      </button>
-                    </li>
-                  </ul>
-                </nav>
+                    </article>
+                  ))}
+                </div>
               )}
-            </>
-          )}
+
+              {newsData?.data && newsData.data.length === 0 && !isLoading && (
+                <div className="empty-state">
+                  <i className="bi bi-inbox"></i>
+                  <h3>No articles found</h3>
+                  <p>{filters.search ? "Try adjusting your search terms" : "Check back later for updates"}</p>
+                </div>
+              )}
+            </div>
+
+            {/* Sidebar */}
+            <div className="col-lg-4">
+              <div className="news-sidebar">
+                {/* Trending News */}
+                <div className="sidebar-section">
+                  <h3 className="sidebar-title">Trending News</h3>
+                  <div className="trending-list">
+                    {trendingNews.map((article, index) => (
+                      <div key={article._id} className="trending-item">
+                        <span className="trending-number">{index + 1}</span>
+                        <div className="trending-content">
+                          <h4 className="trending-title">{article.title}</h4>
+                          <span className="trending-date">{formatDate(article.publishedAt || article.createdAt)}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Newsletter Signup */}
+                <div className="sidebar-section">
+                  <div className="newsletter-signup">
+                    <h3 className="newsletter-title">Stay Updated</h3>
+                    <p className="newsletter-description">Subscribe to our newsletter for the latest school news and updates.</p>
+                    <form className="newsletter-form">
+                      <input
+                        type="email"
+                        className="newsletter-input"
+                        placeholder="Enter your email"
+                        required
+                      />
+                      <button type="submit" className="newsletter-btn">
+                        Subscribe
+                        <i className="bi bi-envelope"></i>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 };

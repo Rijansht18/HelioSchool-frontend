@@ -25,6 +25,7 @@ import News from "../pages/News";
 import TestimonialsPage from "../pages/TestimonialsPage";
 import CareersPage from "../pages/CareersPage";
 import JobApplyPage from "../pages/JobApplyPage";
+import Programs from "../pages/Programs";
 import NotFound from "../pages/NotFound";
 
 /* Admin */
@@ -74,6 +75,7 @@ export default function AppRouter() {
           <Route path="/testimonials" element={<TestimonialsPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/careers/:careerId/apply" element={<JobApplyPage />} />
+          <Route path="/programs" element={<Programs />} />
 
           {/* Public 404 */}
           <Route path="*" element={<NotFound />} />

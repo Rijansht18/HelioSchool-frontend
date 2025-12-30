@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { io } from "socket.io-client";
 import { getGallery } from "../../services/galleryApi";
-import "../../styles/Gallery/Gallery.css";
+import "../../styles/Gallery/ModernGallery.css";
 import "../../styles/Gallery/PremiumLightbox.css";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
@@ -222,12 +222,24 @@ const Gallery = () => {
 
   if (!categories.length) {
     return (
-      <div className="gallery-container text-center py-5">
-        <i className="bi bi-images display-1 text-muted mb-3" />
-        <h3 className="text-muted">Gallery Coming Soon</h3>
-        <p className="text-muted">
-          Our photo gallery will be available soon.
-        </p>
+      <div className="modern-gallery-container">
+        <div className="gallery-sticky-header">
+          <div className="header-content">
+            <h1 className="gallery-main-title">Our Gallery</h1>
+            <div className="gallery-description-box">
+              <p className="gallery-description">
+                Our photo gallery will be available soon. Stay tuned for amazing moments from our school community.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="albums-section">
+          <div className="empty-gallery-state">
+            <i className="bi bi-images"></i>
+            <h3>Gallery Coming Soon</h3>
+            <p>We're preparing beautiful memories to share with you.</p>
+          </div>
+        </div>
       </div>
     );
   }
@@ -235,36 +247,50 @@ const Gallery = () => {
   /* ================= MAIN UI ================= */
 
   return (
-    <div className="gallery-container">
-      {/* Enhanced Header */}
-      <div className="gallery-header">
-        <h1 className="gallery-title">Our Gallery</h1>
-        <p className="gallery-description">
-          Explore our vibrant school community through these memorable moments. 
-          From academic achievements to cultural celebrations, sports events to creative expressions - 
-          discover the rich tapestry of experiences that make our school special.
-        </p>
+    <div className="modern-gallery-container">
+      {/* Sticky Header Section */}
+      <div className="gallery-sticky-header">
+        <div className="header-content">
+          <h1 className="gallery-main-title">Our Gallery</h1>
+          <div className="gallery-description-box">
+            <p className="gallery-description">
+              Explore our vibrant school community through these memorable moments. 
+              From academic achievements to cultural celebrations, sports events to creative expressions - 
+              discover the rich tapestry of experiences that make our school special.
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* CATEGORY GRID */}
-      <div className="category-grid">
-        {categories.map((category, index) => (
-          <div
-            key={category.id}
-            className={`category-card ${isVisible ? "fade-in" : ""}`}
-            style={{
-              animationDelay: `${index * 0.1}s`,
-              backgroundImage: `linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.7)), url(${category.bgImage})`
-            }}
-            onClick={() => openCategoryLightbox(category)}
-          >
-            <div className="category-content">
-              <h3>{category.name}</h3>
-              <p>{category.images.length} Photos</p>
-              <div className="view-category-btn">View Photos</div>
+      {/* Album Cards Grid */}
+      <div className="albums-section">
+        <div className="albums-grid">
+          {categories.map((category, index) => (
+            <div
+              key={category.id}
+              className={`album-card ${isVisible ? "fade-in" : ""}`}
+              style={{ animationDelay: `${index * 0.1}s` }}
+              onClick={() => openCategoryLightbox(category)}
+            >
+              <div className="album-image-container">
+                <img 
+                  src={category.bgImage} 
+                  alt={category.name}
+                  className="album-image"
+                />
+                <div className="album-overlay"></div>
+              </div>
+              <div className="album-content">
+                <h3 className="album-title">{category.name}</h3>
+                <p className="album-count">{category.images.length} photos</p>
+                <button className="view-photos-btn">
+                  View Photos
+                  <i className="bi bi-arrow-right"></i>
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       {/* LIGHTBOX */}

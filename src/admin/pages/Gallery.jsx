@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { toast } from 'react-toastify';
 import Dialog from "../../components/Common/Dialog";
 import { getAllGallery, createGallery, createBulkGallery, deleteGallery } from "../services/galleryApi";
 import { addHelioPhotosToGallery } from "../utils/addHelioPhotos";
@@ -125,16 +126,45 @@ export default function Gallery() {
     setShowBulkModal(true);
   };
 
-  const handleDelete = async (id) => {
-    if (window.confirm("Are you sure you want to delete this image?")) {
-      try {
-        await deleteGallery(id);
-        await loadGallery(); // Reload gallery
-      } catch (error) {
-        console.error('Failed to delete gallery item:', error);
-        alert('Failed to delete image. Please try again.');
+  const handleDelete = async (id, title) => {
+    toast(
+      ({ closeToast }) => (
+        <div>
+          <p>Are you sure you want to delete <strong>{title}</strong>?</p>
+          <div className="d-flex gap-2 mt-2">
+            <button 
+              className="btn btn-danger btn-sm"
+              onClick={async () => {
+                try {
+                  await deleteGallery(id);
+                  await loadGallery();
+                  toast.success(`${title} deleted successfully`);
+                } catch (error) {
+                  console.error('Failed to delete gallery item:', error);
+                  toast.error('Failed to delete image. Please try again.');
+                }
+                closeToast();
+              }}
+            >
+              Delete
+            </button>
+            <button 
+              className="btn btn-secondary btn-sm"
+              onClick={closeToast}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ),
+      {
+        position: "top-center",
+        autoClose: false,
+        closeOnClick: false,
+        draggable: false,
+        closeButton: false
       }
-    }
+    );
   };
 
   const handleSubmit = async (e) => {
@@ -154,6 +184,7 @@ export default function Gallery() {
       submitData.append('image', formData.image);
 
       await createGallery(submitData);
+      toast.success('Photo uploaded successfully!');
       setShowModal(false);
       setFormData({
         title: "",
@@ -166,7 +197,7 @@ export default function Gallery() {
       await loadGallery(); // Reload gallery
     } catch (error) {
       console.error('Failed to create gallery item:', error);
-      alert('Failed to upload image. Please try again.');
+      toast.error('Failed to upload image. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -191,6 +222,7 @@ export default function Gallery() {
       });
 
       await createBulkGallery(submitData);
+      toast.success(`${bulkFiles.length} photos uploaded successfully!`);
       setShowBulkModal(false);
       setBulkFiles([]);
       setBulkCategory("Academic");
@@ -200,29 +232,57 @@ export default function Gallery() {
       await loadGallery(); // Reload gallery
     } catch (error) {
       console.error('Failed to bulk upload:', error);
-      alert('Failed to upload images. Please try again.');
+      toast.error('Failed to upload images. Please try again.');
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleAddHelioPhotos = async () => {
-    if (window.confirm('This will add 19 sample photos from the Helio collection to your gallery. Continue?')) {
-      try {
-        setAddingHelioPhotos(true);
-        const results = await addHelioPhotosToGallery(createGallery);
-        const successful = results.filter(r => r.success).length;
-        const failed = results.filter(r => !r.success).length;
-        
-        alert(`Added ${successful} photos successfully. ${failed > 0 ? `${failed} failed.` : ''}`);
-        await loadGallery(); // Reload gallery
-      } catch (error) {
-        console.error('Failed to add Helio photos:', error);
-        alert('Failed to add Helio photos. Please try again.');
-      } finally {
-        setAddingHelioPhotos(false);
+    toast(
+      ({ closeToast }) => (
+        <div>
+          <p>This will add 19 sample photos from the Helio collection to your gallery. Continue?</p>
+          <div className="d-flex gap-2 mt-2">
+            <button 
+              className="btn btn-primary btn-sm"
+              onClick={async () => {
+                try {
+                  setAddingHelioPhotos(true);
+                  const results = await addHelioPhotosToGallery(createGallery);
+                  const successful = results.filter(r => r.success).length;
+                  const failed = results.filter(r => !r.success).length;
+                  
+                  toast.success(`Added ${successful} photos successfully. ${failed > 0 ? `${failed} failed.` : ''}`);
+                  await loadGallery();
+                } catch (error) {
+                  console.error('Failed to add Helio photos:', error);
+                  toast.error('Failed to add Helio photos. Please try again.');
+                } finally {
+                  setAddingHelioPhotos(false);
+                }
+                closeToast();
+              }}
+            >
+              Add Photos
+            </button>
+            <button 
+              className="btn btn-secondary btn-sm"
+              onClick={closeToast}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ),
+      {
+        position: "top-center",
+        autoClose: false,
+        closeOnClick: false,
+        draggable: false,
+        closeButton: false
       }
-    }
+    );
   };
 
   const getCategoryBadgeClass = (cat) => {
@@ -374,7 +434,7 @@ export default function Gallery() {
                         />
                         <button
                           className="btn btn-danger rounded-circle p-2 position-absolute top-0 end-0 m-2 delete-btn"
-                          onClick={() => handleDelete(item._id)}
+                          onClick={() => handleDelete(item._id, item.title)}
                           style={{ width: "36px", height: "36px" }}
                         >
                           <i className="bi bi-x"></i>
@@ -407,7 +467,7 @@ export default function Gallery() {
                   />
                   <button
                     className="btn btn-danger rounded-circle p-2 position-absolute top-0 end-0 m-2 delete-btn"
-                    onClick={() => handleDelete(item._id)}
+                    onClick={() => handleDelete(item._id, item.title)}
                     style={{ width: "36px", height: "36px" }}
                   >
                     <i className="bi bi-x"></i>

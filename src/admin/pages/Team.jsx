@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { toast } from 'react-toastify';
 import Dialog from "../../components/Common/Dialog";
 import useTeamStore from "../stores/teamStore";
 import { useAuth } from "../auth/AuthContext";
@@ -84,14 +85,43 @@ export default function Team() {
     setShowEditModal(true);
   };
 
-  const handleDelete = async (id) => {
-    if (window.confirm("Are you sure you want to delete this team member?")) {
-      try {
-        await deleteTeam(id);
-      } catch (error) {
-        alert(error.response?.data?.error || "Failed to delete team member");
+  const handleDelete = async (id, memberName) => {
+    toast(
+      ({ closeToast }) => (
+        <div>
+          <p>Are you sure you want to delete <strong>{memberName}</strong>?</p>
+          <div className="d-flex gap-2 mt-2">
+            <button 
+              className="btn btn-danger btn-sm"
+              onClick={async () => {
+                try {
+                  await deleteTeam(id);
+                  toast.success(`${memberName} deleted successfully`);
+                } catch (error) {
+                  toast.error(error.response?.data?.error || "Failed to delete team member");
+                }
+                closeToast();
+              }}
+            >
+              Delete
+            </button>
+            <button 
+              className="btn btn-secondary btn-sm"
+              onClick={closeToast}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ),
+      {
+        position: "top-center",
+        autoClose: false,
+        closeOnClick: false,
+        draggable: false,
+        closeButton: false
       }
-    }
+    );
   };
 
   const handleSubmit = async (e) => {
@@ -110,9 +140,11 @@ export default function Team() {
 
       if (showAddModal) {
         await createTeam(teamData, formData.image);
+        toast.success('Team member added successfully!');
         setShowAddModal(false);
       } else {
         await updateTeam(selectedMember._id, teamData, formData.image);
+        toast.success('Team member updated successfully!');
         setShowEditModal(false);
         setSelectedMember(null);
       }
@@ -130,7 +162,7 @@ export default function Team() {
       setImageError("");
     } catch (error) {
       console.error("Error saving team member:", error);
-      alert(error.response?.data?.error || "Failed to save team member");
+      toast.error(error.response?.data?.error || "Failed to save team member");
     } finally {
       setIsSubmitting(false);
     }
@@ -273,7 +305,7 @@ export default function Team() {
                           </button>
                           <button
                             className="btn btn-danger btn-sm"
-                            onClick={() => handleDelete(member._id)}
+                            onClick={() => handleDelete(member._id, member.name)}
                           >
                             Delete
                           </button>

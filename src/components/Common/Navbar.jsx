@@ -176,6 +176,14 @@ const Navbar = () => {
                   onMouseLeave={handleDropdownLeave}
                 >
                   <li>
+                    <Link className="dropdown-item" to="/programs" onClick={handleDropdownItemClick}>
+                      <i className="bi bi-calendar-event me-2"></i>Programs & Events
+                    </Link>
+                  </li>
+                  <li>
+                    <hr className="dropdown-divider" />
+                  </li>
+                  <li>
                     <Link className="dropdown-item" to="/playgroup" onClick={handleDropdownItemClick}>
                       <i className="bi bi-balloon me-2"></i>Playgroup
                     </Link>
@@ -328,6 +336,13 @@ const Navbar = () => {
               </button>
               <div className="collapse" id="mobilePrograms">
                 <div className="mobile-dropdown-content">
+                  <Link
+                    className="mobile-dropdown-item"
+                    to="/programs"
+                    onClick={closeMobileMenu}
+                  >
+                    <i className="bi bi-calendar-event me-3"></i>Programs & Events
+                  </Link>
                   <Link
                     className="mobile-dropdown-item"
                     to="/playgroup"
