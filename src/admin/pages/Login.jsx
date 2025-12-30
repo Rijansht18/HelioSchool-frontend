@@ -22,6 +22,7 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -83,99 +84,111 @@ export default function Login() {
   };
 
   return (
-    <div className="auth-wrapper">
-      <div className="auth-card">
-        <div className="auth-brand">
-          <div className="brand-icon">H</div>
-          <div>
-            <div className="brand-name">Helio Admin</div>
-            <div className="brand-sub">Control Center</div>
-          </div>
-        </div>
+    <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+      <div className="container">
+        <div className="row justify-content-center">
+          <div className="col-md-6 col-lg-4">
+            <div className="card shadow-lg border-0 rounded">
+              <div className="card-body p-4">
+                {/* Logo/Title */}
+                <div className="text-center mb-4">
+                  <h1 className="fs-2 fw-bold text-primary mb-2">Helio Admin</h1>
+                  <p className="text-muted mb-0">Sign in to manage the school site</p>
+                </div>
 
-        <h2>Welcome back</h2>
-        <p className="text-muted">Sign in to manage the school site</p>
+                {(serverError || authError) && (
+                  <div className="alert alert-danger" role="alert">
+                    {serverError || authError}
+                  </div>
+                )}
 
-        {(serverError || authError) && (
-          <div className="alert alert-danger" role="alert">
-            {serverError || authError}
-          </div>
-        )}
+                <form onSubmit={handleSubmit}>
+                  <div className="mb-3">
+                    <label htmlFor="email" className="form-label">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      className={`form-control ${errors.email ? "is-invalid" : ""}`}
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="admin@helio.edu"
+                      disabled={loading}
+                      autoComplete="email"
+                      aria-describedby="emailHelp"
+                    />
+                    {errors.email && (
+                      <div className="invalid-feedback" id="emailError">
+                        {errors.email[0]}
+                      </div>
+                    )}
+                  </div>
 
-        <form onSubmit={handleSubmit} className="auth-form">
-          <div className="mb-3">
-            <label htmlFor="email" className="form-label">
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              className={`form-control ${errors.email ? "is-invalid" : ""}`}
-              value={form.email}
-              onChange={handleChange}
-              placeholder="admin@helio.edu"
-              disabled={loading}
-              autoComplete="email"
-              aria-describedby="emailHelp"
-            />
-            {errors.email && (
-              <div className="invalid-feedback" id="emailError">
-                {errors.email[0]}
+                  <div className="mb-3">
+                    <label htmlFor="password" className="form-label">
+                      Password
+                    </label>
+                    <div className="input-group">
+                      <input
+                        id="password"
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        className={`form-control ${errors.password ? "is-invalid" : ""}`}
+                        value={form.password}
+                        onChange={handleChange}
+                        placeholder="••••••••"
+                        disabled={loading}
+                        autoComplete="current-password"
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-outline-secondary"
+                        onClick={() => setShowPassword(!showPassword)}
+                        disabled={loading}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        style={{ borderLeft: "none" }}
+                      >
+                        <i className={showPassword ? "bi bi-eye-slash" : "bi bi-eye"}></i>
+                      </button>
+                    </div>
+                    {errors.password && (
+                      <div className="invalid-feedback d-block" id="passwordError">
+                        {errors.password[0]}
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="btn btn-primary w-100"
+                    disabled={loading}
+                    aria-busy={loading}
+                  >
+                    {loading ? (
+                      <>
+                        <span
+                          className="spinner-border spinner-border-sm me-2"
+                          role="status"
+                          aria-hidden="true"
+                        ></span>
+                        Signing in...
+                      </>
+                    ) : (
+                      "Login"
+                    )}
+                  </button>
+                </form>
+
+                <div className="mt-4 text-center">
+                  <p className="fs-6 mb-0">
+                    No account? <Link to="/admin/register">Create one</Link>
+                  </p>
+                </div>
               </div>
-            )}
+            </div>
           </div>
-
-          <div className="mb-3">
-            <label htmlFor="password" className="form-label">
-              Password
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              className={`form-control ${errors.password ? "is-invalid" : ""}`}
-              value={form.password}
-              onChange={handleChange}
-              placeholder="••••••••"
-              disabled={loading}
-              autoComplete="current-password"
-            />
-            {errors.password && (
-              <div className="invalid-feedback" id="passwordError">
-                {errors.password[0]}
-              </div>
-            )}
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary w-100 mt-3"
-            disabled={loading}
-            aria-busy={loading}
-          >
-            {loading ? (
-              <>
-                <span
-                  className="spinner-border spinner-border-sm me-2"
-                  role="status"
-                  aria-hidden="true"
-                ></span>
-                Signing in...
-              </>
-            ) : (
-              "Login"
-            )}
-          </button>
-        </form>
-
-        <div className="mt-4 text-center">
-          <p className="auth-footer mb-0">
-            No account? <Link to="/admin/register">Create one</Link>
-          </p>
-          <p className="text-muted small mt-2">
-            Demo: admin@helio.edu / password123
-          </p>
         </div>
       </div>
     </div>

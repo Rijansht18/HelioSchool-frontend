@@ -18,10 +18,14 @@ import Playgroup from "../pages/Playgroup";
 import Nursery from "../pages/Nursery";
 import LKG from "../pages/LKG";
 import UKG from "../pages/UKG";
-import ParentsTestimonials from "../pages/ParentsTestimonials";
 import FAQ from "../pages/FAQ";
 import ContactUs from "../pages/ContactUs";
 import Calendar from "../pages/Calendar";
+import News from "../pages/News";
+import TestimonialsPage from "../pages/TestimonialsPage";
+import CareersPage from "../pages/CareersPage";
+import JobApplyPage from "../pages/JobApplyPage";
+import Programs from "../pages/Programs";
 import NotFound from "../pages/NotFound";
 
 /* Admin */
@@ -64,10 +68,14 @@ export default function AppRouter() {
           <Route path="/nursery" element={<Nursery />} />
           <Route path="/lkg" element={<LKG />} />
           <Route path="/ukg" element={<UKG />} />
-          <Route path="/parents" element={<ParentsTestimonials />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/calendar" element={<Calendar />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/testimonials" element={<TestimonialsPage />} />
+          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/careers/:careerId/apply" element={<JobApplyPage />} />
+          <Route path="/programs" element={<Programs />} />
 
           {/* Public 404 */}
           <Route path="*" element={<NotFound />} />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { submitAdmission } from "../../services/admissionApi";
 import "../../styles/Admission/AdmissionContent.css";
 
 const AdmissionContent = () => {
@@ -15,6 +16,10 @@ const AdmissionContent = () => {
   });
   const [submitted, setSubmitted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
     setIsVisible(true);
@@ -29,24 +34,63 @@ const AdmissionContent = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setSuccess(false);
+    setLoading(true);
     setSubmitted(true);
-    setTimeout(() => {
+
+    try {
+      const response = await submitAdmission(formData);
+      
+      if (response.success) {
+        setSuccess(true);
+        setSuccessMessage(
+          response.message || 
+          "Application submitted successfully! We will contact you soon."
+        );
+        // Reset form
+        setFormData({
+          studentName: "",
+          dateOfBirth: "",
+          grade: "",
+          parentName: "",
+          email: "",
+          phone: "",
+          address: "",
+          previousSchool: "",
+          notes: ""
+        });
+        
+        // Scroll to top to show success message
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        
+        // Show success message for 5 seconds
+        setTimeout(() => {
+          setSubmitted(false);
+          setSuccess(false);
+          setSuccessMessage("");
+        }, 5000);
+      } else {
+        throw new Error(response.error || "Failed to submit application");
+      }
+    } catch (err) {
+      console.error("Admission submission error:", err);
+      const errorMessage = 
+        err.response?.data?.error ||
+        err.response?.data?.message ||
+        err.message ||
+        "Failed to submit application. Please try again.";
+      
+      setError(errorMessage);
       setSubmitted(false);
-      setFormData({
-        studentName: "",
-        dateOfBirth: "",
-        grade: "",
-        parentName: "",
-        email: "",
-        phone: "",
-        address: "",
-        previousSchool: "",
-        notes: ""
-      });
-      alert("Application submitted successfully! We will contact you soon.");
-    }, 1000);
+      
+      // Scroll to top to show error message
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -89,6 +133,38 @@ const AdmissionContent = () => {
               </div>
               
               <form onSubmit={handleSubmit} className="admission-form">
+                {/* Success Message */}
+                {success && (
+                  <div className="alert alert-success alert-dismissible fade show" role="alert">
+                    <i className="bi bi-check-circle me-2"></i>
+                    <strong>Success!</strong> {successMessage}
+                    <button
+                      type="button"
+                      className="btn-close"
+                      onClick={() => {
+                        setSuccess(false);
+                        setSuccessMessage("");
+                        setSubmitted(false);
+                      }}
+                      aria-label="Close"
+                    ></button>
+                  </div>
+                )}
+
+                {/* Error Message */}
+                {error && (
+                  <div className="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i className="bi bi-exclamation-triangle me-2"></i>
+                    <strong>Error!</strong> {error}
+                    <button
+                      type="button"
+                      className="btn-close"
+                      onClick={() => setError("")}
+                      aria-label="Close"
+                    ></button>
+                  </div>
+                )}
+
                 <div className="form-row">
                   <div className="form-group">
                     <label>Student Name *</label>
@@ -203,9 +279,21 @@ const AdmissionContent = () => {
                 <button 
                   type="submit" 
                   className="submit-btn"
-                  disabled={submitted}
+                  disabled={loading || submitted}
                 >
-                  {submitted ? "Submitting..." : "Submit Application"}
+                  {loading ? (
+                    <>
+                      <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                      Submitting...
+                    </>
+                  ) : submitted ? (
+                    <>
+                      <i className="bi bi-check-circle me-2"></i>
+                      Submitted!
+                    </>
+                  ) : (
+                    "Submit Application"
+                  )}
                 </button>
               </form>
             </div>

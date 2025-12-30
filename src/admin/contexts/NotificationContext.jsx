@@ -177,13 +177,13 @@ export const NotificationProvider = ({ children }) => {
 
     try {
       const [notificationsRes, statsRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/notifications", {
+        axios.get("http://localhost:5000/api/admin/notifications", {
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
         }),
-        axios.get("http://localhost:5000/api/notifications/stats", {
+        axios.get("http://localhost:5000/api/admin/notifications/stats", {
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
@@ -268,7 +268,7 @@ export const NotificationProvider = ({ children }) => {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/notifications/${notificationId}/read`,
+        `http://localhost:5000/api/admin/notifications/${notificationId}/read`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -300,7 +300,7 @@ export const NotificationProvider = ({ children }) => {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/notifications/read-all`,
+        `http://localhost:5000/api/admin/notifications/mark-all-read`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );

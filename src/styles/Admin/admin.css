@@ -60,25 +60,41 @@
 
 .icon-btn {
   border: none;
-  background: white;
-  color: #1f2937;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: white !important;
   width: 38px;
   height: 38px;
   border-radius: 10px;
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.icon-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  color: white !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 .icon-btn.ghost {
-  background: #f3f4f6;
-  color: #1f2937;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb) !important;
+  color: #1f2937 !important;
   box-shadow: none;
   border: 1px solid #e5e7eb;
 }
 
 .icon-btn.ghost:hover {
-  background: #e5e7eb;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: white !important;
+  border-color: #2563eb;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
 }
 
 .sidebar-nav {
@@ -366,6 +382,56 @@
   display: flex;
   gap: 8px;
   justify-content: flex-end;
+  align-items: center;
+}
+
+.table-actions .btn,
+.table-actions button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: white !important;
+  border: 2px solid #2563eb !important;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  min-height: 36px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 10;
+  position: relative;
+}
+
+.table-actions .btn:hover,
+.table-actions button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  color: white !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  text-decoration: none;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.table-actions .btn-danger,
+.table-actions .delete-btn {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  border-color: #dc2626 !important;
+}
+
+.table-actions .btn-danger:hover,
+.table-actions .delete-btn:hover {
+  background: linear-gradient(135deg, #b91c1c, #991b1b) !important;
+  border-color: #b91c1c !important;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
 }
 
 .pill {
@@ -668,5 +734,89 @@
     grid-template-columns: 1fr;
     align-items: flex-start;
   }
+}
+
+/* Additional Button Overrides for Better Visibility */
+.admin-shell .btn,
+.admin-shell button,
+.admin-content .btn,
+.admin-content button,
+.card .btn,
+.card button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: white !important;
+  border: 2px solid #2563eb !important;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  min-height: 40px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative;
+  z-index: 5;
+}
+
+.admin-shell .btn:hover,
+.admin-shell button:hover,
+.admin-content .btn:hover,
+.admin-content button:hover,
+.card .btn:hover,
+.card button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  color: white !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  text-decoration: none;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Ensure all form buttons are visible */
+.admin-shell form .btn,
+.admin-shell form button,
+.admin-content form .btn,
+.admin-content form button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: white !important;
+  border: 2px solid #2563eb !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+}
+
+/* Modal and Dialog Buttons */
+.modal .btn,
+.modal button,
+.dialog .btn,
+.dialog button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: white !important;
+  border: 2px solid #2563eb !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+}
+
+/* Dropdown and Menu Buttons */
+.dropdown .btn,
+.dropdown button,
+.menu .btn,
+.menu button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: white !important;
+  border: 2px solid #2563eb !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
 }
 

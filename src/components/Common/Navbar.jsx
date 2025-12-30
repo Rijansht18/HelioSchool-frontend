@@ -148,35 +148,6 @@ const Navbar = () => {
                       <i className="bi bi-people me-2"></i>Team
                     </Link>
                   </li>
-                  <li>
-                    <hr className="dropdown-divider" />
-                  </li>
-                  <li className="dropdown-submenu">
-                    <Link
-                      className="dropdown-item dropdown-toggle no-dropdown-arrow"
-                      to="#"
-                    >
-                      <i className="bi bi-handshake me-2"></i>Our Partners
-                    </Link>
-                    <ul className="dropdown-menu dropdown-submenu-content">
-                      <li>
-                        <Link className="dropdown-item" to="#" onClick={handleDropdownItemClick}>
-                          <i className="bi bi-award me-2"></i>Academic Partners
-                        </Link>
-                      </li>
-                      <li>
-                        <Link className="dropdown-item" to="#" onClick={handleDropdownItemClick}>
-                          <i className="bi bi-briefcase me-2"></i>Corporate
-                          Partners
-                        </Link>
-                      </li>
-                      <li>
-                        <Link className="dropdown-item" to="#" onClick={handleDropdownItemClick}>
-                          <i className="bi bi-heart me-2"></i>Community Partners
-                        </Link>
-                      </li>
-                    </ul>
-                  </li>
                 </ul>
               </li>
 
@@ -204,6 +175,14 @@ const Navbar = () => {
                   onMouseEnter={() => handleDropdownHover("programs")}
                   onMouseLeave={handleDropdownLeave}
                 >
+                  <li>
+                    <Link className="dropdown-item" to="/programs" onClick={handleDropdownItemClick}>
+                      <i className="bi bi-calendar-event me-2"></i>Programs & Events
+                    </Link>
+                  </li>
+                  <li>
+                    <hr className="dropdown-divider" />
+                  </li>
                   <li>
                     <Link className="dropdown-item" to="/playgroup" onClick={handleDropdownItemClick}>
                       <i className="bi bi-balloon me-2"></i>Playgroup
@@ -256,7 +235,12 @@ const Navbar = () => {
                 </Link>
               </li>
 
-
+              {/* News Link */}
+              <li className="nav-item">
+                <Link className="nav-link" to="/news">
+                  News
+                </Link>
+              </li>
 
               {/* Admission Button - Desktop */}
               <li className="nav-item ms-lg-2">
@@ -334,46 +318,6 @@ const Navbar = () => {
                   >
                     <i className="bi bi-people me-3"></i>Team
                   </Link>
-
-                  {/* Partners Submenu */}
-                  <div className="mobile-submenu-item">
-                    <button
-                      className="mobile-submenu-link"
-                      data-bs-toggle="collapse"
-                      href="#mobilePartners"
-                      type="button"
-                    >
-                      <i className="bi bi-handshake me-3"></i>
-                      <span>Our Partners</span>
-                      <i className="bi bi-chevron-down mobile-subdropdown-icon"></i>
-                    </button>
-                    <div className="collapse" id="mobilePartners">
-                      <div className="mobile-subdropdown-content">
-                        <Link
-                          className="mobile-subdropdown-item"
-                          to="#"
-                          onClick={closeMobileMenu}
-                        >
-                          <i className="bi bi-award me-4"></i>Academic Partners
-                        </Link>
-                        <Link
-                          className="mobile-subdropdown-item"
-                          to="#"
-                          onClick={closeMobileMenu}
-                        >
-                          <i className="bi bi-briefcase me-4"></i>Corporate
-                          Partners
-                        </Link>
-                        <Link
-                          className="mobile-subdropdown-item"
-                          to="#"
-                          onClick={closeMobileMenu}
-                        >
-                          <i className="bi bi-heart me-4"></i>Community Partners
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -392,6 +336,13 @@ const Navbar = () => {
               </button>
               <div className="collapse" id="mobilePrograms">
                 <div className="mobile-dropdown-content">
+                  <Link
+                    className="mobile-dropdown-item"
+                    to="/programs"
+                    onClick={closeMobileMenu}
+                  >
+                    <i className="bi bi-calendar-event me-3"></i>Programs & Events
+                  </Link>
                   <Link
                     className="mobile-dropdown-item"
                     to="/playgroup"
@@ -455,14 +406,15 @@ const Navbar = () => {
               </div>
             </Link>
 
-            {/* Other Links */}
-
-            <Link className="mobile-menu-item" to="/parents" onClick={closeMobileMenu}>
+            {/* News Link Mobile */}
+            <Link className="mobile-menu-item" to="/news" onClick={closeMobileMenu}>
               <div className="mobile-menu-link">
-                <i className="bi bi-chat-heart me-3"></i>
-                <span>Parents Testimonials</span>
+                <i className="bi bi-newspaper me-3"></i>
+                <span>News</span>
               </div>
             </Link>
+
+            {/* Other Links */}
 
             <Link className="mobile-menu-item" to="/faq" onClick={closeMobileMenu}>
               <div className="mobile-menu-link">
@@ -531,8 +483,13 @@ const Navbar = () => {
         <div className="sidebar-body">
           <ul className="nav flex-column">
             <li className="nav-item">
-              <Link className="nav-link" to="/parents" onClick={closeSidebar}>
-                <i className="bi bi-chat-heart me-3"></i>Parents Testimonials
+              <Link className="nav-link" to="/testimonials" onClick={closeSidebar}>
+                <i className="bi bi-chat-heart me-3"></i>Testimonials
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/careers" onClick={closeSidebar}>
+                <i className="bi bi-briefcase me-3"></i>Careers
               </Link>
             </li>
             <li className="nav-item">
