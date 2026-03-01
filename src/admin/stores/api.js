@@ -1,18 +1,18 @@
 // src/admin/stores/api.js
-import axios from 'axios';
+import axios from "axios";
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = "https://api.denishshrestha01.com.np/api";
 
 // Get auth token
 const getAuthToken = () => {
-  return localStorage.getItem('helioschool_token');
+  return localStorage.getItem("helioschool_token");
 };
 
 // Create axios instance
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
@@ -25,7 +25,7 @@ api.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // Add response interceptor
@@ -33,21 +33,12 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('helioschool_token');
-      localStorage.removeItem('helioschool_admin_user');
-      window.location.href = '/admin/login';
+      localStorage.removeItem("helioschool_token");
+      localStorage.removeItem("helioschool_admin_user");
+      window.location.href = "/admin/login";
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;
-
-
-
-
-
-
-
-
-

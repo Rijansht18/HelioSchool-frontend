@@ -9,7 +9,7 @@ const HeroSection = ({
   backgroundImage = "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80",
   overlayOpacity = 0.5,
   className = "",
-  height = "25vh" // 20vh, 25vh, or 30vh
+  height = "10vh" // 20vh, 25vh, or 30vh
 }) => {
   return (
     <div className={`hero-section ${className}`} style={{ minHeight: height }}>

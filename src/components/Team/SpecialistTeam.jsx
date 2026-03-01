@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react'
-import { getPublicTeam } from '../../services/teamApi'
-import '../../styles/Team/SpecialistTeam.css'
+import React, { useState, useEffect } from "react";
+import { getPublicTeam } from "../../services/teamApi";
+import "../../styles/Team/SpecialistTeam.css";
 
 const SpecialistTeam = () => {
   const [specialists, setSpecialists] = useState([]);
@@ -10,13 +10,27 @@ const SpecialistTeam = () => {
   // Icon mapping based on role keywords
   const getIconForRole = (role) => {
     const roleLower = role.toLowerCase();
-    if (roleLower.includes('art') || roleLower.includes('creative')) return 'bi-palette';
-    if (roleLower.includes('music') || roleLower.includes('movement')) return 'bi-music-note-beamed';
-    if (roleLower.includes('physical') || roleLower.includes('sport') || roleLower.includes('pe')) return 'bi-heart-pulse';
-    if (roleLower.includes('garden') || roleLower.includes('nature') || roleLower.includes('environment')) return 'bi-tree';
-    if (roleLower.includes('science') || roleLower.includes('lab')) return 'bi-flask';
-    if (roleLower.includes('library') || roleLower.includes('reading')) return 'bi-book';
-    return 'bi-person-badge';
+    if (roleLower.includes("art") || roleLower.includes("creative"))
+      return "bi-palette";
+    if (roleLower.includes("music") || roleLower.includes("movement"))
+      return "bi-music-note-beamed";
+    if (
+      roleLower.includes("physical") ||
+      roleLower.includes("sport") ||
+      roleLower.includes("pe")
+    )
+      return "bi-heart-pulse";
+    if (
+      roleLower.includes("garden") ||
+      roleLower.includes("nature") ||
+      roleLower.includes("environment")
+    )
+      return "bi-tree";
+    if (roleLower.includes("science") || roleLower.includes("lab"))
+      return "bi-flask";
+    if (roleLower.includes("library") || roleLower.includes("reading"))
+      return "bi-book";
+    return "bi-person-badge";
   };
 
   useEffect(() => {
@@ -26,27 +40,33 @@ const SpecialistTeam = () => {
         setError(null);
         // Get all team members and filter for specialist roles
         const response = await getPublicTeam();
-        
+
         if (response.success && response.data) {
           // Filter for specialist roles (exclude main teaching roles)
           const specialistRoles = response.data
-            .filter(member => {
-              const roleLower = member.role?.toLowerCase() || '';
-              return !roleLower.includes('teacher') && 
-                     !roleLower.includes('guide') && 
-                     !roleLower.includes('assistant') &&
-                     !roleLower.includes('principal') &&
-                     !roleLower.includes('director');
+            .filter((member) => {
+              const roleLower = member.role?.toLowerCase() || "";
+              return (
+                !roleLower.includes("teacher") &&
+                !roleLower.includes("guide") &&
+                !roleLower.includes("assistant") &&
+                !roleLower.includes("principal") &&
+                !roleLower.includes("director")
+              );
             })
             .map((member) => ({
               id: member._id,
               name: member.name,
               role: member.role,
-              image: member.profileImage 
-                ? `http://localhost:5000${member.profileImage}`
-                : `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&size=400&background=667eea`,
-              description: member.bio || `${member.role} specialist dedicated to enriching our curriculum.`,
-              icon: getIconForRole(member.role)
+              image: member.profileImage
+                ? `https://api.denishshrestha01.com.np${member.profileImage}`
+                : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                    member.name,
+                  )}&size=400&background=667eea`,
+              description:
+                member.bio ||
+                `${member.role} specialist dedicated to enriching our curriculum.`,
+              icon: getIconForRole(member.role),
             }));
           setSpecialists(specialistRoles);
         } else {
@@ -70,7 +90,8 @@ const SpecialistTeam = () => {
         <div className="specialist-header">
           <h2 className="specialist-title">Specialist Teachers</h2>
           <p className="specialist-subtitle">
-            Experts who enrich our curriculum with specialized skills and knowledge
+            Experts who enrich our curriculum with specialized skills and
+            knowledge
           </p>
         </div>
         <div className="text-center py-5">
@@ -88,7 +109,8 @@ const SpecialistTeam = () => {
         <div className="specialist-header">
           <h2 className="specialist-title">Specialist Teachers</h2>
           <p className="specialist-subtitle">
-            Experts who enrich our curriculum with specialized skills and knowledge
+            Experts who enrich our curriculum with specialized skills and
+            knowledge
           </p>
         </div>
         <div className="text-center py-5">
@@ -104,11 +126,14 @@ const SpecialistTeam = () => {
         <div className="specialist-header">
           <h2 className="specialist-title">Specialist Teachers</h2>
           <p className="specialist-subtitle">
-            Experts who enrich our curriculum with specialized skills and knowledge
+            Experts who enrich our curriculum with specialized skills and
+            knowledge
           </p>
         </div>
         <div className="text-center py-5">
-          <p className="text-muted">No specialist team members available at this time.</p>
+          <p className="text-muted">
+            No specialist team members available at this time.
+          </p>
         </div>
       </div>
     );
@@ -119,7 +144,8 @@ const SpecialistTeam = () => {
       <div className="specialist-header">
         <h2 className="specialist-title">Specialist Teachers</h2>
         <p className="specialist-subtitle">
-          Experts who enrich our curriculum with specialized skills and knowledge
+          Experts who enrich our curriculum with specialized skills and
+          knowledge
         </p>
       </div>
 
@@ -148,7 +174,7 @@ const SpecialistTeam = () => {
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default SpecialistTeam
+export default SpecialistTeam;

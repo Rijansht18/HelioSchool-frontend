@@ -1,12 +1,20 @@
 import { useState, useEffect } from "react";
-import { toast } from 'react-toastify';
+import { toast } from "react-toastify";
 import Dialog from "../../components/Common/Dialog";
 import useTeamStore from "../stores/teamStore";
 import { useAuth } from "../auth/AuthContext";
 
 export default function Team() {
   const { user } = useAuth();
-  const { team, loading, error, fetchTeam, createTeam, updateTeam, deleteTeam } = useTeamStore();
+  const {
+    team,
+    loading,
+    error,
+    fetchTeam,
+    createTeam,
+    updateTeam,
+    deleteTeam,
+  } = useTeamStore();
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [selectedMember, setSelectedMember] = useState(null);
@@ -38,7 +46,7 @@ export default function Team() {
         setImageError("Image size must be less than 5MB");
         return;
       }
-      
+
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData({
@@ -78,7 +86,7 @@ export default function Team() {
       assignedClass: member.assignedClass || "",
       image: null,
       imagePreview: member.profileImage
-        ? `http://localhost:5000${member.profileImage}`
+        ? `https://api.denishshrestha01.com.np${member.profileImage}`
         : null,
     });
     setImageError("");
@@ -89,26 +97,28 @@ export default function Team() {
     toast(
       ({ closeToast }) => (
         <div>
-          <p>Are you sure you want to delete <strong>{memberName}</strong>?</p>
+          <p>
+            Are you sure you want to delete <strong>{memberName}</strong>?
+          </p>
           <div className="d-flex gap-2 mt-2">
-            <button 
+            <button
               className="btn btn-danger btn-sm"
               onClick={async () => {
                 try {
                   await deleteTeam(id);
                   toast.success(`${memberName} deleted successfully`);
                 } catch (error) {
-                  toast.error(error.response?.data?.error || "Failed to delete team member");
+                  toast.error(
+                    error.response?.data?.error ||
+                      "Failed to delete team member",
+                  );
                 }
                 closeToast();
               }}
             >
               Delete
             </button>
-            <button 
-              className="btn btn-secondary btn-sm"
-              onClick={closeToast}
-            >
+            <button className="btn btn-secondary btn-sm" onClick={closeToast}>
               Cancel
             </button>
           </div>
@@ -119,8 +129,8 @@ export default function Team() {
         autoClose: false,
         closeOnClick: false,
         draggable: false,
-        closeButton: false
-      }
+        closeButton: false,
+      },
     );
   };
 
@@ -140,11 +150,11 @@ export default function Team() {
 
       if (showAddModal) {
         await createTeam(teamData, formData.image);
-        toast.success('Team member added successfully!');
+        toast.success("Team member added successfully!");
         setShowAddModal(false);
       } else {
         await updateTeam(selectedMember._id, teamData, formData.image);
-        toast.success('Team member updated successfully!');
+        toast.success("Team member updated successfully!");
         setShowEditModal(false);
         setSelectedMember(null);
       }
@@ -230,7 +240,9 @@ export default function Team() {
           <div className="text-center py-5">
             <i className="bi bi-people fs-1 text-muted mb-3"></i>
             <h5>No team members found</h5>
-            <p className="text-muted">Get started by adding your first team member</p>
+            <p className="text-muted">
+              Get started by adding your first team member
+            </p>
             {(user?.role === "admin" || user?.role === "superuser") && (
               <button className="btn btn-primary" onClick={handleAdd}>
                 <i className="bi bi-plus-circle me-2"></i>
@@ -243,18 +255,19 @@ export default function Team() {
         {!loading && team.length > 0 && (
           <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             {team.map((member) => {
-              const avatar = member.name
-                ?.split(" ")
-                .map((n) => n[0])
-                .join("")
-                .toUpperCase() || "?";
+              const avatar =
+                member.name
+                  ?.split(" ")
+                  .map((n) => n[0])
+                  .join("")
+                  .toUpperCase() || "?";
 
               return (
                 <div key={member._id} className="col">
                   <div className="card border team-card">
                     {member.profileImage ? (
                       <img
-                        src={`http://localhost:5000${member.profileImage}`}
+                        src={`https://api.denishshrestha01.com.np${member.profileImage}`}
                         alt={member.name}
                         className="card-img-top"
                         style={{ height: "192px", objectFit: "cover" }}
@@ -266,7 +279,11 @@ export default function Team() {
                       >
                         <div
                           className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
-                          style={{ width: "120px", height: "120px", fontSize: "48px" }}
+                          style={{
+                            width: "120px",
+                            height: "120px",
+                            fontSize: "48px",
+                          }}
                         >
                           {avatar}
                         </div>
@@ -274,28 +291,37 @@ export default function Team() {
                     )}
                     <div className="card-body p-3 mb-2">
                       <h4 className="fs-4 fw-semibold mb-1">{member.name}</h4>
-                      <div className="fs-6 text-primary fw-medium mb-2">{member.role}</div>
+                      <div className="fs-6 text-primary fw-medium mb-2">
+                        {member.role}
+                      </div>
                       {member.assignedClass && (
-                        <div className="badge bg-info-subtle text-info mb-2">{member.assignedClass}</div>
+                        <div className="badge bg-info-subtle text-info mb-2">
+                          {member.assignedClass}
+                        </div>
                       )}
                       {member.bio && (
                         <p className="fs-6 text-muted mb-3">{member.bio}</p>
                       )}
-                      
+
                       {member.email && (
                         <div className="d-flex align-items-center gap-2 mb-1">
                           <i className="bi bi-envelope fs-5 text-muted"></i>
-                          <span className="fs-6 text-muted">{member.email}</span>
+                          <span className="fs-6 text-muted">
+                            {member.email}
+                          </span>
                         </div>
                       )}
                       {member.phone && (
                         <div className="d-flex align-items-center gap-2 mb-3">
                           <i className="bi bi-telephone fs-5 text-muted"></i>
-                          <span className="fs-6 text-muted">{member.phone}</span>
+                          <span className="fs-6 text-muted">
+                            {member.phone}
+                          </span>
                         </div>
                       )}
-                      
-                      {(user?.role === "admin" || user?.role === "superuser") && (
+
+                      {(user?.role === "admin" ||
+                        user?.role === "superuser") && (
                         <div className="d-flex gap-2 mt-3">
                           <button
                             className="btn btn-outline-secondary btn-sm flex-grow-1"
@@ -305,7 +331,9 @@ export default function Team() {
                           </button>
                           <button
                             className="btn btn-danger btn-sm"
-                            onClick={() => handleDelete(member._id, member.name)}
+                            onClick={() =>
+                              handleDelete(member._id, member.name)
+                            }
                           >
                             Delete
                           </button>
@@ -348,7 +376,10 @@ export default function Team() {
               >
                 {isSubmitting ? (
                   <>
-                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                    <span
+                      className="spinner-border spinner-border-sm me-2"
+                      role="status"
+                    ></span>
                     Adding...
                   </>
                 ) : (
@@ -504,7 +535,10 @@ export default function Team() {
               >
                 {isSubmitting ? (
                   <>
-                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                    <span
+                      className="spinner-border spinner-border-sm me-2"
+                      role="status"
+                    ></span>
                     Saving...
                   </>
                 ) : (

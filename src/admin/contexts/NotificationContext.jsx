@@ -16,7 +16,7 @@ export const useNotifications = () => {
   const context = useContext(NotificationContext);
   if (!context) {
     throw new Error(
-      "useNotifications must be used within NotificationProvider"
+      "useNotifications must be used within NotificationProvider",
     );
   }
   return context;
@@ -64,7 +64,7 @@ export const NotificationProvider = ({ children }) => {
 
     console.log("🔌 Initializing WebSocket with token...");
 
-    const newSocket = io("http://localhost:5000", {
+    const newSocket = io("https://api.denishshrestha01.com.np", {
       auth: { token },
       transports: ["websocket", "polling"],
       reconnection: true,
@@ -123,8 +123,8 @@ export const NotificationProvider = ({ children }) => {
           prev.map((notif) =>
             notif._id === notificationId
               ? { ...notif, isReadByUser: true }
-              : notif
-          )
+              : notif,
+          ),
         );
         setUnreadCount((prev) => Math.max(0, prev - 1));
         setStats((prev) => ({
@@ -140,7 +140,7 @@ export const NotificationProvider = ({ children }) => {
       if (userId === user?._id) {
         console.log("📌 All notifications marked as read for current user");
         setNotifications((prev) =>
-          prev.map((notif) => ({ ...notif, isReadByUser: true }))
+          prev.map((notif) => ({ ...notif, isReadByUser: true })),
         );
         setUnreadCount(0);
         setStats((prev) => ({
@@ -177,18 +177,24 @@ export const NotificationProvider = ({ children }) => {
 
     try {
       const [notificationsRes, statsRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/admin/notifications", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        axios.get(
+          "https://api.denishshrestha01.com.np/api/admin/notifications",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        }),
-        axios.get("http://localhost:5000/api/admin/notifications/stats", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        ),
+        axios.get(
+          "https://api.denishshrestha01.com.np/api/admin/notifications/stats",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        }),
+        ),
       ]);
 
       console.log("📦 Notifications API Response:", notificationsRes.data);
@@ -226,7 +232,7 @@ export const NotificationProvider = ({ children }) => {
 
         // Calculate unread count
         const unreadCount = notificationsWithReadStatus.filter(
-          (notif) => !notif.isReadByUser
+          (notif) => !notif.isReadByUser,
         ).length;
         setUnreadCount(unreadCount);
         console.log("✅ Unread count calculated:", unreadCount);
@@ -268,17 +274,17 @@ export const NotificationProvider = ({ children }) => {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/admin/notifications/${notificationId}/read`,
+        `https://api.denishshrestha01.com.np/api/admin/notifications/${notificationId}/read`,
         {},
-        { headers: { Authorization: `Bearer ${token}` } }
+        { headers: { Authorization: `Bearer ${token}` } },
       );
 
       setNotifications((prev) =>
         prev.map((notif) =>
           notif._id === notificationId
             ? { ...notif, isReadByUser: true, isRead: true }
-            : notif
-        )
+            : notif,
+        ),
       );
       setUnreadCount((prev) => Math.max(0, prev - 1));
 
@@ -300,13 +306,13 @@ export const NotificationProvider = ({ children }) => {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/admin/notifications/mark-all-read`,
+        `https://api.denishshrestha01.com.np/api/admin/notifications/mark-all-read`,
         {},
-        { headers: { Authorization: `Bearer ${token}` } }
+        { headers: { Authorization: `Bearer ${token}` } },
       );
 
       setNotifications((prev) =>
-        prev.map((notif) => ({ ...notif, isReadByUser: true, isRead: true }))
+        prev.map((notif) => ({ ...notif, isReadByUser: true, isRead: true })),
       );
       setUnreadCount(0);
 

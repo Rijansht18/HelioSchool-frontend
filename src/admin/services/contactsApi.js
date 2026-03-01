@@ -1,7 +1,7 @@
 // src/admin/services/contactsApi.js
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:5000/api/forms";
+const API_BASE_URL = "https://api.denishshrestha01.com.np/api/forms";
 
 // Get auth token from localStorage
 const getAuthToken = () => {
@@ -27,7 +27,7 @@ api.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 // Add response interceptor for error handling
@@ -41,7 +41,7 @@ api.interceptors.response.use(
       window.location.href = "/admin/login";
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 // Get all contacts
@@ -91,12 +91,3 @@ export const replyToContact = async (id, message) => {
     throw error;
   }
 };
-
-
-
-
-
-
-
-
-

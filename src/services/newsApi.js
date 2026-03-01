@@ -1,7 +1,7 @@
 // src/services/newsApi.js - Public News API Service
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:5000/api/news";
+const API_BASE_URL = "https://api.denishshrestha01.com.np/api/news";
 
 // Create axios instance for public news access
 const api = axios.create({
@@ -33,4 +33,3 @@ export const getNewsById = async (id) => {
     throw error;
   }
 };
-

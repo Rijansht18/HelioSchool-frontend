@@ -1,5 +1,5 @@
 /* Import Global Button Styles */
-@import './styles/Common/GlobalButtons.css';
+@import "./styles/Common/GlobalButtons.css";
 
 /* Custom CSS Variables */
 
@@ -136,6 +136,12 @@
   }
   body {
     @apply bg-background text-foreground;
+    padding-top: 90px; /* default top padding for public pages */
+  }
+
+  /* utility to remove the top padding for protected/admin pages */
+  body.no-top-padding {
+    padding-top: 0 !important;
   }
 }
 

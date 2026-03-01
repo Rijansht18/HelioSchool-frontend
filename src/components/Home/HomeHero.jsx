@@ -1,10 +1,10 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import '../../styles/Home/HomeHero.css'
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+import React, { useRef, useState, useEffect } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import "../../styles/Home/HomeHero.css";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const HomeHero = () => {
   const swiperRef = useRef(null);
@@ -21,7 +21,7 @@ const HomeHero = () => {
       description: "SCHOOL ADMISSION",
       tagline: "Think | Do",
       image: "/images/hero/hero-1.jpg",
-      overlayColor: "rgba(0, 0, 0, 0.4)"
+      overlayColor: "rgba(0, 0, 0, 0.4)",
     },
     {
       id: 2,
@@ -30,7 +30,7 @@ const HomeHero = () => {
       description: "PLAYGROUP TO UKG",
       tagline: "Think | Explore",
       image: "/images/hero/hero-2.jpg",
-      overlayColor: "rgba(0, 30, 60, 0.5)"
+      overlayColor: "rgba(0, 30, 60, 0.5)",
     },
     {
       id: 3,
@@ -39,7 +39,7 @@ const HomeHero = () => {
       description: "FOR HOLISTIC DEVELOPMENT",
       tagline: "Think | Grow",
       image: "/images/hero/hero-3.jpg",
-      overlayColor: "rgba(60, 0, 30, 0.5)"
+      overlayColor: "rgba(60, 0, 30, 0.5)",
     },
     {
       id: 4,
@@ -48,15 +48,15 @@ const HomeHero = () => {
       description: "25+ YEARS OF EDUCATIONAL EXCELLENCE",
       tagline: "Think | Achieve",
       image: "/images/hero/hero-4.jpg",
-      overlayColor: "rgba(30, 60, 0, 0.5)"
-    }
+      overlayColor: "rgba(30, 60, 0, 0.5)",
+    },
   ];
 
   const handleSlideChange = (swiper) => {
     const realIndex = swiper.realIndex;
     setActiveIndex(realIndex);
     setRealActiveIndex(realIndex);
-    
+
     // Scroll the active indicator into view
     setTimeout(() => {
       scrollActiveIndicatorIntoView(realIndex);
@@ -74,17 +74,18 @@ const HomeHero = () => {
     if (indicatorsRef.current) {
       const indicatorsContainer = indicatorsRef.current;
       const activeIndicator = indicatorsContainer.children[index];
-      
+
       if (activeIndicator) {
         // Calculate scroll position to center the active indicator
         const containerWidth = indicatorsContainer.clientWidth;
         const indicatorWidth = activeIndicator.offsetWidth;
         const indicatorLeft = activeIndicator.offsetLeft;
-        const scrollLeft = indicatorLeft - (containerWidth / 2) + (indicatorWidth / 2);
-        
+        const scrollLeft =
+          indicatorLeft - containerWidth / 2 + indicatorWidth / 2;
+
         indicatorsContainer.scrollTo({
           left: scrollLeft,
-          behavior: 'smooth'
+          behavior: "smooth",
         });
       }
     }
@@ -111,13 +112,13 @@ const HomeHero = () => {
         }}
         pagination={{
           clickable: true,
-          el: '.hero-pagination',
-          bulletClass: 'hero-pagination-bullet',
-          bulletActiveClass: 'hero-pagination-bullet-active',
+          el: ".hero-pagination",
+          bulletClass: "hero-pagination-bullet",
+          bulletActiveClass: "hero-pagination-bullet-active",
         }}
         navigation={{
-          nextEl: '.hero-swiper-button-next',
-          prevEl: '.hero-swiper-button-prev',
+          nextEl: ".hero-swiper-button-next",
+          prevEl: ".hero-swiper-button-prev",
         }}
         onSlideChange={handleSlideChange}
         onInit={(swiper) => {
@@ -130,7 +131,7 @@ const HomeHero = () => {
       >
         {heroSlides.map((slide) => (
           <SwiperSlide key={slide.id}>
-            <div 
+            <div
               className="hero-slide"
               style={{
                 backgroundImage: `linear-gradient(${slide.overlayColor}, ${slide.overlayColor}), url(${slide.image})`,
@@ -141,15 +142,9 @@ const HomeHero = () => {
                   <div className="hero-tagline">
                     <span>{slide.tagline}</span>
                   </div>
-                  <div className="hero-subtitle">
-                    {slide.subtitle}
-                  </div>
-                  <h1 className="hero-title">
-                    {slide.title}
-                  </h1>
-                  <div className="hero-description">
-                    {slide.description}
-                  </div>
+                  <div className="hero-subtitle">{slide.subtitle}</div>
+                  <h1 className="hero-title">{slide.title}</h1>
+                  <div className="hero-description">{slide.description}</div>
                 </div>
               </div>
             </div>
@@ -160,13 +155,37 @@ const HomeHero = () => {
       {/* Custom Navigation Buttons */}
       <div className="hero-navigation">
         <button className="hero-swiper-button-prev">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M15 18L9 12L15 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="https://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15 18L9 12L15 6"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
         <button className="hero-swiper-button-next">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9 18L15 12L9 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="https://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9 18L15 12L9 6"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
       </div>
@@ -176,7 +195,7 @@ const HomeHero = () => {
         {heroSlides.map((slide, index) => (
           <button
             key={slide.id}
-            className={`hero-slide-indicator ${realActiveIndex === index ? 'active' : ''}`}
+            className={`hero-slide-indicator ${realActiveIndex === index ? "active" : ""}`}
             onClick={() => goToSlide(index)}
             aria-label={`Go to slide ${index + 1}`}
           >

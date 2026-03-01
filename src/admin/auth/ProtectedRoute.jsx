@@ -1,3 +1,4 @@
+import React, { useEffect } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
@@ -19,6 +20,13 @@ export default function ProtectedRoute() {
     return <Navigate to="/admin/login" state={{ from: location }} replace />;
   }
 
+  useEffect(() => {
+    // when a protected route is active, remove the page top padding
+    document.body.classList.add("no-top-padding");
+    return () => {
+      document.body.classList.remove("no-top-padding");
+    };
+  }, []);
+
   return <Outlet />;
 }
-

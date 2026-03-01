@@ -1,7 +1,7 @@
 // src/admin/services/newsApi.js
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:5000/api/admin/news";
+const API_BASE_URL = "https://api.denishshrestha01.com.np/api/admin/news";
 
 // Get auth token from localStorage
 const getAuthToken = () => {
@@ -27,7 +27,7 @@ api.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 // Add response interceptor for error handling
@@ -41,7 +41,7 @@ api.interceptors.response.use(
       window.location.href = "/admin/login";
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 // Get all news articles
@@ -70,7 +70,7 @@ export const getNewsById = async (id) => {
 export const createNews = async (newsData, imageFile = null) => {
   try {
     const formData = new FormData();
-    
+
     // Add text fields
     formData.append("title", newsData.title);
     formData.append("excerpt", newsData.excerpt);
@@ -99,13 +99,17 @@ export const createNews = async (newsData, imageFile = null) => {
 export const updateNews = async (id, newsData, imageFile = null) => {
   try {
     const formData = new FormData();
-    
+
     // Add text fields (only if they exist)
     if (newsData.title !== undefined) formData.append("title", newsData.title);
-    if (newsData.excerpt !== undefined) formData.append("excerpt", newsData.excerpt);
-    if (newsData.author !== undefined) formData.append("author", newsData.author);
-    if (newsData.status !== undefined) formData.append("status", newsData.status);
-    if (newsData.content !== undefined) formData.append("content", newsData.content);
+    if (newsData.excerpt !== undefined)
+      formData.append("excerpt", newsData.excerpt);
+    if (newsData.author !== undefined)
+      formData.append("author", newsData.author);
+    if (newsData.status !== undefined)
+      formData.append("status", newsData.status);
+    if (newsData.content !== undefined)
+      formData.append("content", newsData.content);
 
     // Add image if provided
     if (imageFile) {
@@ -152,13 +156,3 @@ export const uploadImage = async (imageFile) => {
     throw error;
   }
 };
-
-
-
-
-
-
-
-
-
-

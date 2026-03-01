@@ -1,7 +1,7 @@
 // src/services/facilitiesApi.js - Public Facilities API Service
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:5000/api/admin/facilities";
+const API_BASE_URL = "https://api.denishshrestha01.com.np/api/admin/facilities";
 
 // Create axios instance for public facilities access
 const api = axios.create({
@@ -15,12 +15,12 @@ const api = axios.create({
 export const getPublicFacilities = async (params = {}) => {
   try {
     // Filter for active facilities only
-    const response = await api.get("/", { 
-      params: { 
-        ...params, 
+    const response = await api.get("/", {
+      params: {
+        ...params,
         isActive: true,
-        limit: 100 
-      } 
+        limit: 100,
+      },
     });
     return response.data;
   } catch (error) {
@@ -39,6 +39,3 @@ export const getPublicFacilityById = async (id) => {
     throw error;
   }
 };
-
-
-

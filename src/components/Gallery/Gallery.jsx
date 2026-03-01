@@ -4,8 +4,10 @@ import { getGallery } from "../../services/galleryApi";
 import "../../styles/Gallery/ModernGallery.css";
 import "../../styles/Gallery/PremiumLightbox.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-const SOCKET_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
+const SOCKET_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
 
 const Gallery = () => {
   const [categories, setCategories] = useState([]);
@@ -34,33 +36,38 @@ const Gallery = () => {
       if (response?.success && Array.isArray(response.data)) {
         // Group gallery items by category
         const categoryMap = {};
-        
-        response.data.forEach(item => {
-          const categoryName = item.category || 'Other';
-          
+
+        response.data.forEach((item) => {
+          const categoryName = item.category || "Other";
+
           if (!categoryMap[categoryName]) {
             categoryMap[categoryName] = {
               id: categoryName,
               name: categoryName,
-              images: []
+              images: [],
             };
           }
-          
+
           categoryMap[categoryName].images.push({
             id: item._id,
-            src: item.image ? `${API_BASE_URL}${item.image}` : "/placeholder-gallery.jpg",
-            thumb: item.image ? `${API_BASE_URL}${item.image}` : "/placeholder-gallery.jpg",
+            src: item.image
+              ? `${API_BASE_URL}${item.image}`
+              : "/placeholder-gallery.jpg",
+            thumb: item.image
+              ? `${API_BASE_URL}${item.image}`
+              : "/placeholder-gallery.jpg",
             title: item.title || categoryName,
-            description: item.description || ""
+            description: item.description || "",
           });
         });
 
         // Convert to array and set background image from first image in category
-        const mappedCategories = Object.values(categoryMap).map(category => ({
+        const mappedCategories = Object.values(categoryMap).map((category) => ({
           ...category,
-          bgImage: category.images.length > 0 
-            ? category.images[0].src 
-            : "/placeholder-gallery.jpg"
+          bgImage:
+            category.images.length > 0
+              ? category.images[0].src
+              : "/placeholder-gallery.jpg",
         }));
 
         setCategories(mappedCategories);
@@ -82,12 +89,12 @@ const Gallery = () => {
 
     // ✅ Auto-refresh every 30 sec (fallback)
     const interval = setInterval(fetchGallery, 30000);
-    
+
     return () => clearInterval(interval);
   }, [fetchGallery]);
 
   /* ================= SOCKET.IO REAL-TIME UPDATES ================= */
-  
+
   useEffect(() => {
     // Connect to Socket.IO for real-time updates (public connection, no auth needed)
     try {
@@ -119,7 +126,13 @@ const Gallery = () => {
       socket.on("gallery-updated", (data) => {
         console.log("🔄 Gallery updated event received:", data);
         // Refresh gallery data when admin makes changes
-        if (data && (data.action === 'created' || data.action === 'updated' || data.action === 'deleted' || data.action === 'bulk-created')) {
+        if (
+          data &&
+          (data.action === "created" ||
+            data.action === "updated" ||
+            data.action === "deleted" ||
+            data.action === "bulk-created")
+        ) {
           console.log("📸 Refreshing gallery due to admin update...");
           fetchGallery();
         }
@@ -130,7 +143,11 @@ const Gallery = () => {
       });
 
       socket.on("reconnect", (attemptNumber) => {
-        console.log("🔄 Gallery Socket Reconnected after", attemptNumber, "attempts");
+        console.log(
+          "🔄 Gallery Socket Reconnected after",
+          attemptNumber,
+          "attempts",
+        );
       });
 
       socket.on("reconnect_error", (error) => {
@@ -228,7 +245,8 @@ const Gallery = () => {
             <h1 className="gallery-main-title">Our Gallery</h1>
             <div className="gallery-description-box">
               <p className="gallery-description">
-                Our photo gallery will be available soon. Stay tuned for amazing moments from our school community.
+                Our photo gallery will be available soon. Stay tuned for amazing
+                moments from our school community.
               </p>
             </div>
           </div>
@@ -254,9 +272,10 @@ const Gallery = () => {
           <h1 className="gallery-main-title">Our Gallery</h1>
           <div className="gallery-description-box">
             <p className="gallery-description">
-              Explore our vibrant school community through these memorable moments. 
-              From academic achievements to cultural celebrations, sports events to creative expressions - 
-              discover the rich tapestry of experiences that make our school special.
+              Explore our vibrant school community through these memorable
+              moments. From academic achievements to cultural celebrations,
+              sports events to creative expressions - discover the rich tapestry
+              of experiences that make our school special.
             </p>
           </div>
         </div>
@@ -273,8 +292,8 @@ const Gallery = () => {
               onClick={() => openCategoryLightbox(category)}
             >
               <div className="album-image-container">
-                <img 
-                  src={category.bgImage} 
+                <img
+                  src={category.bgImage}
                   alt={category.name}
                   className="album-image"
                 />
@@ -296,18 +315,27 @@ const Gallery = () => {
       {/* LIGHTBOX */}
       {selectedImage && (
         <div className="lightbox-overlay" onClick={closeLightbox}>
-          <div className="lightbox-container" onClick={(e) => e.stopPropagation()}>
-            <div 
-              className="lightbox-background" 
-              style={{'--bg-image': `url(${selectedImage.src})`}}
+          <div
+            className="lightbox-container"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              className="lightbox-background"
+              style={{ "--bg-image": `url(${selectedImage.src})` }}
             ></div>
-            
-            <button className="close-btn" onClick={closeLightbox}>✕</button>
+
+            <button className="close-btn" onClick={closeLightbox}>
+              ✕
+            </button>
 
             <div className="main-image-container">
               <img src={selectedImage.src} alt={selectedImage.title} />
-              <button className="nav-btn prev-btn" onClick={prevImage}>‹</button>
-              <button className="nav-btn next-btn" onClick={nextImage}>›</button>
+              <button className="nav-btn prev-btn" onClick={prevImage}>
+                ‹
+              </button>
+              <button className="nav-btn next-btn" onClick={nextImage}>
+                ›
+              </button>
             </div>
 
             <div className="image-info-bar">
@@ -315,7 +343,9 @@ const Gallery = () => {
                 <span className="category-badge">{currentCategoryName}</span>
                 <h2 className="image-title">{selectedImage.title}</h2>
               </div>
-              <div className="image-counter">{currentIndex + 1} / {currentImages.length}</div>
+              <div className="image-counter">
+                {currentIndex + 1} / {currentImages.length}
+              </div>
             </div>
 
             <div className="thumbnail-strip">

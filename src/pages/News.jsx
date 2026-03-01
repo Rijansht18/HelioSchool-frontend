@@ -5,7 +5,13 @@ import useNewsStore from "../stores/newsStore";
 import "../styles/News/EditorialNews.css";
 
 const News = () => {
-  const { filters, setFilters, selectedNews, setSelectedNews, clearSelectedNews } = useNewsStore();
+  const {
+    filters,
+    setFilters,
+    selectedNews,
+    setSelectedNews,
+    clearSelectedNews,
+  } = useNewsStore();
   const [searchTerm, setSearchTerm] = useState(filters.search || "");
   const [activeCategory, setActiveCategory] = useState("All");
 
@@ -32,9 +38,9 @@ const News = () => {
 
   const handleCategoryFilter = (category) => {
     setActiveCategory(category);
-    setFilters({ 
-      category: category === "All" ? "" : category, 
-      page: 1 
+    setFilters({
+      category: category === "All" ? "" : category,
+      page: 1,
     });
   };
 
@@ -67,7 +73,7 @@ const News = () => {
     return (
       <div className="editorial-news-page">
         <div className="news-detail-page">
-          <div className="container" style={{ paddingTop: '120px' }}>
+          <div className="container" style={{ paddingTop: "120px" }}>
             <button
               className="btn btn-outline-primary mb-4"
               onClick={clearSelectedNews}
@@ -78,7 +84,7 @@ const News = () => {
               {selectedNews.featuredImage && (
                 <div className="news-featured-image mb-4">
                   <img
-                    src={`http://localhost:5000${selectedNews.featuredImage}`}
+                    src={`https://api.denishshrestha01.com.np${selectedNews.featuredImage}`}
                     alt={selectedNews.title}
                     className="img-fluid rounded"
                   />
@@ -123,8 +129,12 @@ const News = () => {
       {featuredArticle && (
         <section className="featured-hero">
           <div className="featured-hero-image">
-            <img 
-              src={featuredArticle.featuredImage ? `http://localhost:5000${featuredArticle.featuredImage}` : '/placeholder-news.jpg'} 
+            <img
+              src={
+                featuredArticle.featuredImage
+                  ? `https://api.denishshrestha01.com.np${featuredArticle.featuredImage}`
+                  : "/placeholder-news.jpg"
+              }
               alt={featuredArticle.title}
             />
             <div className="featured-hero-overlay"></div>
@@ -132,14 +142,24 @@ const News = () => {
           <div className="featured-hero-content">
             <div className="container">
               <div className="featured-content-wrapper">
-                <span className="featured-category">{featuredArticle.category || 'Featured'}</span>
+                <span className="featured-category">
+                  {featuredArticle.category || "Featured"}
+                </span>
                 <h1 className="featured-title">{featuredArticle.title}</h1>
                 <p className="featured-excerpt">{featuredArticle.excerpt}</p>
                 <div className="featured-meta">
-                  <span className="featured-date">{formatDate(featuredArticle.publishedAt || featuredArticle.createdAt)}</span>
-                  {featuredArticle.author && <span className="featured-author">By {featuredArticle.author}</span>}
+                  <span className="featured-date">
+                    {formatDate(
+                      featuredArticle.publishedAt || featuredArticle.createdAt,
+                    )}
+                  </span>
+                  {featuredArticle.author && (
+                    <span className="featured-author">
+                      By {featuredArticle.author}
+                    </span>
+                  )}
                 </div>
-                <button 
+                <button
                   className="featured-read-btn"
                   onClick={() => {
                     getNewsById(featuredArticle._id)
@@ -148,7 +168,9 @@ const News = () => {
                           setSelectedNews(response.data);
                         }
                       })
-                      .catch((err) => console.error("Error fetching article:", err));
+                      .catch((err) =>
+                        console.error("Error fetching article:", err),
+                      );
                   }}
                 >
                   Read Full Story
@@ -173,7 +195,9 @@ const News = () => {
                   {categories.map((category) => (
                     <button
                       key={category}
-                      className={`category-tab ${activeCategory === category ? 'active' : ''}`}
+                      className={`category-tab ${
+                        activeCategory === category ? "active" : ""
+                      }`}
                       onClick={() => handleCategoryFilter(category)}
                     >
                       {category}
@@ -194,7 +218,9 @@ const News = () => {
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
-                    <button type="submit" className="search-btn">Search</button>
+                    <button type="submit" className="search-btn">
+                      Search
+                    </button>
                   </div>
                 </form>
               </div>
@@ -221,22 +247,38 @@ const News = () => {
                       {article.featuredImage && (
                         <div className="article-image">
                           <img
-                            src={`http://localhost:5000${article.featuredImage}`}
+                            src={`https://api.denishshrestha01.com.np${article.featuredImage}`}
                             alt={article.title}
                           />
                           <div className="article-date-badge">
-                            <span className="date-day">{new Date(article.publishedAt || article.createdAt).getDate()}</span>
-                            <span className="date-month">{new Date(article.publishedAt || article.createdAt).toLocaleDateString('en-US', { month: 'short' })}</span>
+                            <span className="date-day">
+                              {new Date(
+                                article.publishedAt || article.createdAt,
+                              ).getDate()}
+                            </span>
+                            <span className="date-month">
+                              {new Date(
+                                article.publishedAt || article.createdAt,
+                              ).toLocaleDateString("en-US", { month: "short" })}
+                            </span>
                           </div>
                         </div>
                       )}
                       <div className="article-content">
                         <div className="article-meta">
-                          <span className="article-category">{article.category || 'News'}</span>
-                          <span className="article-date">{formatDate(article.publishedAt || article.createdAt)}</span>
+                          <span className="article-category">
+                            {article.category || "News"}
+                          </span>
+                          <span className="article-date">
+                            {formatDate(
+                              article.publishedAt || article.createdAt,
+                            )}
+                          </span>
                         </div>
                         <h3 className="article-title">{article.title}</h3>
-                        <p className="article-excerpt">{truncateText(article.excerpt, 120)}</p>
+                        <p className="article-excerpt">
+                          {truncateText(article.excerpt, 120)}
+                        </p>
                         <button
                           className="read-more-btn"
                           onClick={() => {
@@ -246,7 +288,9 @@ const News = () => {
                                   setSelectedNews(response.data);
                                 }
                               })
-                              .catch((err) => console.error("Error fetching article:", err));
+                              .catch((err) =>
+                                console.error("Error fetching article:", err),
+                              );
                           }}
                         >
                           Read More
@@ -262,7 +306,11 @@ const News = () => {
                 <div className="empty-state">
                   <i className="bi bi-inbox"></i>
                   <h3>No articles found</h3>
-                  <p>{filters.search ? "Try adjusting your search terms" : "Check back later for updates"}</p>
+                  <p>
+                    {filters.search
+                      ? "Try adjusting your search terms"
+                      : "Check back later for updates"}
+                  </p>
                 </div>
               )}
             </div>
@@ -279,7 +327,11 @@ const News = () => {
                         <span className="trending-number">{index + 1}</span>
                         <div className="trending-content">
                           <h4 className="trending-title">{article.title}</h4>
-                          <span className="trending-date">{formatDate(article.publishedAt || article.createdAt)}</span>
+                          <span className="trending-date">
+                            {formatDate(
+                              article.publishedAt || article.createdAt,
+                            )}
+                          </span>
                         </div>
                       </div>
                     ))}
@@ -290,7 +342,10 @@ const News = () => {
                 <div className="sidebar-section">
                   <div className="newsletter-signup">
                     <h3 className="newsletter-title">Stay Updated</h3>
-                    <p className="newsletter-description">Subscribe to our newsletter for the latest school news and updates.</p>
+                    <p className="newsletter-description">
+                      Subscribe to our newsletter for the latest school news and
+                      updates.
+                    </p>
                     <form className="newsletter-form">
                       <input
                         type="email"
@@ -315,7 +370,3 @@ const News = () => {
 };
 
 export default News;
-
-
-
-

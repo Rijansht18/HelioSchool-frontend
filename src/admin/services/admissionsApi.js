@@ -1,7 +1,7 @@
 // src/admin/services/admissionsApi.js
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:5000/api/forms";
+const API_BASE_URL = "https://api.denishshrestha01.com.np/api/forms";
 
 // Get auth token from localStorage
 const getAuthToken = () => {
@@ -27,7 +27,7 @@ api.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 // Add response interceptor for error handling
@@ -41,7 +41,7 @@ api.interceptors.response.use(
       window.location.href = "/admin/login";
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 // Get all admissions
@@ -71,16 +71,21 @@ export const getAdmissionById = async (id) => {
 };
 
 // Update admission status
-export const updateAdmissionStatus = async (id, status, interviewDate = null, interviewNotes = null) => {
+export const updateAdmissionStatus = async (
+  id,
+  status,
+  interviewDate = null,
+  interviewNotes = null,
+) => {
   try {
     const payload = {
       status,
     };
-    
+
     if (interviewDate) {
       payload.interviewDate = interviewDate;
     }
-    
+
     if (interviewNotes) {
       payload.interviewNotes = interviewNotes;
     }
@@ -103,12 +108,3 @@ export const replyToAdmission = async (id, message) => {
     throw error;
   }
 };
-
-
-
-
-
-
-
-
-

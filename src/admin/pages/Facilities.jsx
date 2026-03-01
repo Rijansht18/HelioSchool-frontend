@@ -17,13 +17,21 @@ const facilityIcons = {
   "Dance Studio": "bi-person-arms-up",
   "Basketball Court": "bi-circle",
   "Football Field": "bi-trophy",
-  "Auditorium": "bi-mic",
-  "Garden": "bi-flower1",
+  Auditorium: "bi-mic",
+  Garden: "bi-flower1",
 };
 
 export default function Facilities() {
   const { user } = useAuth();
-  const { facilities, loading, error, fetchFacilities, createFacility, updateFacility, deleteFacility } = useFacilityStore();
+  const {
+    facilities,
+    loading,
+    error,
+    fetchFacilities,
+    createFacility,
+    updateFacility,
+    deleteFacility,
+  } = useFacilityStore();
   const [showModal, setShowModal] = useState(false);
   const [selectedFacility, setSelectedFacility] = useState(null);
   const [formData, setFormData] = useState({
@@ -52,7 +60,7 @@ export default function Facilities() {
         setImageError("Image size must be less than 5MB");
         return;
       }
-      
+
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData({
@@ -89,7 +97,7 @@ export default function Facilities() {
       category: facility.category || "Academic",
       image: null,
       imagePreview: facility.image
-        ? `http://localhost:5000${facility.image}`
+        ? `https://api.denishshrestha01.com.np${facility.image}`
         : null,
     });
     setImageError("");
@@ -119,7 +127,11 @@ export default function Facilities() {
       };
 
       if (selectedFacility) {
-        await updateFacility(selectedFacility._id, facilityData, formData.image);
+        await updateFacility(
+          selectedFacility._id,
+          facilityData,
+          formData.image,
+        );
       } else {
         await createFacility(facilityData, formData.image);
       }
@@ -245,7 +257,9 @@ export default function Facilities() {
           <div className="text-center py-5">
             <i className="bi bi-building fs-1 text-muted mb-3"></i>
             <h5>No facilities found</h5>
-            <p className="text-muted">Get started by adding your first facility</p>
+            <p className="text-muted">
+              Get started by adding your first facility
+            </p>
             {(user?.role === "admin" || user?.role === "superuser") && (
               <button className="btn btn-primary" onClick={handleAdd}>
                 <i className="bi bi-plus-circle me-2"></i>
@@ -263,7 +277,7 @@ export default function Facilities() {
                 <div className="card border facility-card text-center">
                   {facility.image && (
                     <img
-                      src={`http://localhost:5000${facility.image}`}
+                      src={`https://api.denishshrestha01.com.np${facility.image}`}
                       alt={facility.name}
                       className="card-img-top"
                       style={{ height: "150px", objectFit: "cover" }}
@@ -275,7 +289,11 @@ export default function Facilities() {
                       style={{ height: "64px", width: "64px" }}
                     >
                       <i
-                        className={`bi ${facility.icon || facilityIcons[facility.name] || "bi-book"} text-white`}
+                        className={`bi ${
+                          facility.icon ||
+                          facilityIcons[facility.name] ||
+                          "bi-book"
+                        } text-white`}
                         style={{ fontSize: "32px" }}
                       ></i>
                     </div>
@@ -335,7 +353,10 @@ export default function Facilities() {
               >
                 {isSubmitting ? (
                   <>
-                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                    <span
+                      className="spinner-border spinner-border-sm me-2"
+                      role="status"
+                    ></span>
                     {selectedFacility ? "Saving..." : "Creating..."}
                   </>
                 ) : (
@@ -406,22 +427,32 @@ export default function Facilities() {
                 <option value="bi-display">💻 Display (Computer Lab)</option>
                 <option value="bi-utensils">🍽️ Utensils (Cafeteria)</option>
                 <option value="bi-people">👥 People (Playground)</option>
-                <option value="bi-music-note-beamed">🎵 Music Note (Music Room)</option>
+                <option value="bi-music-note-beamed">
+                  🎵 Music Note (Music Room)
+                </option>
                 <option value="bi-water">🏊 Water (Swimming Pool)</option>
-                <option value="bi-heart-pulse">❤️ Heart Pulse (Medical Room)</option>
-                <option value="bi-person-arms-up">💃 Person Arms Up (Dance Studio)</option>
+                <option value="bi-heart-pulse">
+                  ❤️ Heart Pulse (Medical Room)
+                </option>
+                <option value="bi-person-arms-up">
+                  💃 Person Arms Up (Dance Studio)
+                </option>
                 <option value="bi-circle">🏀 Circle (Basketball Court)</option>
                 <option value="bi-trophy">🏆 Trophy (Football Field)</option>
                 <option value="bi-mic">🎤 Microphone (Auditorium)</option>
                 <option value="bi-flower1">🌸 Flower (Garden)</option>
-                <option value="bi-building">🏢 Building (General Facility)</option>
+                <option value="bi-building">
+                  🏢 Building (General Facility)
+                </option>
                 <option value="bi-house">🏠 House (Dormitory)</option>
                 <option value="bi-camera">📷 Camera (Photography Lab)</option>
                 <option value="bi-tools">🔧 Tools (Workshop)</option>
                 <option value="bi-shield-check">🛡️ Shield (Security)</option>
                 <option value="bi-bus-front">🚌 Bus (Transportation)</option>
                 <option value="bi-wifi">📶 WiFi (IT Center)</option>
-                <option value="bi-lightbulb">💡 Lightbulb (Innovation Lab)</option>
+                <option value="bi-lightbulb">
+                  💡 Lightbulb (Innovation Lab)
+                </option>
                 <option value="bi-tree">🌳 Tree (Outdoor Area)</option>
                 <option value="bi-droplet">💧 Droplet (Water Facility)</option>
               </select>

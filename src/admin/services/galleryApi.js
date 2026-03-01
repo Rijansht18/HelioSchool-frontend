@@ -1,6 +1,7 @@
-import axios from 'axios';
+import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
 
 // Get auth token from localStorage
 const getAuthToken = () => {
@@ -26,7 +27,7 @@ api.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 // Add response interceptor for error handling
@@ -40,16 +41,16 @@ api.interceptors.response.use(
       window.location.href = "/admin/login";
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 // Get all gallery items (admin)
 export const getAllGallery = async (params = {}) => {
   try {
-    const response = await api.get('/', { params });
+    const response = await api.get("/", { params });
     return response.data;
   } catch (error) {
-    console.error('Error fetching gallery:', error);
+    console.error("Error fetching gallery:", error);
     throw error;
   }
 };
@@ -60,7 +61,7 @@ export const getGalleryById = async (id) => {
     const response = await api.get(`/${id}`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching gallery item:', error);
+    console.error("Error fetching gallery item:", error);
     throw error;
   }
 };
@@ -68,14 +69,14 @@ export const getGalleryById = async (id) => {
 // Create single gallery item
 export const createGallery = async (formData) => {
   try {
-    const response = await api.post('/', formData, {
+    const response = await api.post("/", formData, {
       headers: {
-        'Content-Type': 'multipart/form-data'
-      }
+        "Content-Type": "multipart/form-data",
+      },
     });
     return response.data;
   } catch (error) {
-    console.error('Error creating gallery item:', error);
+    console.error("Error creating gallery item:", error);
     throw error;
   }
 };
@@ -83,14 +84,14 @@ export const createGallery = async (formData) => {
 // Create bulk gallery items
 export const createBulkGallery = async (formData) => {
   try {
-    const response = await api.post('/bulk', formData, {
+    const response = await api.post("/bulk", formData, {
       headers: {
-        'Content-Type': 'multipart/form-data'
-      }
+        "Content-Type": "multipart/form-data",
+      },
     });
     return response.data;
   } catch (error) {
-    console.error('Error creating bulk gallery:', error);
+    console.error("Error creating bulk gallery:", error);
     throw error;
   }
 };
@@ -100,12 +101,12 @@ export const updateGallery = async (id, formData) => {
   try {
     const response = await api.put(`/${id}`, formData, {
       headers: {
-        'Content-Type': 'multipart/form-data'
-      }
+        "Content-Type": "multipart/form-data",
+      },
     });
     return response.data;
   } catch (error) {
-    console.error('Error updating gallery item:', error);
+    console.error("Error updating gallery item:", error);
     throw error;
   }
 };
@@ -116,7 +117,7 @@ export const deleteGallery = async (id) => {
     const response = await api.delete(`/${id}`);
     return response.data;
   } catch (error) {
-    console.error('Error deleting gallery item:', error);
+    console.error("Error deleting gallery item:", error);
     throw error;
   }
 };

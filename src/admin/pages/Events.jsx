@@ -5,7 +5,15 @@ import { useAuth } from "../auth/AuthContext";
 
 export default function Events() {
   const { user } = useAuth();
-  const { events, loading, error, fetchEvents, createEvent, updateEvent, deleteEvent } = useEventStore();
+  const {
+    events,
+    loading,
+    error,
+    fetchEvents,
+    createEvent,
+    updateEvent,
+    deleteEvent,
+  } = useEventStore();
   const [showModal, setShowModal] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [formData, setFormData] = useState({
@@ -36,7 +44,7 @@ export default function Events() {
         setImageError("Image size must be less than 5MB");
         return;
       }
-      
+
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData({
@@ -68,7 +76,9 @@ export default function Events() {
 
   const handleEdit = (event) => {
     setSelectedEvent(event);
-    const eventDate = event.date ? new Date(event.date).toISOString().split('T')[0] : '';
+    const eventDate = event.date
+      ? new Date(event.date).toISOString().split("T")[0]
+      : "";
     setFormData({
       title: event.title || "",
       date: eventDate,
@@ -78,7 +88,7 @@ export default function Events() {
       description: event.description || "",
       image: null,
       imagePreview: event.bannerImage
-        ? `http://localhost:5000${event.bannerImage}`
+        ? `https://api.denishshrestha01.com.np${event.bannerImage}`
         : null,
     });
     setImageError("");
@@ -187,7 +197,9 @@ export default function Events() {
         <div className="d-flex justify-content-between align-items-center mb-4">
           <div>
             <h1 className="fs-2 fw-bold mb-1">Events</h1>
-            <p className="text-muted mb-0">Keep the school calendar organized</p>
+            <p className="text-muted mb-0">
+              Keep the school calendar organized
+            </p>
           </div>
           {(user?.role === "admin" || user?.role === "superuser") && (
             <button className="btn btn-primary" onClick={handleAdd}>
@@ -219,7 +231,9 @@ export default function Events() {
           <div className="text-center py-5">
             <i className="bi bi-calendar-event fs-1 text-muted mb-3"></i>
             <h5>No events found</h5>
-            <p className="text-muted">Get started by creating your first event</p>
+            <p className="text-muted">
+              Get started by creating your first event
+            </p>
             {(user?.role === "admin" || user?.role === "superuser") && (
               <button className="btn btn-primary" onClick={handleAdd}>
                 <i className="bi bi-plus-circle me-2"></i>
@@ -233,18 +247,20 @@ export default function Events() {
         {!loading && events.length > 0 && (
           <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             {events.map((event) => {
-              const eventDate = event.date ? new Date(event.date).toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric'
-              }) : '';
+              const eventDate = event.date
+                ? new Date(event.date).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })
+                : "";
 
               return (
                 <div key={event._id} className="col">
                   <div className="card border event-card position-relative">
                     {event.bannerImage && (
                       <img
-                        src={`http://localhost:5000${event.bannerImage}`}
+                        src={`https://api.denishshrestha01.com.np${event.bannerImage}`}
                         alt={event.title}
                         className="card-img-top"
                         style={{ height: "150px", objectFit: "cover" }}
@@ -252,38 +268,47 @@ export default function Events() {
                     )}
                     <div className="card-body p-4">
                       <div className="d-flex align-items-start justify-content-between mb-3">
-                        <h5 className="fs-5 fw-bold mb-0 flex-grow-1">{event.title}</h5>
-                        <span className={getCategoryBadgeClass(event.category || "Academic")}>
+                        <h5 className="fs-5 fw-bold mb-0 flex-grow-1">
+                          {event.title}
+                        </h5>
+                        <span
+                          className={getCategoryBadgeClass(
+                            event.category || "Academic",
+                          )}
+                        >
                           {event.category || "Academic"}
                         </span>
                       </div>
-                      
+
                       <div className="d-flex align-items-center gap-2 mb-2">
                         <i className="bi bi-calendar3 fs-5 text-muted"></i>
                         <span className="fs-6 text-muted">{eventDate}</span>
                       </div>
-                      
+
                       {event.time && (
                         <div className="d-flex align-items-center gap-2 mb-2">
                           <i className="bi bi-clock fs-5 text-muted"></i>
                           <span className="fs-6 text-muted">{event.time}</span>
                         </div>
                       )}
-                      
+
                       {event.location && (
                         <div className="d-flex align-items-center gap-2 mb-2">
                           <i className="bi bi-geo-alt fs-5 text-muted"></i>
-                          <span className="fs-6 text-muted">{event.location}</span>
+                          <span className="fs-6 text-muted">
+                            {event.location}
+                          </span>
                         </div>
                       )}
-                      
+
                       {event.description && (
                         <p className="fs-6 text-muted event-description mb-3">
                           {event.description}
                         </p>
                       )}
-                      
-                      {(user?.role === "admin" || user?.role === "superuser") && (
+
+                      {(user?.role === "admin" ||
+                        user?.role === "superuser") && (
                         <div className="d-flex gap-2 mt-3">
                           <button
                             className="btn btn-outline-secondary btn-sm flex-grow-1"
@@ -336,7 +361,10 @@ export default function Events() {
               >
                 {isSubmitting ? (
                   <>
-                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                    <span
+                      className="spinner-border spinner-border-sm me-2"
+                      role="status"
+                    ></span>
                     {selectedEvent ? "Saving..." : "Creating..."}
                   </>
                 ) : (

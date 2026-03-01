@@ -16,22 +16,22 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     console.log("🔄 AuthProvider mounting...");
-    
+
     // Load user AND token from localStorage
     const savedUser = localStorage.getItem(STORAGE_KEY);
     const savedToken = localStorage.getItem(TOKEN_KEY);
-    
+
     console.log("📦 Loading from localStorage:", {
       hasUser: !!savedUser,
-      hasToken: !!savedToken
+      hasToken: !!savedToken,
     });
-    
+
     if (savedUser && savedToken) {
       try {
         const parsedUser = JSON.parse(savedUser);
         setUser(parsedUser);
         setToken(savedToken); // SET TOKEN STATE
-        
+
         // Set axios default header
         axios.defaults.headers.common["Authorization"] = `Bearer ${savedToken}`;
         console.log("✅ Auth loaded from localStorage");
@@ -42,7 +42,7 @@ export function AuthProvider({ children }) {
     } else {
       console.log("ℹ️ No saved auth found");
     }
-    
+
     setLoading(false);
   }, []);
 
@@ -59,15 +59,15 @@ export function AuthProvider({ children }) {
 
   // Persist user AND token
   const persistAuth = (userData, authToken) => {
-    console.log("💾 Persisting auth:", { 
-      user: userData?.email, 
-      tokenLength: authToken?.length 
+    console.log("💾 Persisting auth:", {
+      user: userData?.email,
+      tokenLength: authToken?.length,
     });
-    
+
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
     localStorage.setItem(TOKEN_KEY, authToken);
     axios.defaults.headers.common["Authorization"] = `Bearer ${authToken}`;
-    
+
     setUser(userData);
     setToken(authToken); // UPDATE TOKEN STATE
     setError(null);
@@ -75,13 +75,16 @@ export function AuthProvider({ children }) {
 
   const login = async (payload) => {
     setError(null);
-    
+
     try {
       console.log("🔐 Attempting login...", { email: payload.email });
-      const response = await axios.post("http://localhost:5000/api/auth/login", {
-        email: payload.email,
-        password: payload.password,
-      });
+      const response = await axios.post(
+        "https://api.denishshrestha01.com.np/api/auth/login",
+        {
+          email: payload.email,
+          password: payload.password,
+        },
+      );
 
       // Check if response indicates failure
       if (response.data.success === false) {
@@ -92,7 +95,7 @@ export function AuthProvider({ children }) {
       }
 
       const { user: userData, token: authToken } = response.data;
-      
+
       if (!authToken) {
         throw new Error("No authentication token received");
       }
@@ -101,34 +104,40 @@ export function AuthProvider({ children }) {
         throw new Error("No user data received");
       }
 
-      console.log("✅ Login successful:", { 
-        user: userData.email, 
-        token: authToken.substring(0, 20) + "..." 
+      console.log("✅ Login successful:", {
+        user: userData.email,
+        token: authToken.substring(0, 20) + "...",
       });
-      
+
       persistAuth(userData, authToken);
       return userData;
     } catch (err) {
       console.error("❌ Login failed:", err);
       let errorMessage = "Login failed";
-      
+
       if (axios.isAxiosError(err)) {
         if (err.response) {
           // Backend returns error in 'error' field, not 'message'
-          errorMessage = err.response.data?.error || err.response.data?.message || "Invalid credentials";
+          errorMessage =
+            err.response.data?.error ||
+            err.response.data?.message ||
+            "Invalid credentials";
           console.error("❌ Backend error response:", {
             status: err.response.status,
-            data: err.response.data
+            data: err.response.data,
           });
         } else if (err.request) {
           errorMessage = "Network error. Please check your connection.";
-          console.error("❌ Network error - no response received:", err.request);
+          console.error(
+            "❌ Network error - no response received:",
+            err.request,
+          );
         }
       } else if (err.message) {
         // Use the error message if it's already set
         errorMessage = err.message;
       }
-      
+
       setError(errorMessage);
       throw new Error(errorMessage);
     }
@@ -136,15 +145,19 @@ export function AuthProvider({ children }) {
 
   const logout = async () => {
     console.log("🚪 Logging out...");
-    
+
     try {
       // Call backend logout endpoint
       if (token) {
-        await axios.post("http://localhost:5000/api/auth/logout", {}, {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        });
+        await axios.post(
+          "https://api.denishshrestha01.com.np/api/auth/logout",
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
       }
     } catch (error) {
       console.error("Logout API error:", error);
@@ -166,7 +179,7 @@ export function AuthProvider({ children }) {
       api: axios,
       isAuthenticated: !!user && !!token, // Use both user AND token
     }),
-    [user, token, loading, error] // Include token in dependencies
+    [user, token, loading, error], // Include token in dependencies
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -1,6 +1,8 @@
-import axios from 'axios';
+import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://api.denishshrestha01.com.np/api";
 
 // Get all programs (public)
 export const getPrograms = async (params = {}) => {
@@ -8,7 +10,7 @@ export const getPrograms = async (params = {}) => {
     const response = await axios.get(`${API_BASE_URL}/programs`, { params });
     return response.data;
   } catch (error) {
-    console.error('Error fetching programs:', error);
+    console.error("Error fetching programs:", error);
     throw error;
   }
 };
@@ -19,7 +21,7 @@ export const getProgramById = async (id) => {
     const response = await axios.get(`${API_BASE_URL}/programs/${id}`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching program:', error);
+    console.error("Error fetching program:", error);
     throw error;
   }
 };
@@ -28,12 +30,11 @@ export const getProgramById = async (id) => {
 export const getProgramsByClass = async (className) => {
   try {
     const response = await axios.get(`${API_BASE_URL}/programs`, {
-      params: { class: className, isActive: true }
+      params: { class: className, isActive: true },
     });
     return response.data;
   } catch (error) {
-    console.error('Error fetching programs by class:', error);
+    console.error("Error fetching programs by class:", error);
     throw error;
   }
 };
-

@@ -1,11 +1,25 @@
 import { useState, useEffect } from "react";
-import { toast } from 'react-toastify';
+import { toast } from "react-toastify";
 import Dialog from "../../components/Common/Dialog";
-import { getAllGallery, createGallery, createBulkGallery, deleteGallery } from "../services/galleryApi";
+import {
+  getAllGallery,
+  createGallery,
+  createBulkGallery,
+  deleteGallery,
+} from "../services/galleryApi";
 import { addHelioPhotosToGallery } from "../utils/addHelioPhotos";
 
-const categories = ["All", "Academic", "Sports", "Events", "Campus", "Cultural", "Other"];
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const categories = [
+  "All",
+  "Academic",
+  "Sports",
+  "Events",
+  "Campus",
+  "Cultural",
+  "Other",
+];
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
 
 export default function Gallery() {
   const [galleryList, setGalleryList] = useState([]);
@@ -39,7 +53,7 @@ export default function Gallery() {
         setGalleryList(response.data || []);
       }
     } catch (error) {
-      console.error('Failed to load gallery:', error);
+      console.error("Failed to load gallery:", error);
     } finally {
       setLoading(false);
     }
@@ -49,9 +63,10 @@ export default function Gallery() {
     loadGallery();
   }, []);
 
-  const filtered = category === "All" 
-    ? galleryList 
-    : galleryList.filter((g) => g.category === category);
+  const filtered =
+    category === "All"
+      ? galleryList
+      : galleryList.filter((g) => g.category === category);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -64,7 +79,7 @@ export default function Gallery() {
         setImageError("Image size must be less than 5MB");
         return;
       }
-      
+
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData({
@@ -130,9 +145,11 @@ export default function Gallery() {
     toast(
       ({ closeToast }) => (
         <div>
-          <p>Are you sure you want to delete <strong>{title}</strong>?</p>
+          <p>
+            Are you sure you want to delete <strong>{title}</strong>?
+          </p>
           <div className="d-flex gap-2 mt-2">
-            <button 
+            <button
               className="btn btn-danger btn-sm"
               onClick={async () => {
                 try {
@@ -140,18 +157,15 @@ export default function Gallery() {
                   await loadGallery();
                   toast.success(`${title} deleted successfully`);
                 } catch (error) {
-                  console.error('Failed to delete gallery item:', error);
-                  toast.error('Failed to delete image. Please try again.');
+                  console.error("Failed to delete gallery item:", error);
+                  toast.error("Failed to delete image. Please try again.");
                 }
                 closeToast();
               }}
             >
               Delete
             </button>
-            <button 
-              className="btn btn-secondary btn-sm"
-              onClick={closeToast}
-            >
+            <button className="btn btn-secondary btn-sm" onClick={closeToast}>
               Cancel
             </button>
           </div>
@@ -162,29 +176,29 @@ export default function Gallery() {
         autoClose: false,
         closeOnClick: false,
         draggable: false,
-        closeButton: false
-      }
+        closeButton: false,
+      },
     );
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.image) {
-      setImageError('Please select an image');
+      setImageError("Please select an image");
       return;
     }
 
     try {
       setSubmitting(true);
       const submitData = new FormData();
-      submitData.append('title', formData.title);
-      submitData.append('category', formData.category);
-      submitData.append('description', formData.description);
-      submitData.append('classLevel', formData.classLevel);
-      submitData.append('image', formData.image);
+      submitData.append("title", formData.title);
+      submitData.append("category", formData.category);
+      submitData.append("description", formData.description);
+      submitData.append("classLevel", formData.classLevel);
+      submitData.append("image", formData.image);
 
       await createGallery(submitData);
-      toast.success('Photo uploaded successfully!');
+      toast.success("Photo uploaded successfully!");
       setShowModal(false);
       setFormData({
         title: "",
@@ -196,8 +210,8 @@ export default function Gallery() {
       setImageError("");
       await loadGallery(); // Reload gallery
     } catch (error) {
-      console.error('Failed to create gallery item:', error);
-      toast.error('Failed to upload image. Please try again.');
+      console.error("Failed to create gallery item:", error);
+      toast.error("Failed to upload image. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -213,12 +227,12 @@ export default function Gallery() {
     try {
       setSubmitting(true);
       const submitData = new FormData();
-      submitData.append('category', bulkCategory);
-      submitData.append('classLevel', bulkClassLevel);
-      submitData.append('description', bulkDescription);
-      
-      bulkFiles.forEach(file => {
-        submitData.append('image', file);
+      submitData.append("category", bulkCategory);
+      submitData.append("classLevel", bulkClassLevel);
+      submitData.append("description", bulkDescription);
+
+      bulkFiles.forEach((file) => {
+        submitData.append("image", file);
       });
 
       await createBulkGallery(submitData);
@@ -231,8 +245,8 @@ export default function Gallery() {
       setBulkError("");
       await loadGallery(); // Reload gallery
     } catch (error) {
-      console.error('Failed to bulk upload:', error);
-      toast.error('Failed to upload images. Please try again.');
+      console.error("Failed to bulk upload:", error);
+      toast.error("Failed to upload images. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -242,22 +256,29 @@ export default function Gallery() {
     toast(
       ({ closeToast }) => (
         <div>
-          <p>This will add 19 sample photos from the Helio collection to your gallery. Continue?</p>
+          <p>
+            This will add 19 sample photos from the Helio collection to your
+            gallery. Continue?
+          </p>
           <div className="d-flex gap-2 mt-2">
-            <button 
+            <button
               className="btn btn-primary btn-sm"
               onClick={async () => {
                 try {
                   setAddingHelioPhotos(true);
                   const results = await addHelioPhotosToGallery(createGallery);
-                  const successful = results.filter(r => r.success).length;
-                  const failed = results.filter(r => !r.success).length;
-                  
-                  toast.success(`Added ${successful} photos successfully. ${failed > 0 ? `${failed} failed.` : ''}`);
+                  const successful = results.filter((r) => r.success).length;
+                  const failed = results.filter((r) => !r.success).length;
+
+                  toast.success(
+                    `Added ${successful} photos successfully. ${
+                      failed > 0 ? `${failed} failed.` : ""
+                    }`,
+                  );
                   await loadGallery();
                 } catch (error) {
-                  console.error('Failed to add Helio photos:', error);
-                  toast.error('Failed to add Helio photos. Please try again.');
+                  console.error("Failed to add Helio photos:", error);
+                  toast.error("Failed to add Helio photos. Please try again.");
                 } finally {
                   setAddingHelioPhotos(false);
                 }
@@ -266,10 +287,7 @@ export default function Gallery() {
             >
               Add Photos
             </button>
-            <button 
-              className="btn btn-secondary btn-sm"
-              onClick={closeToast}
-            >
+            <button className="btn btn-secondary btn-sm" onClick={closeToast}>
               Cancel
             </button>
           </div>
@@ -280,8 +298,8 @@ export default function Gallery() {
         autoClose: false,
         closeOnClick: false,
         draggable: false,
-        closeButton: false
-      }
+        closeButton: false,
+      },
     );
   };
 
@@ -361,17 +379,23 @@ export default function Gallery() {
         <div className="d-flex justify-content-between align-items-center mb-4">
           <div>
             <h1 className="fs-2 fw-bold mb-1">Gallery</h1>
-            <p className="text-muted mb-0">Manage media assets with categories and descriptions</p>
+            <p className="text-muted mb-0">
+              Manage media assets with categories and descriptions
+            </p>
           </div>
           <div className="d-flex gap-2">
-            <button 
-              className="btn btn-outline-success" 
+            <button
+              className="btn btn-outline-success"
               onClick={handleAddHelioPhotos}
               disabled={addingHelioPhotos}
             >
               {addingHelioPhotos ? (
                 <>
-                  <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  <span
+                    className="spinner-border spinner-border-sm me-2"
+                    role="status"
+                    aria-hidden="true"
+                  ></span>
                   Adding Photos...
                 </>
               ) : (
@@ -402,7 +426,9 @@ export default function Gallery() {
                   onClick={() => setCategory(cat)}
                   type="button"
                 >
-                  {cat} {cat !== "All" && `(${galleryList.filter(g => g.category === cat).length})`}
+                  {cat}{" "}
+                  {cat !== "All" &&
+                    `(${galleryList.filter((g) => g.category === cat).length})`}
                 </button>
               </li>
             ))}
@@ -411,57 +437,74 @@ export default function Gallery() {
 
         {/* Gallery Grid by Category */}
         {category === "All" ? (
-          categories.filter(c => c !== "All").map((cat) => {
-            const categoryItems = galleryList.filter((g) => g.category === cat);
-            if (categoryItems.length === 0) return null;
-            
-            return (
-              <div key={cat} className="category-section">
-                <div className="category-header">
-                  <h4 className="mb-0">{cat}</h4>
-                  <span className={getCategoryBadgeClass(cat)}>
-                    {categoryItems.length} {categoryItems.length === 1 ? 'photo' : 'photos'}
-                  </span>
-                </div>
-                <div className="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-3">
-                  {categoryItems.map((item) => (
-                    <div key={item._id} className="col">
-                      <div className="card border gallery-card position-relative">
-                        <img
-                          src={item.image ? `${API_BASE_URL}${item.image}` : "/images/hero/hero-1.jpg"}
-                          alt={item.title}
-                          className="card-img-top gallery-image"
-                        />
-                        <button
-                          className="btn btn-danger rounded-circle p-2 position-absolute top-0 end-0 m-2 delete-btn"
-                          onClick={() => handleDelete(item._id, item.title)}
-                          style={{ width: "36px", height: "36px" }}
-                        >
-                          <i className="bi bi-x"></i>
-                        </button>
-                        <div className="card-body p-3">
-                          <h6 className="card-title mb-2">{item.title}</h6>
-                          {item.description && (
-                            <p className="gallery-description mb-2">{item.description}</p>
-                          )}
-                          <span className={getCategoryBadgeClass(item.category)}>
-                            {item.category}
-                          </span>
+          categories
+            .filter((c) => c !== "All")
+            .map((cat) => {
+              const categoryItems = galleryList.filter(
+                (g) => g.category === cat,
+              );
+              if (categoryItems.length === 0) return null;
+
+              return (
+                <div key={cat} className="category-section">
+                  <div className="category-header">
+                    <h4 className="mb-0">{cat}</h4>
+                    <span className={getCategoryBadgeClass(cat)}>
+                      {categoryItems.length}{" "}
+                      {categoryItems.length === 1 ? "photo" : "photos"}
+                    </span>
+                  </div>
+                  <div className="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-3">
+                    {categoryItems.map((item) => (
+                      <div key={item._id} className="col">
+                        <div className="card border gallery-card position-relative">
+                          <img
+                            src={
+                              item.image
+                                ? `${API_BASE_URL}${item.image}`
+                                : "/images/hero/hero-1.jpg"
+                            }
+                            alt={item.title}
+                            className="card-img-top gallery-image"
+                          />
+                          <button
+                            className="btn btn-danger rounded-circle p-2 position-absolute top-0 end-0 m-2 delete-btn"
+                            onClick={() => handleDelete(item._id, item.title)}
+                            style={{ width: "36px", height: "36px" }}
+                          >
+                            <i className="bi bi-x"></i>
+                          </button>
+                          <div className="card-body p-3">
+                            <h6 className="card-title mb-2">{item.title}</h6>
+                            {item.description && (
+                              <p className="gallery-description mb-2">
+                                {item.description}
+                              </p>
+                            )}
+                            <span
+                              className={getCategoryBadgeClass(item.category)}
+                            >
+                              {item.category}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            );
-          })
+              );
+            })
         ) : (
           <div className="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-3">
             {filtered.map((item) => (
               <div key={item._id} className="col">
                 <div className="card border gallery-card position-relative">
                   <img
-                    src={item.image ? `${API_BASE_URL}${item.image}` : "/images/hero/hero-1.jpg"}
+                    src={
+                      item.image
+                        ? `${API_BASE_URL}${item.image}`
+                        : "/images/hero/hero-1.jpg"
+                    }
                     alt={item.title}
                     className="card-img-top gallery-image"
                   />
@@ -475,7 +518,9 @@ export default function Gallery() {
                   <div className="card-body p-3">
                     <h6 className="card-title mb-2">{item.title}</h6>
                     {item.description && (
-                      <p className="gallery-description mb-2">{item.description}</p>
+                      <p className="gallery-description mb-2">
+                        {item.description}
+                      </p>
                     )}
                     <span className={getCategoryBadgeClass(item.category)}>
                       {item.category}
@@ -537,7 +582,11 @@ export default function Gallery() {
               >
                 {submitting ? (
                   <>
-                    <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    <span
+                      className="spinner-border spinner-border-sm me-2"
+                      role="status"
+                      aria-hidden="true"
+                    ></span>
                     Uploading...
                   </>
                 ) : (
@@ -677,13 +726,18 @@ export default function Gallery() {
               >
                 {submitting ? (
                   <>
-                    <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    <span
+                      className="spinner-border spinner-border-sm me-2"
+                      role="status"
+                      aria-hidden="true"
+                    ></span>
                     Uploading...
                   </>
                 ) : (
                   <>
                     <i className="bi bi-cloud-upload me-2"></i>
-                    Upload {bulkFiles.length > 0 ? `${bulkFiles.length} ` : ""}Photo{bulkFiles.length !== 1 ? 's' : ''}
+                    Upload {bulkFiles.length > 0 ? `${bulkFiles.length} ` : ""}
+                    Photo{bulkFiles.length !== 1 ? "s" : ""}
                   </>
                 )}
               </button>
@@ -701,22 +755,27 @@ export default function Gallery() {
                 onChange={handleBulkFileChange}
                 required
               />
-              {bulkError && (
-                <div className="invalid-feedback">{bulkError}</div>
-              )}
+              {bulkError && <div className="invalid-feedback">{bulkError}</div>}
               <small className="text-muted">
-                Supported formats: JPG, PNG, GIF. Max size per file: 5MB. You can select multiple files.
+                Supported formats: JPG, PNG, GIF. Max size per file: 5MB. You
+                can select multiple files.
               </small>
               {bulkFiles.length > 0 && (
                 <div className="mt-3">
                   <p className="mb-2">
-                    <strong>{bulkFiles.length}</strong> file{bulkFiles.length !== 1 ? 's' : ''} selected:
+                    <strong>{bulkFiles.length}</strong> file
+                    {bulkFiles.length !== 1 ? "s" : ""} selected:
                   </p>
                   <ul className="list-group">
                     {bulkFiles.map((file, index) => (
-                      <li key={index} className="list-group-item d-flex justify-content-between align-items-center">
+                      <li
+                        key={index}
+                        className="list-group-item d-flex justify-content-between align-items-center"
+                      >
                         <span>{file.name}</span>
-                        <span className="badge bg-secondary">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                        <span className="badge bg-secondary">
+                          {(file.size / 1024 / 1024).toFixed(2)} MB
+                        </span>
                       </li>
                     ))}
                   </ul>

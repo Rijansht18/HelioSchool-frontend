@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { toast } from 'react-toastify';
+import { toast } from "react-toastify";
 import Dialog from "../../components/Common/Dialog";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
 
 export default function Careers() {
   const [careers, setCareers] = useState([]);
@@ -15,7 +16,7 @@ export default function Careers() {
   const [showApplicationsModal, setShowApplicationsModal] = useState(false);
   const [editingCareer, setEditingCareer] = useState(null);
   const [selectedCareer, setSelectedCareer] = useState(null);
-  const [activeTab, setActiveTab] = useState('careers');
+  const [activeTab, setActiveTab] = useState("careers");
   const [formData, setFormData] = useState({
     title: "",
     department: "",
@@ -24,7 +25,7 @@ export default function Careers() {
     requirements: "",
     experience: "",
     deadline: "",
-    status: "draft"
+    status: "draft",
   });
   const [submitting, setSubmitting] = useState(false);
 
@@ -34,18 +35,18 @@ export default function Careers() {
 
   const loadCareers = async () => {
     try {
-      const token = localStorage.getItem('helioschool_token');
+      const token = localStorage.getItem("helioschool_token");
       const response = await fetch(`${API_BASE_URL}/api/admin/careers`, {
         headers: {
-          'Authorization': `Bearer ${token}`
-        }
+          Authorization: `Bearer ${token}`,
+        },
       });
       const data = await response.json();
       if (data.success) {
         setCareers(data.data || []);
       }
     } catch (error) {
-      console.error('Failed to load careers:', error);
+      console.error("Failed to load careers:", error);
     } finally {
       setLoading(false);
     }
@@ -61,7 +62,7 @@ export default function Careers() {
       requirements: "",
       experience: "",
       deadline: "",
-      status: "draft"
+      status: "draft",
     });
     setShowModal(true);
   };
@@ -75,8 +76,8 @@ export default function Careers() {
       description: career.description,
       requirements: career.requirements,
       experience: career.experience,
-      deadline: new Date(career.deadline).toISOString().split('T')[0],
-      status: career.status
+      deadline: new Date(career.deadline).toISOString().split("T")[0],
+      status: career.status,
     });
     setShowModal(true);
   };
@@ -86,31 +87,35 @@ export default function Careers() {
     setSubmitting(true);
 
     try {
-      const token = localStorage.getItem('helioschool_token');
-      const url = editingCareer 
+      const token = localStorage.getItem("helioschool_token");
+      const url = editingCareer
         ? `${API_BASE_URL}/api/admin/careers/${editingCareer._id}`
         : `${API_BASE_URL}/api/admin/careers`;
-      
+
       const response = await fetch(url, {
-        method: editingCareer ? 'PUT' : 'POST',
+        method: editingCareer ? "PUT" : "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
       if (data.success) {
         setShowModal(false);
-        toast.success(editingCareer ? 'Career updated successfully!' : 'Career created successfully!');
+        toast.success(
+          editingCareer
+            ? "Career updated successfully!"
+            : "Career created successfully!",
+        );
         await loadCareers();
       } else {
-        toast.error(data.error || 'Failed to save career');
+        toast.error(data.error || "Failed to save career");
       }
     } catch (error) {
-      console.error('Failed to save career:', error);
-      toast.error('Failed to save career');
+      console.error("Failed to save career:", error);
+      toast.error("Failed to save career");
     } finally {
       setSubmitting(false);
     }
@@ -119,22 +124,22 @@ export default function Careers() {
   const loadApplications = async (careerId = null) => {
     setApplicationsLoading(true);
     try {
-      const token = localStorage.getItem('helioschool_token');
-      const url = careerId 
+      const token = localStorage.getItem("helioschool_token");
+      const url = careerId
         ? `${API_BASE_URL}/api/admin/applications/career/${careerId}`
         : `${API_BASE_URL}/api/admin/applications`;
-      
+
       const response = await fetch(url, {
         headers: {
-          'Authorization': `Bearer ${token}`
-        }
+          Authorization: `Bearer ${token}`,
+        },
       });
       const data = await response.json();
       if (data.success) {
         setApplications(data.data || []);
       }
     } catch (error) {
-      console.error('Failed to load applications:', error);
+      console.error("Failed to load applications:", error);
     } finally {
       setApplicationsLoading(false);
     }
@@ -148,114 +153,125 @@ export default function Careers() {
 
   const handleDownloadCV = async (applicationId) => {
     try {
-      const token = localStorage.getItem('helioschool_token');
-      const response = await fetch(`${API_BASE_URL}/api/admin/applications/download/${applicationId}`, {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
-      
+      const token = localStorage.getItem("helioschool_token");
+      const response = await fetch(
+        `${API_BASE_URL}/api/admin/applications/download/${applicationId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
       if (response.ok) {
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = url;
         a.download = `CV-${applicationId}.pdf`;
         document.body.appendChild(a);
         a.click();
-        toast.success('CV downloaded successfully!');
+        toast.success("CV downloaded successfully!");
         window.URL.revokeObjectURL(url);
         document.body.removeChild(a);
       } else {
-        toast.error('Failed to download CV');
+        toast.error("Failed to download CV");
       }
     } catch (error) {
-      console.error('Failed to download CV:', error);
-      toast.error('Failed to download CV');
+      console.error("Failed to download CV:", error);
+      toast.error("Failed to download CV");
     }
   };
 
   const loadGeneralApplications = async () => {
     setGeneralAppsLoading(true);
     try {
-      const token = localStorage.getItem('helioschool_token');
-      const response = await fetch(`${API_BASE_URL}/api/admin/applications/general`, {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
+      const token = localStorage.getItem("helioschool_token");
+      const response = await fetch(
+        `${API_BASE_URL}/api/admin/applications/general`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
       const data = await response.json();
       if (data.success) {
         setGeneralApplications(data.data || []);
       }
     } catch (error) {
-      console.error('Failed to load general applications:', error);
+      console.error("Failed to load general applications:", error);
     } finally {
       setGeneralAppsLoading(false);
     }
   };
   const handleUpdateApplicationStatus = async (applicationId, status) => {
     try {
-      const token = localStorage.getItem('helioschool_token');
-      const response = await fetch(`${API_BASE_URL}/api/admin/applications/${applicationId}/status`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+      const token = localStorage.getItem("helioschool_token");
+      const response = await fetch(
+        `${API_BASE_URL}/api/admin/applications/${applicationId}/status`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ status }),
         },
-        body: JSON.stringify({ status })
-      });
+      );
 
       const data = await response.json();
       if (data.success) {
-        toast.success('Application status updated successfully!');
+        toast.success("Application status updated successfully!");
         loadApplications(selectedCareer._id);
       } else {
-        toast.error(data.error || 'Failed to update status');
+        toast.error(data.error || "Failed to update status");
       }
     } catch (error) {
-      console.error('Failed to update status:', error);
-      toast.error('Failed to update status');
+      console.error("Failed to update status:", error);
+      toast.error("Failed to update status");
     }
   };
   const handleDelete = async (id, title) => {
     toast(
       ({ closeToast }) => (
         <div>
-          <p>Are you sure you want to delete <strong>{title}</strong>?</p>
+          <p>
+            Are you sure you want to delete <strong>{title}</strong>?
+          </p>
           <div className="d-flex gap-2 mt-2">
-            <button 
+            <button
               className="btn btn-danger btn-sm"
               onClick={async () => {
                 try {
-                  const token = localStorage.getItem('helioschool_token');
-                  const response = await fetch(`${API_BASE_URL}/api/admin/careers/${id}`, {
-                    method: 'DELETE',
-                    headers: {
-                      'Authorization': `Bearer ${token}`
-                    }
-                  });
+                  const token = localStorage.getItem("helioschool_token");
+                  const response = await fetch(
+                    `${API_BASE_URL}/api/admin/careers/${id}`,
+                    {
+                      method: "DELETE",
+                      headers: {
+                        Authorization: `Bearer ${token}`,
+                      },
+                    },
+                  );
 
                   const data = await response.json();
                   if (data.success) {
-                    toast.success('Career deleted successfully!');
+                    toast.success("Career deleted successfully!");
                     await loadCareers();
                   } else {
-                    toast.error(data.error || 'Failed to delete career');
+                    toast.error(data.error || "Failed to delete career");
                   }
                 } catch (error) {
-                  console.error('Failed to delete career:', error);
-                  toast.error('Failed to delete career');
+                  console.error("Failed to delete career:", error);
+                  toast.error("Failed to delete career");
                 }
                 closeToast();
               }}
             >
               Delete
             </button>
-            <button 
-              className="btn btn-secondary btn-sm"
-              onClick={closeToast}
-            >
+            <button className="btn btn-secondary btn-sm" onClick={closeToast}>
               Cancel
             </button>
           </div>
@@ -266,17 +282,21 @@ export default function Careers() {
         autoClose: false,
         closeOnClick: false,
         draggable: false,
-        closeButton: false
-      }
+        closeButton: false,
+      },
     );
   };
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'published': return 'success';
-      case 'draft': return 'warning';
-      case 'closed': return 'danger';
-      default: return 'secondary';
+      case "published":
+        return "success";
+      case "draft":
+        return "warning";
+      case "closed":
+        return "danger";
+      default:
+        return "secondary";
     }
   };
 
@@ -296,7 +316,9 @@ export default function Careers() {
       <div className="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h1 className="fs-2 fw-bold mb-1">Career Management</h1>
-          <p className="text-muted mb-0">Manage job postings and applications</p>
+          <p className="text-muted mb-0">
+            Manage job postings and applications
+          </p>
         </div>
         <button className="btn btn-primary" onClick={handleAdd}>
           <i className="bi bi-plus-circle me-2"></i>
@@ -307,19 +329,21 @@ export default function Careers() {
       {/* Tabs */}
       <ul className="nav nav-tabs mb-4">
         <li className="nav-item">
-          <button 
-            className={`nav-link ${activeTab === 'careers' ? 'active' : ''}`}
-            onClick={() => setActiveTab('careers')}
+          <button
+            className={`nav-link ${activeTab === "careers" ? "active" : ""}`}
+            onClick={() => setActiveTab("careers")}
           >
             <i className="bi bi-briefcase me-2"></i>
             Career Posts ({careers.length})
           </button>
         </li>
         <li className="nav-item">
-          <button 
-            className={`nav-link ${activeTab === 'applications' ? 'active' : ''}`}
+          <button
+            className={`nav-link ${
+              activeTab === "applications" ? "active" : ""
+            }`}
             onClick={() => {
-              setActiveTab('applications');
+              setActiveTab("applications");
               loadApplications();
             }}
           >
@@ -328,10 +352,10 @@ export default function Careers() {
           </button>
         </li>
         <li className="nav-item">
-          <button 
-            className={`nav-link ${activeTab === 'general' ? 'active' : ''}`}
+          <button
+            className={`nav-link ${activeTab === "general" ? "active" : ""}`}
             onClick={() => {
-              setActiveTab('general');
+              setActiveTab("general");
               loadGeneralApplications();
             }}
           >
@@ -342,7 +366,7 @@ export default function Careers() {
       </ul>
 
       {/* Tab Content */}
-      {activeTab === 'careers' && (
+      {activeTab === "careers" && (
         <div className="row">
           <div className="col-12">
             <div className="card">
@@ -378,9 +402,15 @@ export default function Careers() {
                             <td>{career.department}</td>
                             <td>{career.location}</td>
                             <td>{career.experience}</td>
-                            <td>{new Date(career.deadline).toLocaleDateString()}</td>
                             <td>
-                              <span className={`badge bg-${getStatusColor(career.status)}`}>
+                              {new Date(career.deadline).toLocaleDateString()}
+                            </td>
+                            <td>
+                              <span
+                                className={`badge bg-${getStatusColor(
+                                  career.status,
+                                )}`}
+                              >
                                 {career.status}
                               </span>
                             </td>
@@ -402,7 +432,9 @@ export default function Careers() {
                                 </button>
                                 <button
                                   className="btn btn-outline-danger"
-                                  onClick={() => handleDelete(career._id, career.title)}
+                                  onClick={() =>
+                                    handleDelete(career._id, career.title)
+                                  }
                                   title="Delete Career"
                                 >
                                   <i className="bi bi-trash"></i>
@@ -422,7 +454,7 @@ export default function Careers() {
       )}
 
       {/* Applications Tab */}
-      {activeTab === 'applications' && (
+      {activeTab === "applications" && (
         <div className="row">
           <div className="col-12">
             <div className="card">
@@ -438,7 +470,9 @@ export default function Careers() {
                   <div className="text-center py-5">
                     <i className="bi bi-file-person fs-1 text-muted mb-3"></i>
                     <h5>No applications found</h5>
-                    <p className="text-muted">Applications will appear here when candidates apply</p>
+                    <p className="text-muted">
+                      Applications will appear here when candidates apply
+                    </p>
                   </div>
                 ) : (
                   <div className="table-responsive">
@@ -457,16 +491,27 @@ export default function Careers() {
                       <tbody>
                         {applications.map((application) => (
                           <tr key={application._id}>
-                            <td className="fw-semibold">{application.fullName}</td>
-                            <td>{application.careerId?.title || 'N/A'}</td>
+                            <td className="fw-semibold">
+                              {application.fullName}
+                            </td>
+                            <td>{application.careerId?.title || "N/A"}</td>
                             <td>{application.email}</td>
                             <td>{application.phone}</td>
-                            <td>{new Date(application.createdAt).toLocaleDateString()}</td>
+                            <td>
+                              {new Date(
+                                application.createdAt,
+                              ).toLocaleDateString()}
+                            </td>
                             <td>
                               <select
                                 className="form-select form-select-sm"
                                 value={application.status}
-                                onChange={(e) => handleUpdateApplicationStatus(application._id, e.target.value)}
+                                onChange={(e) =>
+                                  handleUpdateApplicationStatus(
+                                    application._id,
+                                    e.target.value,
+                                  )
+                                }
                               >
                                 <option value="pending">Pending</option>
                                 <option value="reviewed">Reviewed</option>
@@ -477,7 +522,9 @@ export default function Careers() {
                             <td>
                               <button
                                 className="btn btn-outline-primary btn-sm"
-                                onClick={() => handleDownloadCV(application._id)}
+                                onClick={() =>
+                                  handleDownloadCV(application._id)
+                                }
                                 title="Download CV"
                               >
                                 <i className="bi bi-download me-1"></i>
@@ -497,7 +544,7 @@ export default function Careers() {
       )}
 
       {/* General Applications Tab */}
-      {activeTab === 'general' && (
+      {activeTab === "general" && (
         <div className="row">
           <div className="col-12">
             <div className="card">
@@ -513,7 +560,9 @@ export default function Careers() {
                   <div className="text-center py-5">
                     <i className="bi bi-envelope fs-1 text-muted mb-3"></i>
                     <h5>No general CVs found</h5>
-                    <p className="text-muted">General CV submissions will appear here</p>
+                    <p className="text-muted">
+                      General CV submissions will appear here
+                    </p>
                   </div>
                 ) : (
                   <div className="table-responsive">
@@ -532,7 +581,9 @@ export default function Careers() {
                       <tbody>
                         {generalApplications.map((application) => (
                           <tr key={application._id}>
-                            <td className="fw-semibold">{application.fullName}</td>
+                            <td className="fw-semibold">
+                              {application.fullName}
+                            </td>
                             <td>{application.email}</td>
                             <td>{application.phone}</td>
                             <td>
@@ -544,7 +595,11 @@ export default function Careers() {
                                 <span className="text-muted">No message</span>
                               )}
                             </td>
-                            <td>{new Date(application.createdAt).toLocaleDateString()}</td>
+                            <td>
+                              {new Date(
+                                application.createdAt,
+                              ).toLocaleDateString()}
+                            </td>
                             <td>
                               <select
                                 className="form-select form-select-sm"
@@ -562,7 +617,9 @@ export default function Careers() {
                             <td>
                               <button
                                 className="btn btn-outline-primary btn-sm"
-                                onClick={() => handleDownloadCV(application._id)}
+                                onClick={() =>
+                                  handleDownloadCV(application._id)
+                                }
                                 title="Download CV"
                               >
                                 <i className="bi bi-download me-1"></i>
@@ -625,7 +682,9 @@ export default function Careers() {
                   type="text"
                   className="form-control"
                   value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, title: e.target.value })
+                  }
                   required
                   placeholder="e.g., Mathematics Teacher"
                 />
@@ -638,7 +697,9 @@ export default function Careers() {
                   type="text"
                   className="form-control"
                   value={formData.department}
-                  onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, department: e.target.value })
+                  }
                   required
                   placeholder="e.g., Academic"
                 />
@@ -654,7 +715,9 @@ export default function Careers() {
                   type="text"
                   className="form-control"
                   value={formData.location}
-                  onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, location: e.target.value })
+                  }
                   required
                   placeholder="e.g., Kathmandu, Nepal"
                 />
@@ -667,7 +730,9 @@ export default function Careers() {
                   type="text"
                   className="form-control"
                   value={formData.experience}
-                  onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, experience: e.target.value })
+                  }
                   required
                   placeholder="e.g., 2-3 years"
                 />
@@ -683,7 +748,9 @@ export default function Careers() {
                   type="date"
                   className="form-control"
                   value={formData.deadline}
-                  onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, deadline: e.target.value })
+                  }
                   required
                 />
               </div>
@@ -694,7 +761,9 @@ export default function Careers() {
                 <select
                   className="form-select"
                   value={formData.status}
-                  onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, status: e.target.value })
+                  }
                   required
                 >
                   <option value="draft">Draft</option>
@@ -711,7 +780,9 @@ export default function Careers() {
               className="form-control"
               rows="4"
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
               required
               placeholder="Describe the job role and responsibilities..."
             />
@@ -723,7 +794,9 @@ export default function Careers() {
               className="form-control"
               rows="4"
               value={formData.requirements}
-              onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, requirements: e.target.value })
+              }
               required
               placeholder="List the qualifications and requirements..."
             />
@@ -735,7 +808,7 @@ export default function Careers() {
       <Dialog
         isOpen={showApplicationsModal}
         onClose={() => setShowApplicationsModal(false)}
-        title={`Applications for ${selectedCareer?.title || 'Position'}`}
+        title={`Applications for ${selectedCareer?.title || "Position"}`}
         size="lg"
       >
         {applicationsLoading ? (
@@ -749,7 +822,9 @@ export default function Careers() {
           <div className="text-center py-4">
             <i className="bi bi-file-person fs-1 text-muted mb-3"></i>
             <h5>No applications yet</h5>
-            <p className="text-muted">Applications for this position will appear here</p>
+            <p className="text-muted">
+              Applications for this position will appear here
+            </p>
           </div>
         ) : (
           <div className="table-responsive">
@@ -770,12 +845,19 @@ export default function Careers() {
                     <td className="fw-semibold">{application.fullName}</td>
                     <td>{application.email}</td>
                     <td>{application.phone}</td>
-                    <td>{new Date(application.createdAt).toLocaleDateString()}</td>
+                    <td>
+                      {new Date(application.createdAt).toLocaleDateString()}
+                    </td>
                     <td>
                       <select
                         className="form-select form-select-sm"
                         value={application.status}
-                        onChange={(e) => handleUpdateApplicationStatus(application._id, e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateApplicationStatus(
+                            application._id,
+                            e.target.value,
+                          )
+                        }
                       >
                         <option value="pending">Pending</option>
                         <option value="reviewed">Reviewed</option>

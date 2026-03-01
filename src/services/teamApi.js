@@ -1,7 +1,7 @@
 // src/services/teamApi.js - Public Team API Service
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:5000/api/team";
+const API_BASE_URL = "https://api.denishshrestha01.com.np/api/team";
 
 // Create axios instance for public team access
 const api = axios.create({
@@ -26,7 +26,7 @@ export const getPublicTeam = async (params = {}) => {
 export const getTeamByClass = async (className) => {
   try {
     const response = await api.get("/", {
-      params: { assignedClass: className }
+      params: { assignedClass: className },
     });
     return response.data;
   } catch (error) {
@@ -45,5 +45,3 @@ export const getPublicTeamById = async (id) => {
     throw error;
   }
 };
-
-

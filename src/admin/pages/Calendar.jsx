@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { toast } from 'react-toastify';
+import { toast } from "react-toastify";
 import Dialog from "../../components/Common/Dialog";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
 
 export default function Calendar() {
   const [events, setEvents] = useState([]);
@@ -14,7 +15,7 @@ export default function Calendar() {
     description: "",
     date: "",
     nepaliDate: "",
-    eventType: "Event"
+    eventType: "Event",
   });
   const [submitting, setSubmitting] = useState(false);
 
@@ -24,18 +25,18 @@ export default function Calendar() {
 
   const loadEvents = async () => {
     try {
-      const token = localStorage.getItem('helioschool_token');
+      const token = localStorage.getItem("helioschool_token");
       const response = await fetch(`${API_BASE_URL}/api/admin/calendar`, {
         headers: {
-          'Authorization': `Bearer ${token}`
-        }
+          Authorization: `Bearer ${token}`,
+        },
       });
       const data = await response.json();
       if (data.success) {
         setEvents(data.data || []);
       }
     } catch (error) {
-      console.error('Failed to load events:', error);
+      console.error("Failed to load events:", error);
     } finally {
       setLoading(false);
     }
@@ -48,7 +49,7 @@ export default function Calendar() {
       description: "",
       date: "",
       nepaliDate: "",
-      eventType: "Event"
+      eventType: "Event",
     });
     setShowModal(true);
   };
@@ -58,9 +59,9 @@ export default function Calendar() {
     setFormData({
       title: event.title,
       description: event.description || "",
-      date: new Date(event.date).toISOString().split('T')[0],
+      date: new Date(event.date).toISOString().split("T")[0],
       nepaliDate: event.nepaliDate,
-      eventType: event.eventType
+      eventType: event.eventType,
     });
     setShowModal(true);
   };
@@ -70,31 +71,35 @@ export default function Calendar() {
     setSubmitting(true);
 
     try {
-      const token = localStorage.getItem('helioschool_token');
-      const url = editingEvent 
+      const token = localStorage.getItem("helioschool_token");
+      const url = editingEvent
         ? `${API_BASE_URL}/api/admin/calendar/${editingEvent._id}`
         : `${API_BASE_URL}/api/admin/calendar`;
-      
+
       const response = await fetch(url, {
-        method: editingEvent ? 'PUT' : 'POST',
+        method: editingEvent ? "PUT" : "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
       if (data.success) {
         setShowModal(false);
-        toast.success(editingEvent ? 'Event updated successfully!' : 'Event added successfully!');
+        toast.success(
+          editingEvent
+            ? "Event updated successfully!"
+            : "Event added successfully!",
+        );
         await loadEvents();
       } else {
-        toast.error(data.error || 'Failed to save event');
+        toast.error(data.error || "Failed to save event");
       }
     } catch (error) {
-      console.error('Failed to save event:', error);
-      toast.error('Failed to save event');
+      console.error("Failed to save event:", error);
+      toast.error("Failed to save event");
     } finally {
       setSubmitting(false);
     }
@@ -104,40 +109,42 @@ export default function Calendar() {
     toast(
       ({ closeToast }) => (
         <div>
-          <p>Are you sure you want to delete <strong>{title}</strong>?</p>
+          <p>
+            Are you sure you want to delete <strong>{title}</strong>?
+          </p>
           <div className="d-flex gap-2 mt-2">
-            <button 
+            <button
               className="btn btn-danger btn-sm"
               onClick={async () => {
                 try {
-                  const token = localStorage.getItem('helioschool_token');
-                  const response = await fetch(`${API_BASE_URL}/api/admin/calendar/${id}`, {
-                    method: 'DELETE',
-                    headers: {
-                      'Authorization': `Bearer ${token}`
-                    }
-                  });
+                  const token = localStorage.getItem("helioschool_token");
+                  const response = await fetch(
+                    `${API_BASE_URL}/api/admin/calendar/${id}`,
+                    {
+                      method: "DELETE",
+                      headers: {
+                        Authorization: `Bearer ${token}`,
+                      },
+                    },
+                  );
 
                   const data = await response.json();
                   if (data.success) {
                     toast.success(`${title} deleted successfully`);
                     await loadEvents();
                   } else {
-                    toast.error(data.error || 'Failed to delete event');
+                    toast.error(data.error || "Failed to delete event");
                   }
                 } catch (error) {
-                  console.error('Failed to delete event:', error);
-                  toast.error('Failed to delete event');
+                  console.error("Failed to delete event:", error);
+                  toast.error("Failed to delete event");
                 }
                 closeToast();
               }}
             >
               Delete
             </button>
-            <button 
-              className="btn btn-secondary btn-sm"
-              onClick={closeToast}
-            >
+            <button className="btn btn-secondary btn-sm" onClick={closeToast}>
               Cancel
             </button>
           </div>
@@ -148,18 +155,23 @@ export default function Calendar() {
         autoClose: false,
         closeOnClick: false,
         draggable: false,
-        closeButton: false
-      }
+        closeButton: false,
+      },
     );
   };
 
   const getEventTypeColor = (type) => {
     switch (type) {
-      case 'Holiday': return 'danger';
-      case 'Exam': return 'warning';
-      case 'Event': return 'primary';
-      case 'Meeting': return 'info';
-      default: return 'secondary';
+      case "Holiday":
+        return "danger";
+      case "Exam":
+        return "warning";
+      case "Event":
+        return "primary";
+      case "Meeting":
+        return "info";
+      default:
+        return "secondary";
     }
   };
 
@@ -221,13 +233,17 @@ export default function Calendar() {
                           <td>{new Date(event.date).toLocaleDateString()}</td>
                           <td>{event.nepaliDate}</td>
                           <td>
-                            <span className={`badge bg-${getEventTypeColor(event.eventType)}`}>
+                            <span
+                              className={`badge bg-${getEventTypeColor(
+                                event.eventType,
+                              )}`}
+                            >
                               {event.eventType}
                             </span>
                           </td>
                           <td>
-                            <div style={{ maxWidth: '200px' }}>
-                              {event.description || '-'}
+                            <div style={{ maxWidth: "200px" }}>
+                              {event.description || "-"}
                             </div>
                           </td>
                           <td>
@@ -240,7 +256,9 @@ export default function Calendar() {
                               </button>
                               <button
                                 className="btn btn-outline-danger"
-                                onClick={() => handleDelete(event._id, event.title)}
+                                onClick={() =>
+                                  handleDelete(event._id, event.title)
+                                }
                               >
                                 <i className="bi bi-trash"></i>
                               </button>
@@ -299,12 +317,14 @@ export default function Calendar() {
               type="text"
               className="form-control"
               value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
               required
               placeholder="Enter event title"
             />
           </div>
-          
+
           <div className="row">
             <div className="col-md-6">
               <div className="mb-3">
@@ -313,7 +333,9 @@ export default function Calendar() {
                   type="date"
                   className="form-control"
                   value={formData.date}
-                  onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, date: e.target.value })
+                  }
                   required
                 />
               </div>
@@ -325,7 +347,9 @@ export default function Calendar() {
                   type="text"
                   className="form-control"
                   value={formData.nepaliDate}
-                  onChange={(e) => setFormData({ ...formData, nepaliDate: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, nepaliDate: e.target.value })
+                  }
                   required
                   placeholder="e.g., २०८१ चैत्र १५"
                 />
@@ -338,7 +362,9 @@ export default function Calendar() {
             <select
               className="form-select"
               value={formData.eventType}
-              onChange={(e) => setFormData({ ...formData, eventType: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, eventType: e.target.value })
+              }
               required
             >
               <option value="Event">Event</option>
@@ -355,7 +381,9 @@ export default function Calendar() {
               className="form-control"
               rows="3"
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
               placeholder="Enter event description"
             />
           </div>

@@ -1,7 +1,7 @@
 // src/services/admissionApi.js - Admission Form API Service
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:5000/api/forms";
+const API_BASE_URL = "https://api.denishshrestha01.com.np/api/forms";
 
 // Create axios instance
 const api = axios.create({
@@ -34,12 +34,3 @@ export const submitAdmission = async (formData) => {
     throw error;
   }
 };
-
-
-
-
-
-
-
-
-

@@ -1,8 +1,9 @@
-   # Complete Backend & Frontend Integration Guide
+# Complete Backend & Frontend Integration Guide
 
 ## ✅ Backend Implementation Complete
 
 ### Models Created
+
 - ✅ Team (`team.model.js`)
 - ✅ Events (`event.model.js`)
 - ✅ Programs (`program.model.js`)
@@ -11,6 +12,7 @@
 - ✅ Testimonials (existing, enhanced)
 
 ### Controllers Created
+
 - ✅ Team Controller (`team.controller.js`)
 - ✅ Events Controller (`event.controller.js`)
 - ✅ Programs Controller (`program.controller.js`)
@@ -20,6 +22,7 @@
 - ✅ Dashboard Controller (updated with all stats)
 
 ### Routes Created
+
 - ✅ `/api/admin/team` - Team CRUD
 - ✅ `/api/admin/events` - Events CRUD
 - ✅ `/api/admin/programs` - Programs CRUD
@@ -30,11 +33,13 @@
 - ✅ `/api/admin/dashboard/recent-activity` - Recent activity
 
 ### Upload Middleware
+
 - ✅ Updated to support multiple directories (team, events, programs, facilities)
 
 ## ✅ Zustand Stores Created
 
 All stores are located in `src/admin/stores/`:
+
 - ✅ `api.js` - Base API utility
 - ✅ `dashboardStore.js` - Dashboard stats and activity
 - ✅ `teamStore.js` - Team management
@@ -51,13 +56,14 @@ All stores are located in `src/admin/stores/`:
 Replace `src/admin/pages/Dashboard.jsx`:
 
 ```jsx
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import useDashboardStore from '../stores/dashboardStore';
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import useDashboardStore from "../stores/dashboardStore";
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { stats, recentActivity, loading, fetchStats, fetchRecentActivity } = useDashboardStore();
+  const { stats, recentActivity, loading, fetchStats, fetchRecentActivity } =
+    useDashboardStore();
 
   useEffect(() => {
     fetchStats();
@@ -75,11 +81,19 @@ export default function Dashboard() {
 Replace `src/admin/pages/Team.jsx`:
 
 ```jsx
-import { useEffect } from 'react';
-import useTeamStore from '../stores/teamStore';
+import { useEffect } from "react";
+import useTeamStore from "../stores/teamStore";
 
 export default function Team() {
-  const { team, loading, error, fetchTeam, createTeam, updateTeam, deleteTeam } = useTeamStore();
+  const {
+    team,
+    loading,
+    error,
+    fetchTeam,
+    createTeam,
+    updateTeam,
+    deleteTeam,
+  } = useTeamStore();
 
   useEffect(() => {
     fetchTeam({ page: 1, limit: 20 });
@@ -95,11 +109,19 @@ export default function Team() {
 Replace `src/admin/pages/Events.jsx`:
 
 ```jsx
-import { useEffect } from 'react';
-import useEventStore from '../stores/eventStore';
+import { useEffect } from "react";
+import useEventStore from "../stores/eventStore";
 
 export default function Events() {
-  const { events, loading, error, fetchEvents, createEvent, updateEvent, deleteEvent } = useEventStore();
+  const {
+    events,
+    loading,
+    error,
+    fetchEvents,
+    createEvent,
+    updateEvent,
+    deleteEvent,
+  } = useEventStore();
 
   useEffect(() => {
     fetchEvents({ page: 1, limit: 20 });
@@ -114,11 +136,19 @@ export default function Events() {
 Create/Update `src/admin/pages/Programs.jsx`:
 
 ```jsx
-import { useEffect } from 'react';
-import useProgramStore from '../stores/programStore';
+import { useEffect } from "react";
+import useProgramStore from "../stores/programStore";
 
 export default function Programs() {
-  const { programs, loading, error, fetchPrograms, createProgram, updateProgram, deleteProgram } = useProgramStore();
+  const {
+    programs,
+    loading,
+    error,
+    fetchPrograms,
+    createProgram,
+    updateProgram,
+    deleteProgram,
+  } = useProgramStore();
 
   useEffect(() => {
     fetchPrograms({ page: 1, limit: 20 });
@@ -133,11 +163,19 @@ export default function Programs() {
 Create/Update `src/admin/pages/Facilities.jsx`:
 
 ```jsx
-import { useEffect } from 'react';
-import useFacilityStore from '../stores/facilityStore';
+import { useEffect } from "react";
+import useFacilityStore from "../stores/facilityStore";
 
 export default function Facilities() {
-  const { facilities, loading, error, fetchFacilities, createFacility, updateFacility, deleteFacility } = useFacilityStore();
+  const {
+    facilities,
+    loading,
+    error,
+    fetchFacilities,
+    createFacility,
+    updateFacility,
+    deleteFacility,
+  } = useFacilityStore();
 
   useEffect(() => {
     fetchFacilities({ page: 1, limit: 20 });
@@ -152,11 +190,12 @@ export default function Facilities() {
 Create/Update `src/admin/pages/FAQs.jsx`:
 
 ```jsx
-import { useEffect } from 'react';
-import useFAQStore from '../stores/faqStore';
+import { useEffect } from "react";
+import useFAQStore from "../stores/faqStore";
 
 export default function FAQs() {
-  const { faqs, loading, error, fetchFAQs, createFAQ, updateFAQ, deleteFAQ } = useFAQStore();
+  const { faqs, loading, error, fetchFAQs, createFAQ, updateFAQ, deleteFAQ } =
+    useFAQStore();
 
   useEffect(() => {
     fetchFAQs({ page: 1, limit: 20 });
@@ -171,11 +210,20 @@ export default function FAQs() {
 Create/Update `src/admin/pages/Testimonials.jsx`:
 
 ```jsx
-import { useEffect } from 'react';
-import useTestimonialStore from '../stores/testimonialStore';
+import { useEffect } from "react";
+import useTestimonialStore from "../stores/testimonialStore";
 
 export default function Testimonials() {
-  const { testimonials, loading, error, fetchTestimonials, approveTestimonial, rejectTestimonial, publishTestimonial, deleteTestimonial } = useTestimonialStore();
+  const {
+    testimonials,
+    loading,
+    error,
+    fetchTestimonials,
+    approveTestimonial,
+    rejectTestimonial,
+    publishTestimonial,
+    deleteTestimonial,
+  } = useTestimonialStore();
 
   useEffect(() => {
     fetchTestimonials({ page: 1, limit: 20 });
@@ -188,27 +236,33 @@ export default function Testimonials() {
 ## 🔧 Key Integration Points
 
 ### Image URLs
-All image URLs from backend are relative paths like `/uploads/team/filename.jpg`. 
+
+All image URLs from backend are relative paths like `/uploads/team/filename.jpg`.
 In frontend, prepend with backend URL:
+
 ```jsx
-const imageUrl = item.profileImage 
-  ? `http://localhost:5000${item.profileImage}` 
+const imageUrl = item.profileImage
+  ? `https://api.denishshrestha01.com.np${item.profileImage}`
   : null;
 ```
 
 ### Form Data Submission
+
 For forms with file uploads:
+
 ```jsx
 const formData = new FormData();
-formData.append('name', name);
-formData.append('email', email);
-if (imageFile) formData.append('profileImage', imageFile);
+formData.append("name", name);
+formData.append("email", email);
+if (imageFile) formData.append("profileImage", imageFile);
 
 await createTeam(formData, imageFile);
 ```
 
 ### Error Handling
+
 All stores have error states:
+
 ```jsx
 const { error, loading } = useTeamStore();
 
@@ -218,6 +272,7 @@ if (error) {
 ```
 
 ### Loading States
+
 ```jsx
 if (loading) {
   return <Spinner />;
@@ -282,8 +337,3 @@ HelioSchool-frontend/src/admin/
 4. Update routing if needed
 5. Add proper error boundaries
 6. Implement optimistic UI updates where applicable
-
-
-
-
-

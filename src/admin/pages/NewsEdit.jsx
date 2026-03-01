@@ -39,7 +39,7 @@ export default function NewsEdit() {
             content: article.content || "",
             image: null,
             imagePreview: article.featuredImage
-              ? `http://localhost:5000${article.featuredImage}`
+              ? `https://api.denishshrestha01.com.np${article.featuredImage}`
               : null,
           });
         } else {
@@ -48,7 +48,8 @@ export default function NewsEdit() {
       } catch (error) {
         console.error("Error loading article:", error);
         setLoadError(
-          error.response?.data?.error || "Failed to load article. Please try again."
+          error.response?.data?.error ||
+            "Failed to load article. Please try again.",
         );
       } finally {
         setIsLoading(false);
@@ -73,7 +74,7 @@ export default function NewsEdit() {
         setErrors({ ...errors, image: "Image size must be less than 5MB" });
         return;
       }
-      
+
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData({
@@ -97,7 +98,7 @@ export default function NewsEdit() {
     if (!formData.title.trim()) newErrors.title = "Title is required";
     if (!formData.excerpt.trim()) newErrors.excerpt = "Excerpt is required";
     // Check if content has actual text (not just HTML tags)
-    const contentText = formData.content.replace(/<[^>]*>/g, '').trim();
+    const contentText = formData.content.replace(/<[^>]*>/g, "").trim();
     if (!contentText) newErrors.content = "Content is required";
     if (!formData.author.trim()) newErrors.author = "Author is required";
 
@@ -110,22 +111,27 @@ export default function NewsEdit() {
     // Call API to update news article
     try {
       const response = await updateNews(id, formData, formData.image);
-      
+
       if (response.success) {
         // Navigate back to news list
         navigate("/admin/news");
       } else {
-        setErrors({ submit: response.error || "Failed to update article. Please try again." });
+        setErrors({
+          submit:
+            response.error || "Failed to update article. Please try again.",
+        });
       }
     } catch (error) {
       console.error("Update news error:", error);
-      
+
       // Handle validation errors
       if (error.response?.data?.errors) {
         setErrors(error.response.data.errors);
       } else {
         setErrors({
-          submit: error.response?.data?.error || "Failed to update article. Please try again.",
+          submit:
+            error.response?.data?.error ||
+            "Failed to update article. Please try again.",
         });
       }
     } finally {
@@ -187,7 +193,9 @@ export default function NewsEdit() {
                   <label className="form-label fw-semibold">Title *</label>
                   <input
                     type="text"
-                    className={`form-control ${errors.title ? "is-invalid" : ""}`}
+                    className={`form-control ${
+                      errors.title ? "is-invalid" : ""
+                    }`}
                     value={formData.title}
                     onChange={(e) =>
                       setFormData({ ...formData, title: e.target.value })
@@ -203,7 +211,9 @@ export default function NewsEdit() {
                 <div className="mb-4">
                   <label className="form-label fw-semibold">Excerpt *</label>
                   <textarea
-                    className={`form-control ${errors.excerpt ? "is-invalid" : ""}`}
+                    className={`form-control ${
+                      errors.excerpt ? "is-invalid" : ""
+                    }`}
                     rows="3"
                     value={formData.excerpt}
                     onChange={(e) =>
@@ -221,19 +231,27 @@ export default function NewsEdit() {
                   <label className="form-label fw-semibold">Content *</label>
                   <RichTextEditor
                     value={formData.content}
-                    onChange={(content) => setFormData({ ...formData, content })}
+                    onChange={(content) =>
+                      setFormData({ ...formData, content })
+                    }
                     placeholder="Write your article content here..."
                   />
                   {errors.content && (
-                    <div className="text-danger small mt-1">{errors.content}</div>
+                    <div className="text-danger small mt-1">
+                      {errors.content}
+                    </div>
                   )}
                 </div>
 
                 <div className="mb-4">
-                  <label className="form-label fw-semibold">Featured Image</label>
+                  <label className="form-label fw-semibold">
+                    Featured Image
+                  </label>
                   <input
                     type="file"
-                    className={`form-control ${errors.image ? "is-invalid" : ""}`}
+                    className={`form-control ${
+                      errors.image ? "is-invalid" : ""
+                    }`}
                     accept="image/*"
                     onChange={handleImageChange}
                   />
@@ -265,7 +283,9 @@ export default function NewsEdit() {
                       <label className="form-label fw-semibold">Author *</label>
                       <input
                         type="text"
-                        className={`form-control ${errors.author ? "is-invalid" : ""}`}
+                        className={`form-control ${
+                          errors.author ? "is-invalid" : ""
+                        }`}
                         value={formData.author}
                         onChange={(e) =>
                           setFormData({ ...formData, author: e.target.value })
@@ -343,4 +363,3 @@ export default function NewsEdit() {
     </div>
   );
 }
-

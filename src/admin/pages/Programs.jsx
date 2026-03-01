@@ -5,7 +5,15 @@ import { useAuth } from "../auth/AuthContext";
 
 export default function Programs() {
   const { user } = useAuth();
-  const { programs, loading, error, fetchPrograms, createProgram, updateProgram, deleteProgram } = useProgramStore();
+  const {
+    programs,
+    loading,
+    error,
+    fetchPrograms,
+    createProgram,
+    updateProgram,
+    deleteProgram,
+  } = useProgramStore();
   const [showModal, setShowModal] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState(null);
   const [formData, setFormData] = useState({
@@ -35,7 +43,7 @@ export default function Programs() {
         setImageError("Image size must be less than 5MB");
         return;
       }
-      
+
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData({
@@ -74,7 +82,7 @@ export default function Programs() {
       description: program.description || "",
       image: null,
       imagePreview: program.image
-        ? `http://localhost:5000${program.image}`
+        ? `https://api.denishshrestha01.com.np${program.image}`
         : null,
     });
     setImageError("");
@@ -208,7 +216,9 @@ export default function Programs() {
           <div className="text-center py-5">
             <i className="bi bi-book fs-1 text-muted mb-3"></i>
             <h5>No programs found</h5>
-            <p className="text-muted">Get started by adding your first program</p>
+            <p className="text-muted">
+              Get started by adding your first program
+            </p>
             {(user?.role === "admin" || user?.role === "superuser") && (
               <button className="btn btn-primary" onClick={handleAdd}>
                 <i className="bi bi-plus-circle me-2"></i>
@@ -226,7 +236,7 @@ export default function Programs() {
                 <div className="card border program-card">
                   {program.image && (
                     <img
-                      src={`http://localhost:5000${program.image}`}
+                      src={`https://api.denishshrestha01.com.np${program.image}`}
                       alt={program.name}
                       className="card-img-top"
                       style={{ height: "150px", objectFit: "cover" }}
@@ -234,30 +244,40 @@ export default function Programs() {
                   )}
                   <div className="card-body p-4">
                     <div className="d-flex align-items-start justify-content-between mb-3">
-                      <span className={getCategoryBadgeClass(program.category || "Academic") + " px-3 py-1 rounded-pill fs-6"}>
+                      <span
+                        className={
+                          getCategoryBadgeClass(
+                            program.category || "Academic",
+                          ) + " px-3 py-1 rounded-pill fs-6"
+                        }
+                      >
                         {program.category || "Academic"}
                       </span>
                     </div>
                     <h4 className="fs-4 fw-semibold mb-3">{program.name}</h4>
-                    
+
                     {program.duration && (
                       <div className="d-flex align-items-center gap-2 mb-2">
                         <i className="bi bi-clock fs-6 text-muted"></i>
-                        <span className="fs-6 text-muted">Duration: {program.duration}</span>
+                        <span className="fs-6 text-muted">
+                          Duration: {program.duration}
+                        </span>
                       </div>
                     )}
-                    
+
                     {program.ageGroup && (
                       <div className="d-flex align-items-center gap-2 mb-3">
                         <i className="bi bi-people fs-6 text-muted"></i>
-                        <span className="fs-6 text-muted">Age Group: {program.ageGroup}</span>
+                        <span className="fs-6 text-muted">
+                          Age Group: {program.ageGroup}
+                        </span>
                       </div>
                     )}
-                    
+
                     {program.description && (
                       <p className="text-muted mb-3">{program.description}</p>
                     )}
-                    
+
                     {(user?.role === "admin" || user?.role === "superuser") && (
                       <div className="d-flex gap-2 mt-3">
                         <button
@@ -310,7 +330,10 @@ export default function Programs() {
               >
                 {isSubmitting ? (
                   <>
-                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                    <span
+                      className="spinner-border spinner-border-sm me-2"
+                      role="status"
+                    ></span>
                     {selectedProgram ? "Saving..." : "Creating..."}
                   </>
                 ) : (

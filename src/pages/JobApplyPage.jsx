@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import '../styles/Careers/JobApplyPage.css';
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import "../styles/Careers/JobApplyPage.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
 
 const JobApplyPage = () => {
   const { careerId } = useParams();
@@ -12,12 +13,12 @@ const JobApplyPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
-  
+
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    cv: null
+    fullName: "",
+    email: "",
+    phone: "",
+    cv: null,
   });
 
   useEffect(() => {
@@ -31,11 +32,11 @@ const JobApplyPage = () => {
       if (data.success) {
         setCareer(data.data);
       } else {
-        setError('Job posting not found or no longer available');
+        setError("Job posting not found or no longer available");
       }
     } catch (error) {
-      console.error('Failed to load career:', error);
-      setError('Failed to load job details');
+      console.error("Failed to load career:", error);
+      setError("Failed to load job details");
     } finally {
       setLoading(false);
     }
@@ -43,9 +44,9 @@ const JobApplyPage = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -53,23 +54,26 @@ const JobApplyPage = () => {
     const file = e.target.files[0];
     if (file) {
       // Validate file type
-      const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      const allowedTypes = [
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      ];
       if (!allowedTypes.includes(file.type)) {
-        setError('Please upload only PDF or DOCX files');
-        e.target.value = '';
+        setError("Please upload only PDF or DOCX files");
+        e.target.value = "";
         return;
       }
-      
+
       // Validate file size (5MB limit)
       if (file.size > 5 * 1024 * 1024) {
-        setError('File size must be less than 5MB');
-        e.target.value = '';
+        setError("File size must be less than 5MB");
+        e.target.value = "";
         return;
       }
-      
-      setFormData(prev => ({
+
+      setFormData((prev) => ({
         ...prev,
-        cv: file
+        cv: file,
       }));
       setError(null);
     }
@@ -82,36 +86,36 @@ const JobApplyPage = () => {
 
     try {
       const submitData = new FormData();
-      submitData.append('fullName', formData.fullName);
-      submitData.append('email', formData.email);
-      submitData.append('phone', formData.phone);
-      submitData.append('careerId', careerId);
-      submitData.append('cv', formData.cv);
+      submitData.append("fullName", formData.fullName);
+      submitData.append("email", formData.email);
+      submitData.append("phone", formData.phone);
+      submitData.append("careerId", careerId);
+      submitData.append("cv", formData.cv);
 
       const response = await fetch(`${API_BASE_URL}/api/careers/apply`, {
-        method: 'POST',
-        body: submitData
+        method: "POST",
+        body: submitData,
       });
 
       const data = await response.json();
       if (data.success) {
         setSuccess(true);
       } else {
-        setError(data.error || 'Failed to submit application');
+        setError(data.error || "Failed to submit application");
       }
     } catch (error) {
-      console.error('Failed to submit application:', error);
-      setError('Failed to submit application. Please try again.');
+      console.error("Failed to submit application:", error);
+      setError("Failed to submit application. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     });
   };
 
@@ -138,9 +142,9 @@ const JobApplyPage = () => {
             <i className="bi bi-exclamation-triangle me-2"></i>
             {error}
             <div className="mt-3">
-              <button 
+              <button
                 className="btn btn-primary"
-                onClick={() => navigate('/careers')}
+                onClick={() => navigate("/careers")}
               >
                 <i className="bi bi-arrow-left me-2"></i>
                 Back to Careers
@@ -162,23 +166,25 @@ const JobApplyPage = () => {
             </div>
             <h2>Application Submitted Successfully!</h2>
             <p>
-              Thank you for your interest in the <strong>{career.title}</strong> position. 
-              We have received your application and will review it shortly.
+              Thank you for your interest in the <strong>{career.title}</strong>{" "}
+              position. We have received your application and will review it
+              shortly.
             </p>
             <p>
-              You will receive a confirmation email at <strong>{formData.email}</strong> within the next few minutes.
+              You will receive a confirmation email at{" "}
+              <strong>{formData.email}</strong> within the next few minutes.
             </p>
             <div className="success-actions">
-              <button 
+              <button
                 className="btn btn-primary"
-                onClick={() => navigate('/careers')}
+                onClick={() => navigate("/careers")}
               >
                 <i className="bi bi-arrow-left me-2"></i>
                 Back to Careers
               </button>
-              <button 
+              <button
                 className="btn btn-outline-primary"
-                onClick={() => navigate('/')}
+                onClick={() => navigate("/")}
               >
                 <i className="bi bi-house me-2"></i>
                 Go to Home
@@ -194,9 +200,9 @@ const JobApplyPage = () => {
     <div className="job-apply-page">
       <div className="container">
         <div className="apply-header">
-          <button 
+          <button
             className="btn btn-outline-secondary mb-3"
-            onClick={() => navigate('/careers')}
+            onClick={() => navigate("/careers")}
           >
             <i className="bi bi-arrow-left me-2"></i>
             Back to Careers
@@ -227,11 +233,11 @@ const JobApplyPage = () => {
                   <span>Deadline: {formatDate(career.deadline)}</span>
                 </div>
               </div>
-              
+
               <div className="job-details-section">
                 <h4>Job Description</h4>
                 <p>{career.description}</p>
-                
+
                 <h4>Requirements</h4>
                 <p>{career.requirements}</p>
               </div>
@@ -243,7 +249,8 @@ const JobApplyPage = () => {
             <div className="application-form-card">
               <h3>Application Form</h3>
               <p className="form-subtitle">
-                Please fill out all required fields and upload your CV to complete your application.
+                Please fill out all required fields and upload your CV to
+                complete your application.
               </p>
 
               {error && (
@@ -343,7 +350,7 @@ const JobApplyPage = () => {
                   <button
                     type="button"
                     className="btn btn-outline-secondary btn-lg"
-                    onClick={() => navigate('/careers')}
+                    onClick={() => navigate("/careers")}
                     disabled={submitting}
                   >
                     Cancel
