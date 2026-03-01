@@ -2,9 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../styles/UKG/UKGContent.css";
 import { useClassData } from "../../hooks/useClassData";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
+import { API_BASE_URL } from "../../utils/hostURL";
 
 const UKGContent = () => {
   const [showEnroll, setShowEnroll] = useState(false);

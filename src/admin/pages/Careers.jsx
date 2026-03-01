@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import Dialog from "../../components/Common/Dialog";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
+import { API_BASE_URL } from "../../utils/hostURL";
 
 export default function Careers() {
   const [careers, setCareers] = useState([]);

@@ -1,7 +1,8 @@
 // src/admin/services/newsApi.js
 import axios from "axios";
+import { API_BASE_URL } from "../../utils/hostURL";
 
-const API_BASE_URL = "https://api.denishshrestha01.com.np/api/admin/news";
+const BASE_URL = `${API_BASE_URL}/api/admin/news`;
 
 // Get auth token from localStorage
 const getAuthToken = () => {
@@ -10,7 +11,7 @@ const getAuthToken = () => {
 
 // Create axios instance with default config
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

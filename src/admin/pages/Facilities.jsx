@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import Dialog from "../../components/Common/Dialog";
 import useFacilityStore from "../stores/facilityStore";
 import { useAuth } from "../auth/AuthContext";
+import { API_BASE_URL } from "../../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 const facilityIcons = {
   Library: "bi-book",
@@ -97,7 +100,7 @@ export default function Facilities() {
       category: facility.category || "Academic",
       image: null,
       imagePreview: facility.image
-        ? `https://api.denishshrestha01.com.np${facility.image}`
+        ? `${BASE_URL}${facility.image}`
         : null,
     });
     setImageError("");
@@ -277,7 +280,7 @@ export default function Facilities() {
                 <div className="card border facility-card text-center">
                   {facility.image && (
                     <img
-                      src={`https://api.denishshrestha01.com.np${facility.image}`}
+                      src={`${BASE_URL}${facility.image}`}
                       alt={facility.name}
                       className="card-img-top"
                       style={{ height: "150px", objectFit: "cover" }}

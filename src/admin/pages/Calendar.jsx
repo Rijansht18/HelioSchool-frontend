@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import Dialog from "../../components/Common/Dialog";
+import { API_BASE_URL } from "../../utils/hostURL";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
 
 export default function Calendar() {
   const [events, setEvents] = useState([]);

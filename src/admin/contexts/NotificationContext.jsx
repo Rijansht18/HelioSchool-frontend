@@ -9,8 +9,11 @@ import React, {
 import { io } from "socket.io-client";
 import axios from "axios";
 import { useAuth } from "../auth/AuthContext";
+import { API_BASE_URL } from "../../utils/hostURL";
 
 const NotificationContext = createContext();
+
+const BASE_URL = `${API_BASE_URL}`;
 
 export const useNotifications = () => {
   const context = useContext(NotificationContext);
@@ -64,7 +67,7 @@ export const NotificationProvider = ({ children }) => {
 
     console.log("🔌 Initializing WebSocket with token...");
 
-    const newSocket = io("https://api.denishshrestha01.com.np", {
+    const newSocket = io(`${BASE_URL}`, {
       auth: { token },
       transports: ["websocket", "polling"],
       reconnection: true,
@@ -178,7 +181,7 @@ export const NotificationProvider = ({ children }) => {
     try {
       const [notificationsRes, statsRes] = await Promise.all([
         axios.get(
-          "https://api.denishshrestha01.com.np/api/admin/notifications",
+          `${BASE_URL}/api/admin/notifications`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -187,7 +190,7 @@ export const NotificationProvider = ({ children }) => {
           },
         ),
         axios.get(
-          "https://api.denishshrestha01.com.np/api/admin/notifications/stats",
+          `${BASE_URL}/api/admin/notifications/stats`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -274,7 +277,7 @@ export const NotificationProvider = ({ children }) => {
 
     try {
       await axios.put(
-        `https://api.denishshrestha01.com.np/api/admin/notifications/${notificationId}/read`,
+        `${BASE_URL}/api/admin/notifications/${notificationId}/read`,
         {},
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -306,7 +309,7 @@ export const NotificationProvider = ({ children }) => {
 
     try {
       await axios.put(
-        `https://api.denishshrestha01.com.np/api/admin/notifications/mark-all-read`,
+        `${BASE_URL}/api/admin/notifications/mark-all-read`,
         {},
         { headers: { Authorization: `Bearer ${token}` } },
       );

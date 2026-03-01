@@ -8,6 +8,7 @@ import {
   deleteGallery,
 } from "../services/galleryApi";
 import { addHelioPhotosToGallery } from "../utils/addHelioPhotos";
+import { API_BASE_URL } from "../../utils/hostURL";
 
 const categories = [
   "All",
@@ -18,8 +19,6 @@ const categories = [
   "Cultural",
   "Other",
 ];
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
 
 export default function Gallery() {
   const [galleryList, setGalleryList] = useState([]);

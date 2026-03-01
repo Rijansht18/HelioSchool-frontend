@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import Dialog from "../../components/Common/Dialog";
 import useProgramStore from "../stores/programStore";
 import { useAuth } from "../auth/AuthContext";
+import { API_BASE_URL } from "../../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 export default function Programs() {
   const { user } = useAuth();
@@ -82,7 +85,7 @@ export default function Programs() {
       description: program.description || "",
       image: null,
       imagePreview: program.image
-        ? `https://api.denishshrestha01.com.np${program.image}`
+        ? `${BASE_URL}${program.image}`
         : null,
     });
     setImageError("");
@@ -236,7 +239,7 @@ export default function Programs() {
                 <div className="card border program-card">
                   {program.image && (
                     <img
-                      src={`https://api.denishshrestha01.com.np${program.image}`}
+                      src={`${BASE_URL}${program.image}`}
                       alt={program.name}
                       className="card-img-top"
                       style={{ height: "150px", objectFit: "cover" }}

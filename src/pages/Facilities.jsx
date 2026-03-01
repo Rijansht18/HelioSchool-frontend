@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "../styles/Facilities/SimpleFacilities.css";
 import { getPublicFacilities } from "../services/facilitiesApi";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
+import { API_BASE_URL } from "../utils/hostURL";
 
 export default function Facilities() {
   const [facilities, setFacilities] = useState([]);

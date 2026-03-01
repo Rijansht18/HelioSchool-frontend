@@ -1,7 +1,8 @@
 // src/admin/stores/api.js
 import axios from "axios";
+import { API_BASE_URL } from "../../utils/hostURL";
 
-const API_BASE_URL = "https://api.denishshrestha01.com.np/api";
+const BASE_URL = `${API_BASE_URL}/api`;
 
 // Get auth token
 const getAuthToken = () => {
@@ -10,7 +11,7 @@ const getAuthToken = () => {
 
 // Create axios instance
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

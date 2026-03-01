@@ -1,13 +1,10 @@
 import axios from "axios";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  "https://api.denishshrestha01.com.np/api";
+import { API_BASE_URL } from "../utils/hostURL";
 
 // Get all programs (public)
 export const getPrograms = async (params = {}) => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/programs`, { params });
+    const response = await axios.get(`${API_BASE_URL}/api/programs`, { params });
     return response.data;
   } catch (error) {
     console.error("Error fetching programs:", error);

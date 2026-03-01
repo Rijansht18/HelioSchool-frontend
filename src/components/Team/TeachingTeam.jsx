@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { getPublicTeam } from "../../services/teamApi";
 import "../../styles/Team/TeachingTeam.css";
+import { API_BASE_URL } from "../../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 const TeachingTeam = () => {
   const [flippedCards, setFlippedCards] = useState([]);
@@ -40,7 +43,7 @@ const TeachingTeam = () => {
             name: member.name,
             role: member.role,
             image: member.profileImage
-              ? `https://api.denishshrestha01.com.np${member.profileImage}`
+              ? `${BASE_URL}${member.profileImage}`
               : `https://ui-avatars.com/api/?name=${encodeURIComponent(
                   member.name,
                 )}&size=400&background=${colors[index % colors.length].replace(

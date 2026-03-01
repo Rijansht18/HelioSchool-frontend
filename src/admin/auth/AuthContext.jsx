@@ -2,8 +2,11 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import axios from "axios";
+import { API_BASE_URL } from "../../utils/hostURL";
 
 const AuthContext = createContext(null);
+
+const BASE_URL = `${API_BASE_URL}`;
 
 const STORAGE_KEY = "helioschool_admin_user";
 const TOKEN_KEY = "helioschool_token"; // Consistent token key
@@ -79,7 +82,7 @@ export function AuthProvider({ children }) {
     try {
       console.log("🔐 Attempting login...", { email: payload.email });
       const response = await axios.post(
-        "https://api.denishshrestha01.com.np/api/auth/login",
+        `${API_BASE_URL}/api/auth/login`,
         {
           email: payload.email,
           password: payload.password,
@@ -150,7 +153,7 @@ export function AuthProvider({ children }) {
       // Call backend logout endpoint
       if (token) {
         await axios.post(
-          "https://api.denishshrestha01.com.np/api/auth/logout",
+          `${BASE_URL}/api/auth/logout`,
           {},
           {
             headers: {

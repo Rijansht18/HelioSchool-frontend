@@ -3,11 +3,9 @@ import { io } from "socket.io-client";
 import { getGallery } from "../../services/galleryApi";
 import "../../styles/Gallery/ModernGallery.css";
 import "../../styles/Gallery/PremiumLightbox.css";
+import { API_BASE_URL } from "../../utils/hostURL";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
-const SOCKET_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
+const SOCKET_URL = API_BASE_URL;
 
 const Gallery = () => {
   const [categories, setCategories] = useState([]);

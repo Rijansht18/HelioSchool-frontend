@@ -3,6 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { getPublishedNews, getNewsById } from "../services/newsApi";
 import useNewsStore from "../stores/newsStore";
 import "../styles/News/EditorialNews.css";
+import { API_BASE_URL } from "../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 const News = () => {
   const {
@@ -84,7 +87,7 @@ const News = () => {
               {selectedNews.featuredImage && (
                 <div className="news-featured-image mb-4">
                   <img
-                    src={`https://api.denishshrestha01.com.np${selectedNews.featuredImage}`}
+                    src={`${BASE_URL}${selectedNews.featuredImage}`}
                     alt={selectedNews.title}
                     className="img-fluid rounded"
                   />
@@ -132,7 +135,7 @@ const News = () => {
             <img
               src={
                 featuredArticle.featuredImage
-                  ? `https://api.denishshrestha01.com.np${featuredArticle.featuredImage}`
+                  ? `${BASE_URL}${featuredArticle.featuredImage}`
                   : "/placeholder-news.jpg"
               }
               alt={featuredArticle.title}
@@ -247,7 +250,7 @@ const News = () => {
                       {article.featuredImage && (
                         <div className="article-image">
                           <img
-                            src={`https://api.denishshrestha01.com.np${article.featuredImage}`}
+                            src={`${BASE_URL}${article.featuredImage}`}
                             alt={article.title}
                           />
                           <div className="article-date-badge">

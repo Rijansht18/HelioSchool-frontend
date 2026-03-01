@@ -5,9 +5,7 @@ import { getTeamByClass } from "../../services/teamApi";
 import { getGalleryByClass } from "../../services/galleryApi";
 import { getProgramsByClass } from "../../services/programApi";
 import { getEventsByClass } from "../../services/eventApi";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
+import { API_BASE_URL } from "../../utils/hostURL";
 
 const NurseryContent = () => {
   const [showEnroll, setShowEnroll] = useState(false);

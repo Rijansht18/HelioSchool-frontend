@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useClassData } from "../../hooks/useClassData";
 import "../../styles/Playgroup/PlaygroupContent.css";
+import { API_BASE_URL } from "../../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 const PlaygroupContent = () => {
   const [showEnroll, setShowEnroll] = useState(false);
@@ -167,7 +170,7 @@ const PlaygroupContent = () => {
                       <img
                         src={
                           t.profileImage
-                            ? `https://api.denishshrestha01.com.np${t.profileImage}`
+                            ? `${BASE_URL}${t.profileImage}`
                             : "/placeholder-teacher.jpg"
                         }
                         alt={t.name}
@@ -219,7 +222,7 @@ const PlaygroupContent = () => {
                       <img
                         src={
                           item.image
-                            ? `https://api.denishshrestha01.com.np${item.image}`
+                            ? `${BASE_URL}${item.image}`
                             : "/placeholder-gallery.jpg"
                         }
                         alt={item.title || `Gallery ${i + 1}`}

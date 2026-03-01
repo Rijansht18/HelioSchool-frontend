@@ -2,9 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import "../styles/Careers/CareersPage.css";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
+import { API_BASE_URL } from "../utils/hostURL";
 
 const CareersPage = () => {
   const [careers, setCareers] = useState([]);

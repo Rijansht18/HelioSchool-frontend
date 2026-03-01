@@ -3,6 +3,9 @@ import { toast } from "react-toastify";
 import Dialog from "../../components/Common/Dialog";
 import useTeamStore from "../stores/teamStore";
 import { useAuth } from "../auth/AuthContext";
+import { API_BASE_URL } from "../../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 export default function Team() {
   const { user } = useAuth();
@@ -86,7 +89,7 @@ export default function Team() {
       assignedClass: member.assignedClass || "",
       image: null,
       imagePreview: member.profileImage
-        ? `https://api.denishshrestha01.com.np${member.profileImage}`
+        ? `${BASE_URL}${member.profileImage}`
         : null,
     });
     setImageError("");
@@ -267,7 +270,7 @@ export default function Team() {
                   <div className="card border team-card">
                     {member.profileImage ? (
                       <img
-                        src={`https://api.denishshrestha01.com.np${member.profileImage}`}
+                        src={`${BASE_URL}${member.profileImage}`}
                         alt={member.name}
                         className="card-img-top"
                         style={{ height: "192px", objectFit: "cover" }}

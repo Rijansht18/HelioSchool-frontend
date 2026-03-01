@@ -1,11 +1,12 @@
 // src/services/facilitiesApi.js - Public Facilities API Service
 import axios from "axios";
+import { API_BASE_URL } from "../utils/hostURL";
 
-const API_BASE_URL = "https://api.denishshrestha01.com.np/api/admin/facilities";
+const BASE_URL = `${API_BASE_URL}/api/admin/facilities`;
 
 // Create axios instance for public facilities access
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

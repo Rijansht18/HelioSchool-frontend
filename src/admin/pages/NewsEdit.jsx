@@ -3,6 +3,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import RichTextEditor from "../components/RichTextEditor";
 import { getNewsById, updateNews } from "../services/newsApi";
 import { useAuth } from "../auth/AuthContext";
+import { API_BASE_URL } from "../../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 export default function NewsEdit() {
   const navigate = useNavigate();
@@ -39,7 +42,7 @@ export default function NewsEdit() {
             content: article.content || "",
             image: null,
             imagePreview: article.featuredImage
-              ? `https://api.denishshrestha01.com.np${article.featuredImage}`
+              ? `${BASE_URL}${article.featuredImage}`
               : null,
           });
         } else {

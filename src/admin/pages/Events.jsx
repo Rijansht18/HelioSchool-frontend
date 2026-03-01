@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import Dialog from "../../components/Common/Dialog";
 import useEventStore from "../stores/eventStore";
 import { useAuth } from "../auth/AuthContext";
+import { API_BASE_URL } from "../../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 export default function Events() {
   const { user } = useAuth();
@@ -88,7 +91,7 @@ export default function Events() {
       description: event.description || "",
       image: null,
       imagePreview: event.bannerImage
-        ? `https://api.denishshrestha01.com.np${event.bannerImage}`
+        ? `${BASE_URL}${event.bannerImage}`
         : null,
     });
     setImageError("");
@@ -260,7 +263,7 @@ export default function Events() {
                   <div className="card border event-card position-relative">
                     {event.bannerImage && (
                       <img
-                        src={`https://api.denishshrestha01.com.np${event.bannerImage}`}
+                        src={`${BASE_URL}${event.bannerImage}`}
                         alt={event.title}
                         className="card-img-top"
                         style={{ height: "150px", objectFit: "cover" }}

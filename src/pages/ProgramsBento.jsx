@@ -4,9 +4,6 @@ import { getPrograms } from "../services/programApi";
 import { getEvents } from "../services/eventApi";
 import "../styles/Programs/BentoPrograms.css";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.denishshrestha01.com.np";
-
 const Programs = () => {
   const [programs, setPrograms] = useState([]);
   const [events, setEvents] = useState([]);
@@ -108,7 +105,6 @@ const Programs = () => {
       setEvents(allEvents.sort((a, b) => new Date(a.date) - new Date(b.date)));
 
       if (allPrograms.length > 0 || allEvents.length > 0) {
-        toast.success("Programs and events loaded successfully!");
       }
     } catch (error) {
       console.error("Error fetching data:", error);

@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { getPublicTeam } from "../../services/teamApi";
 import "../../styles/Team/SpecialistTeam.css";
+import { API_BASE_URL } from "../../utils/hostURL";
+
+const BASE_URL = `${API_BASE_URL}`;
 
 const SpecialistTeam = () => {
   const [specialists, setSpecialists] = useState([]);
@@ -59,7 +62,7 @@ const SpecialistTeam = () => {
               name: member.name,
               role: member.role,
               image: member.profileImage
-                ? `https://api.denishshrestha01.com.np${member.profileImage}`
+                ? `${BASE_URL}${member.profileImage}`
                 : `https://ui-avatars.com/api/?name=${encodeURIComponent(
                     member.name,
                   )}&size=400&background=667eea`,
