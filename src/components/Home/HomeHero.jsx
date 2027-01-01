@@ -1,6 +1,14 @@
+// src/components/Home/HomeHero.jsx
 import React, { useRef, useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { io } from "socket.io-client";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  usePublicHeroSlides,
+  PUBLIC_HERO_SLIDES_KEY,
+} from "../../hooks/useHeroSlides";
+import { API_BASE_URL } from "../../utils/hostURL";
 import "../../styles/Home/HomeHero.css";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -9,107 +17,70 @@ import "swiper/css/pagination";
 const HomeHero = () => {
   const swiperRef = useRef(null);
   const indicatorsRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const queryClient = useQueryClient();
   const [realActiveIndex, setRealActiveIndex] = useState(0);
 
-  // Hero slider data - removed buttonText
-  const heroSlides = [
-    {
-      id: 1,
-      title: "THE BEST EDUCATION FOR YOUR CHILDREN",
-      subtitle: "PERIOD 2026 - 2027",
-      description: "SCHOOL ADMISSION",
-      tagline: "Think | Do",
-      image: "/images/hero/hero-1.jpg",
-      overlayColor: "rgba(0, 0, 0, 0.4)",
-    },
-    {
-      id: 2,
-      title: "NURTURING YOUNG MINDS",
-      subtitle: "EXCELLENCE IN EARLY EDUCATION",
-      description: "PLAYGROUP TO UKG",
-      tagline: "Think | Explore",
-      image: "/images/hero/hero-2.jpg",
-      overlayColor: "rgba(0, 30, 60, 0.5)",
-    },
-    {
-      id: 3,
-      title: "SAFE & MODERN FACILITIES",
-      subtitle: "STATE-OF-THE-ART INFRASTRUCTURE",
-      description: "FOR HOLISTIC DEVELOPMENT",
-      tagline: "Think | Grow",
-      image: "/images/hero/hero-3.jpg",
-      overlayColor: "rgba(60, 0, 30, 0.5)",
-    },
-    {
-      id: 4,
-      title: "LEGACY OF EXCELLENCE",
-      subtitle: "ESTABLISHED 1995",
-      description: "25+ YEARS OF EDUCATIONAL EXCELLENCE",
-      tagline: "Think | Achieve",
-      image: "/images/hero/hero-4.jpg",
-      overlayColor: "rgba(30, 60, 0, 0.5)",
-    },
-  ];
+  const { data, isLoading } = usePublicHeroSlides();
+  const heroSlides = data?.data || [];
+
+  // WebSocket — server pushes whenever slides change
+  useEffect(() => {
+    const socket = io(API_BASE_URL, {
+      transports: ["websocket", "polling"],
+      withCredentials: true,
+    });
+
+    socket.on("hero-slides:updated", () => {
+      queryClient.invalidateQueries({ queryKey: PUBLIC_HERO_SLIDES_KEY });
+    });
+
+    return () => socket.disconnect();
+  }, [queryClient]);
+
+  const scrollActiveIndicatorIntoView = (index) => {
+    if (indicatorsRef.current) {
+      const c = indicatorsRef.current;
+      const el = c.children[index];
+      if (el) {
+        const scrollLeft =
+          el.offsetLeft - c.clientWidth / 2 + el.offsetWidth / 2;
+        c.scrollTo({ left: scrollLeft, behavior: "smooth" });
+      }
+    }
+  };
 
   const handleSlideChange = (swiper) => {
-    const realIndex = swiper.realIndex;
-    setActiveIndex(realIndex);
-    setRealActiveIndex(realIndex);
-
-    // Scroll the active indicator into view
-    setTimeout(() => {
-      scrollActiveIndicatorIntoView(realIndex);
-    }, 100);
+    const idx = swiper.realIndex;
+    setRealActiveIndex(idx);
+    setTimeout(() => scrollActiveIndicatorIntoView(idx), 100);
   };
 
   const goToSlide = (index) => {
-    if (swiperRef.current && swiperRef.current.swiper) {
+    if (swiperRef.current?.swiper) {
       swiperRef.current.swiper.slideToLoop(index);
       scrollActiveIndicatorIntoView(index);
     }
   };
 
-  const scrollActiveIndicatorIntoView = (index) => {
-    if (indicatorsRef.current) {
-      const indicatorsContainer = indicatorsRef.current;
-      const activeIndicator = indicatorsContainer.children[index];
+  // While loading, render nothing so there is no flash of empty space.
+  if (isLoading) return null;
 
-      if (activeIndicator) {
-        // Calculate scroll position to center the active indicator
-        const containerWidth = indicatorsContainer.clientWidth;
-        const indicatorWidth = activeIndicator.offsetWidth;
-        const indicatorLeft = activeIndicator.offsetLeft;
-        const scrollLeft =
-          indicatorLeft - containerWidth / 2 + indicatorWidth / 2;
+  // No active slides → hide the entire hero section.
+  if (heroSlides.length === 0) return null;
 
-        indicatorsContainer.scrollTo({
-          left: scrollLeft,
-          behavior: "smooth",
-        });
-      }
-    }
-  };
-
-  useEffect(() => {
-    // Initialize the real active index
-    if (swiperRef.current && swiperRef.current.swiper) {
-      setRealActiveIndex(swiperRef.current.swiper.realIndex);
-    }
-  }, []);
+  const resolveImage = (img) =>
+    img.startsWith("http") ? img : `${API_BASE_URL}${img}`;
 
   return (
     <section className="home-hero">
       <Swiper
+        key={heroSlides.length}
         ref={swiperRef}
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={0}
         slidesPerView={1}
-        loop={true}
-        autoplay={{
-          delay: 5000,
-          disableOnInteraction: false,
-        }}
+        loop={heroSlides.length > 1}
+        autoplay={{ delay: 5000, disableOnInteraction: false }}
         pagination={{
           clickable: true,
           el: ".hero-pagination",
@@ -122,19 +93,19 @@ const HomeHero = () => {
         }}
         onSlideChange={handleSlideChange}
         onInit={(swiper) => {
-          // Scroll to active indicator on init
-          setTimeout(() => {
-            scrollActiveIndicatorIntoView(swiper.realIndex);
-          }, 300);
+          setTimeout(
+            () => scrollActiveIndicatorIntoView(swiper.realIndex),
+            300,
+          );
         }}
         className="hero-swiper"
       >
         {heroSlides.map((slide) => (
-          <SwiperSlide key={slide.id}>
+          <SwiperSlide key={slide._id}>
             <div
               className="hero-slide"
               style={{
-                backgroundImage: `linear-gradient(${slide.overlayColor}, ${slide.overlayColor}), url(${slide.image})`,
+                backgroundImage: `linear-gradient(${slide.overlayColor}, ${slide.overlayColor}), url(${resolveImage(slide.image)})`,
               }}
             >
               <div className="container">
@@ -152,16 +123,9 @@ const HomeHero = () => {
         ))}
       </Swiper>
 
-      {/* Custom Navigation Buttons */}
       <div className="hero-navigation">
         <button className="hero-swiper-button-prev">
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="https://www.w3.org/2000/svg"
-          >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path
               d="M15 18L9 12L15 6"
               stroke="white"
@@ -172,13 +136,7 @@ const HomeHero = () => {
           </svg>
         </button>
         <button className="hero-swiper-button-next">
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="https://www.w3.org/2000/svg"
-          >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path
               d="M9 18L15 12L9 6"
               stroke="white"
@@ -190,11 +148,10 @@ const HomeHero = () => {
         </button>
       </div>
 
-      {/* Slide Indicators with Red Buttons - Scrollable */}
       <div className="hero-slide-indicators" ref={indicatorsRef}>
         {heroSlides.map((slide, index) => (
           <button
-            key={slide.id}
+            key={slide._id}
             className={`hero-slide-indicator ${realActiveIndex === index ? "active" : ""}`}
             onClick={() => goToSlide(index)}
             aria-label={`Go to slide ${index + 1}`}

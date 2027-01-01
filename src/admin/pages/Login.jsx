@@ -38,22 +38,15 @@ export default function Login() {
 
     try {
       setLoading(true);
-      console.log("🔄 Attempting login...");
 
       // Call auth login
       const userData = await login(form);
-      console.log("✅ Login successful in component");
 
       // DEBUG: Check localStorage immediately
       setTimeout(() => {
         const savedToken = localStorage.getItem("helioschool_token");
         const savedUser = localStorage.getItem("helioschool_admin_user");
-        console.log("🔍 Login Debug - localStorage:", {
-          token: savedToken
-            ? `Present (${savedToken.length} chars)`
-            : "Missing",
-          user: savedUser ? "Present" : "Missing",
-        });
+        
       }, 100);
 
       setForm({ email: "", password: "" });

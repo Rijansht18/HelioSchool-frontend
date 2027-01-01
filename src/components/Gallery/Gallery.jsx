@@ -106,23 +106,14 @@ const Gallery = () => {
 
       socketRef.current = socket;
 
-      socket.on("connect", () => {
-        console.log("✅ Gallery Socket Connected:", socket.id);
-      });
-
+  
       socket.on("connect_error", (error) => {
         console.error("❌ Gallery Socket Connection Error:", error.message);
-        // Fallback to polling if websocket fails
-        console.log("🔄 Falling back to polling for gallery updates");
       });
 
-      socket.on("connected", (data) => {
-        console.log("✅ Gallery Socket Server Connected:", data);
-      });
-
+      
       // Listen for gallery update events from admin
       socket.on("gallery-updated", (data) => {
-        console.log("🔄 Gallery updated event received:", data);
         // Refresh gallery data when admin makes changes
         if (
           data &&
@@ -131,22 +122,12 @@ const Gallery = () => {
             data.action === "deleted" ||
             data.action === "bulk-created")
         ) {
-          console.log("📸 Refreshing gallery due to admin update...");
           fetchGallery();
         }
       });
 
-      socket.on("disconnect", (reason) => {
-        console.log("🔌 Gallery Socket Disconnected:", reason);
-      });
-
-      socket.on("reconnect", (attemptNumber) => {
-        console.log(
-          "🔄 Gallery Socket Reconnected after",
-          attemptNumber,
-          "attempts",
-        );
-      });
+      
+      
 
       socket.on("reconnect_error", (error) => {
         console.error("❌ Gallery Socket Reconnection Error:", error);
@@ -155,7 +136,6 @@ const Gallery = () => {
       // Cleanup on unmount
       return () => {
         if (socket) {
-          console.log("🧹 Disconnecting Gallery Socket");
           socket.disconnect();
         }
       };

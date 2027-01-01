@@ -3,6 +3,7 @@ import { useAuth } from "../auth/AuthContext";
 
 const navItems = [
   { to: "/admin", label: "Dashboard", icon: "bi-speedometer2" },
+  { to: "/admin/hero-slides", label: "Hero Slides", icon: "bi-images" },
   { to: "/admin/contacts", label: "Contacts", icon: "bi-inbox" },
   { to: "/admin/admissions", label: "Admissions", icon: "bi-person-check" },
   { to: "/admin/team", label: "Team", icon: "bi-people" },
@@ -49,9 +50,7 @@ export default function Sidebar() {
               end={item.to === "/admin"}
               className={({ isActive }) =>
                 `sidebar-nav-link d-flex align-items-center gap-3 px-3 py-2 rounded text-decoration-none mb-1 ${
-                  isActive
-                    ? "bg-primary text-white"
-                    : "text-muted"
+                  isActive ? "bg-primary text-white" : "text-muted"
                 }`
               }
               style={{
@@ -80,4 +79,3 @@ export default function Sidebar() {
     </>
   );
 }
-

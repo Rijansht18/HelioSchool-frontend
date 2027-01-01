@@ -41,23 +41,12 @@ export const NotificationProvider = ({ children }) => {
     byType: [],
   });
 
-  // Debug: Log auth state changes
-  useEffect(() => {
-    console.log("🔐 Auth State Changed:", {
-      hasUser: !!user,
-      hasToken: !!token,
-      userEmail: user?.email,
-    });
-  }, [user, token]);
 
   // 1. WebSocket Connection Management
   useEffect(() => {
-    console.log("🔄 WebSocket Effect Running:", { token, user });
 
     if (!token || !user) {
-      console.log("⏸️ Skipping WebSocket: No token or user");
       if (socket) {
-        console.log("🔌 Disconnecting existing socket");
         socket.disconnect();
         setSocket(null);
         setConnectionStatus("disconnected");
@@ -65,7 +54,6 @@ export const NotificationProvider = ({ children }) => {
       return;
     }
 
-    console.log("🔌 Initializing WebSocket with token...");
 
     const newSocket = io(`${BASE_URL}`, {
       auth: { token },
@@ -80,7 +68,6 @@ export const NotificationProvider = ({ children }) => {
 
     // Event Handlers
     newSocket.on("connect", () => {
-      console.log("✅ WebSocket Connected! ID:", newSocket.id);
       setConnectionStatus("connected");
     });
 
@@ -90,7 +77,6 @@ export const NotificationProvider = ({ children }) => {
     });
 
     newSocket.on("new-notification", (notification) => {
-      console.log("📨 NEW NOTIFICATION:", notification.title);
       // Add user-specific isRead property
       const notificationWithStatus = {
         ...notification,
@@ -121,7 +107,6 @@ export const NotificationProvider = ({ children }) => {
     newSocket.on("notification-read", ({ notificationId, userId }) => {
       // Only update if it's for the current user
       if (userId === user?._id) {
-        console.log("📌 Marked as read for current user:", notificationId);
         setNotifications((prev) =>
           prev.map((notif) =>
             notif._id === notificationId
@@ -141,7 +126,6 @@ export const NotificationProvider = ({ children }) => {
     newSocket.on("all-notifications-read", ({ userId }) => {
       // Only update if it's for the current user
       if (userId === user?._id) {
-        console.log("📌 All notifications marked as read for current user");
         setNotifications((prev) =>
           prev.map((notif) => ({ ...notif, isReadByUser: true })),
         );
@@ -155,13 +139,11 @@ export const NotificationProvider = ({ children }) => {
     });
 
     newSocket.on("disconnect", (reason) => {
-      console.log("🔌 WebSocket Disconnected:", reason);
       setConnectionStatus("disconnected");
     });
 
     // Cleanup
     return () => {
-      console.log("🧹 Cleaning up WebSocket");
       if (newSocket) {
         newSocket.disconnect();
       }
@@ -175,7 +157,6 @@ export const NotificationProvider = ({ children }) => {
       return;
     }
 
-    console.log("📡 Fetching notifications...");
     setIsLoading(true);
 
     try {
@@ -200,21 +181,11 @@ export const NotificationProvider = ({ children }) => {
         ),
       ]);
 
-      console.log("📦 Notifications API Response:", notificationsRes.data);
-      console.log("📊 Stats API Response:", statsRes.data);
-
       if (notificationsRes.data.success) {
         const notificationsData =
           notificationsRes.data.data.notifications ||
           notificationsRes.data.data ||
           [];
-
-        console.log("🔍 Processed notifications:", {
-          count: notificationsData.length,
-          firstNotification: notificationsData[0],
-          dataStructure: notificationsRes.data.data,
-        });
-
         // Check for isReadByUser property
         const notificationsWithReadStatus = notificationsData.map((notif) => {
           // Check if isReadByUser exists, otherwise use isRead or calculate from readBy
@@ -238,12 +209,10 @@ export const NotificationProvider = ({ children }) => {
           (notif) => !notif.isReadByUser,
         ).length;
         setUnreadCount(unreadCount);
-        console.log("✅ Unread count calculated:", unreadCount);
       }
 
       if (statsRes.data.success) {
         const statsData = statsRes.data.data;
-        console.log("📈 Stats data received:", statsData);
 
         // Ensure stats has all required fields
         const processedStats = {
@@ -258,12 +227,10 @@ export const NotificationProvider = ({ children }) => {
         };
 
         setStats(processedStats);
-        console.log("📊 Processed stats:", processedStats);
       }
     } catch (error) {
       console.error("❌ Fetch error:", error.response?.data || error.message);
       if (error.response?.status === 401) {
-        console.log("🔒 Unauthorized - triggering logout");
         logout();
       }
     } finally {
@@ -334,13 +301,10 @@ export const NotificationProvider = ({ children }) => {
 
   // 5. Load data when authenticated
   useEffect(() => {
-    console.log("📊 Auth Check:", { hasToken: !!token, hasUser: !!user });
 
     if (token && user) {
-      console.log("👤 Loading notifications for user:", user.email);
       fetchNotifications();
     } else {
-      console.log("👤 No auth, resetting state");
       setNotifications([]);
       setUnreadCount(0);
       setStats({

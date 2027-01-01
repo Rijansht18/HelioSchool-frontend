@@ -18,16 +18,11 @@ export function AuthProvider({ children }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    console.log("🔄 AuthProvider mounting...");
 
     // Load user AND token from localStorage
     const savedUser = localStorage.getItem(STORAGE_KEY);
     const savedToken = localStorage.getItem(TOKEN_KEY);
 
-    console.log("📦 Loading from localStorage:", {
-      hasUser: !!savedUser,
-      hasToken: !!savedToken,
-    });
 
     if (savedUser && savedToken) {
       try {
@@ -37,13 +32,11 @@ export function AuthProvider({ children }) {
 
         // Set axios default header
         axios.defaults.headers.common["Authorization"] = `Bearer ${savedToken}`;
-        console.log("✅ Auth loaded from localStorage");
       } catch (err) {
         console.error("❌ Failed to parse saved auth:", err);
         clearAuth();
       }
     } else {
-      console.log("ℹ️ No saved auth found");
     }
 
     setLoading(false);
@@ -57,15 +50,11 @@ export function AuthProvider({ children }) {
     setUser(null);
     setToken(null);
     setError(null);
-    console.log("🧹 Auth cleared");
   };
 
   // Persist user AND token
   const persistAuth = (userData, authToken) => {
-    console.log("💾 Persisting auth:", {
-      user: userData?.email,
-      tokenLength: authToken?.length,
-    });
+    
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
     localStorage.setItem(TOKEN_KEY, authToken);
@@ -80,7 +69,6 @@ export function AuthProvider({ children }) {
     setError(null);
 
     try {
-      console.log("🔐 Attempting login...", { email: payload.email });
       const response = await axios.post(
         `${API_BASE_URL}/api/auth/login`,
         {
@@ -107,10 +95,7 @@ export function AuthProvider({ children }) {
         throw new Error("No user data received");
       }
 
-      console.log("✅ Login successful:", {
-        user: userData.email,
-        token: authToken.substring(0, 20) + "...",
-      });
+      
 
       persistAuth(userData, authToken);
       return userData;
@@ -147,7 +132,6 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    console.log("🚪 Logging out...");
 
     try {
       // Call backend logout endpoint

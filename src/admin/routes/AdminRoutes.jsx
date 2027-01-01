@@ -21,6 +21,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import { NotificationProvider } from "../contexts/NotificationContext";
 import NotificationsPage from "../pages/NotificationsPage";
+import HeroSlidesAdmin from "../pages/HeroSlides";
 
 export default function AdminRoutes() {
   return (
@@ -41,6 +42,7 @@ export default function AdminRoutes() {
             }
           >
             <Route index element={<Dashboard />} />
+            <Route path="hero-slides" element={<HeroSlidesAdmin />} />
             <Route path="contacts" element={<Contacts />} />
             <Route path="events" element={<Events />} />
             <Route path="admissions" element={<Admissions />} />

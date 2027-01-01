@@ -90,7 +90,6 @@ const ContactForm = () => {
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       // Here you would typically send to your API
-      console.log("Form submitted:", formData);
 
       setSubmitSuccess(true);
       setFormData({

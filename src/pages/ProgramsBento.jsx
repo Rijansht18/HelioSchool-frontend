@@ -169,7 +169,6 @@ const Programs = () => {
 
     try {
       // Here you would typically send to backend
-      console.log("Registration data:", registrationData);
       toast.success(`Successfully registered for ${selectedEvent.title}!`);
       closeRegistration();
     } catch (error) {
